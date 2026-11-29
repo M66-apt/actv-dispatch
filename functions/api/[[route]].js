@@ -18,6 +18,10 @@
  *   POST   /api/jobs            [jobs.create]
  *   PUT    /api/jobs/:id        [jobs.edit] full · [jobs.upload] files · [jobs.verify] checks/status
  *   DELETE /api/jobs/:id        [jobs.delete]
+ *   POST   /api/jobs/:id/arrive { lat?, lng? }  stamp arrival (server time) [assignee · jobs.verify · jobs.edit]
+ *   GET    /api/incentive            config + locked months [comm.view|comm.all]
+ *   PUT    /api/incentive/config     [admin]
+ *   POST   /api/incentive/lock/:month { snapshot }   · DELETE = unlock [admin]
  *   GET    /api/sales           [sales.view] (comm.* only → own sales)
  *   POST   /api/sales           [sales.create]
  *   PUT    /api/sales/:id       [sales.edit] full · [sales.upload] receipt only
@@ -104,7 +108,14 @@ async function ensureCols(env) {
   await run(`ALTER TABLE sales ADD COLUMN receipt_at TEXT`);
   await run(`ALTER TABLE jobs  ADD COLUMN pay_cycle TEXT`);    // manual payout month 'YYYY-MM' (empty = automatic)
   await run(`ALTER TABLE sales ADD COLUMN pay_cycle TEXT`);
-  await run(`ALTER TABLE jobs  ADD COLUMN verified_at TEXT`);  // date all 5 verify checks became complete
+  await run(`ALTER TABLE jobs  ADD COLUMN verified_at TEXT`);
+  await run(`ALTER TABLE jobs  ADD COLUMN job_type TEXT`);       // repair | install_nc | install_cctv | install_other | service
+  await run(`ALTER TABLE jobs  ADD COLUMN customer_code TEXT`);
+  await run(`ALTER TABLE jobs  ADD COLUMN appoint_at TEXT`);     // 'YYYY-MM-DDTHH:MM' (Bangkok)
+  await run(`ALTER TABLE jobs  ADD COLUMN arrive_at TEXT`);
+  await run(`ALTER TABLE jobs  ADD COLUMN arrive_geo TEXT`);
+  await run(`ALTER TABLE jobs  ADD COLUMN arrive_by TEXT`);
+  await run(`CREATE TABLE IF NOT EXISTS inc_locks (month TEXT PRIMARY KEY, data TEXT, locked_at TEXT, locked_by TEXT)`);  // date all 5 verify checks became complete
   await run(`CREATE TABLE IF NOT EXISTS roles (id TEXT PRIMARY KEY, label TEXT NOT NULL, perms TEXT DEFAULT '[]', sort INTEGER DEFAULT 0)`);
   await run(`CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)`);
   await run(`CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, staff_id TEXT, name TEXT, role TEXT, created_at TEXT, expires_at TEXT)`);
@@ -252,7 +263,9 @@ function snapshot(obj, fields) {
   return o;
 }
 const JOB_FIELDS = ['jobNumber', 'reportDate', 'customer', 'phone', 'details', 'dueDate', 'techReport', 'status',
-  'assignees', 'completionDate', 'serviceFee', 'verify', 'receiptData', 'jobFormData', 'payCycle'];
+  'assignees', 'completionDate', 'serviceFee', 'verify', 'receiptData', 'jobFormData', 'payCycle', 'jobType', 'customerCode', 'appointAt', 'arriveAt'];
+const JOB_TYPES = ['repair', 'install_nc', 'install_cctv', 'install_other', 'service'];
+const cleanDT = v => { const m = String(v ?? '').trim().replace(' ', 'T').match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/); return m ? `${m[1]}T${m[2]}` : ''; };
 const cleanCycle = v => (/^\d{4}-\d{2}$/.test(String(v ?? '')) ? String(v) : '');
 const SALE_FIELDS = ['payCycle', 'saleDate', 'customer', 'phone', 'details', 'amount', 'commType', 'staff', 'receiptData'];
 
@@ -297,6 +310,7 @@ export async function onRequest(context) {
         if (method === 'GET') return await getJobs(env, me);
         if (method === 'POST') return me.can('jobs.create') ? await createJob(request, env, me) : deny(me);
       } else {
+        if (sub === 'arrive' && method === 'POST') return await arriveJob(id, request, env, me);
         if (method === 'PUT') return await updateJob(id, request, env, me);
         if (method === 'DELETE') return me.can('jobs.delete') ? await deleteJob(id, request, env, me) : deny(me);
       }
@@ -324,6 +338,14 @@ export async function onRequest(context) {
       if (!id && method === 'POST') return await createStaff(request, env, me);
       if (id && !sub && method === 'PUT') return await updateStaff(id, request, env, me);
       if (id && !sub && method === 'DELETE') return await deleteStaff(id, request, env, me);
+    }
+
+    if (resource === 'incentive') {
+      if (!id && method === 'GET') return (me.can('comm.view') || me.can('comm.all')) ? await getIncentive(env) : deny(me);
+      if (!me.isAdmin) return deny(me);
+      if (id === 'config' && method === 'PUT') return await putIncConfig(request, env, me);
+      if (id === 'lock' && sub && method === 'POST') return await lockInc(sub, request, env, me);
+      if (id === 'lock' && sub && method === 'DELETE') return await unlockInc(sub, request, env, me);
     }
 
     if (resource === 'logs' && method === 'GET') return me.isAdmin ? await getLogs(request, env) : deny(me);
@@ -434,6 +456,12 @@ function parseJob(row) {
     doneAt: row.done_at ?? '',
     payCycle: row.pay_cycle ?? '',
     verifiedAt: row.verified_at ?? '',
+    jobType: row.job_type ?? '',
+    customerCode: row.customer_code ?? '',
+    appointAt: row.appoint_at ?? '',
+    arriveAt: row.arrive_at ?? '',
+    arriveGeo: row.arrive_geo ?? '',
+    arriveBy: row.arrive_by ?? '',
   };
 }
 
@@ -484,6 +512,10 @@ function jobFromBody(body) {
     jobFormName: body.jobFormName ?? body.job_form_name ?? '',
     verify: body.verify ?? { v1: false, v2: false, v3: false, v4: false, v5: false },
     payCycle: cleanCycle(body.payCycle ?? body.pay_cycle),
+    jobType: JOB_TYPES.includes(body.jobType) ? body.jobType : '',
+    customerCode: String(body.customerCode ?? body.customer_code ?? '').trim(),
+    appointAt: cleanDT(body.appointAt ?? body.appoint_at),
+    arriveAt: cleanDT(body.arriveAt ?? body.arrive_at),
   };
 }
 
@@ -496,12 +528,13 @@ async function createJob(request, env, me) {
       (id, report_date, job_number, customer, phone, details, due_date,
        tech_report, status, assignees, completion_date, service_fee,
        receipt_data, receipt_name, job_form_data, job_form_name, verify,
-       created_at, updated_at, pay_cycle)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+       created_at, updated_at, pay_cycle, job_type, customer_code, appoint_at, arrive_at)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
   `).bind(
     id, b.reportDate || now.slice(0, 10), b.jobNumber, b.customer, b.phone, b.details, b.dueDate,
     b.techReport, b.status, JSON.stringify(b.assignees), b.completionDate, b.serviceFee,
-    b.receiptData, b.receiptName, b.jobFormData, b.jobFormName, JSON.stringify(b.verify), now, now, b.payCycle || null
+    b.receiptData, b.receiptName, b.jobFormData, b.jobFormName, JSON.stringify(b.verify), now, now, b.payCycle || null,
+    b.jobType || null, b.customerCode || null, b.appointAt || null, b.arriveAt || null
   ).run();
   await stampJob(env, id);
   const job = parseJob(await env.DB.prepare(`SELECT * FROM jobs WHERE id=?`).bind(id).first());
@@ -536,19 +569,81 @@ async function updateJob(id, request, env, me) {
       report_date=?, job_number=?, customer=?, phone=?, details=?,
       due_date=?, tech_report=?, status=?, assignees=?, completion_date=?,
       service_fee=?, receipt_data=?, receipt_name=?, job_form_data=?,
-      job_form_name=?, verify=?, updated_at=?, pay_cycle=?
+      job_form_name=?, verify=?, updated_at=?, pay_cycle=?,
+      job_type=?, customer_code=?, appoint_at=?, arrive_at=?
     WHERE id=?
   `).bind(
     b.reportDate ?? '', b.jobNumber ?? '', b.customer, b.phone ?? '', b.details ?? '',
     b.dueDate ?? '', b.techReport ?? '', b.status ?? 'pending', JSON.stringify(b.assignees ?? []), b.completionDate ?? '',
     b.serviceFee ?? 0, b.receiptData ?? '', b.receiptName ?? '', b.jobFormData ?? '',
-    b.jobFormName ?? '', JSON.stringify(b.verify ?? {}), nowLocal(), b.payCycle || null, id
+    b.jobFormName ?? '', JSON.stringify(b.verify ?? {}), nowLocal(), b.payCycle || null,
+    b.jobType || null, b.customerCode || null, b.appointAt || null, b.arriveAt || null, id
   ).run();
   await stampJob(env, id);
   const job = parseJob(await env.DB.prepare(`SELECT * FROM jobs WHERE id=?`).bind(id).first());
   const ch = diff(old, job, JOB_FIELDS);
   if (ch.length) await audit(env, request, me, 'update', 'job', id, `${job.jobNumber || '—'} · ${job.customer}`, ch);
   return json({ job });
+}
+
+// ช่างกด "ถึงหน้างาน" — เวลาจากเซิร์ฟเวอร์ + พิกัด (ครั้งแรกเท่านั้น ยกเว้น jobs.edit)
+async function arriveJob(id, request, env, me) {
+  const old = parseJob(await env.DB.prepare(`SELECT * FROM jobs WHERE id=?`).bind(id).first());
+  if (!old) return json({ error: 'ไม่พบงาน' }, 404);
+  const mine = (old.assignees || []).includes(me.name);
+  if (!mine && !me.can('jobs.verify') && !me.can('jobs.edit')) return deny(me, 'บันทึกได้เฉพาะช่างที่รับงานนี้');
+  if (old.arriveAt && !me.can('jobs.edit')) return json({ error: `บันทึกเวลาถึงหน้างานไว้แล้ว (${old.arriveAt.replace('T', ' ')})` }, 409);
+  const b = await request.json().catch(() => ({}));
+  const geo = Number.isFinite(+b.lat) && Number.isFinite(+b.lng) ? `${(+b.lat).toFixed(6)},${(+b.lng).toFixed(6)}` : '';
+  const at = nowLocal().slice(0, 16);
+  await env.DB.prepare(`UPDATE jobs SET arrive_at=?, arrive_geo=?, arrive_by=?, updated_at=? WHERE id=?`).bind(at, geo, me.name, nowLocal(), id).run();
+  await audit(env, request, me, 'update', 'job', id, `${old.jobNumber || '—'} · ${old.customer}`, [{ f: 'arriveAt', from: old.arriveAt || '', to: at + (geo ? ` @ ${geo}` : '') }]);
+  return json({ job: parseJob(await env.DB.prepare(`SELECT * FROM jobs WHERE id=?`).bind(id).first()) });
+}
+
+// ════════════════════════════════════════════════════════════════
+// INCENTIVE (ช่าง) — คำนวณที่หน้าเว็บ, เซิร์ฟเวอร์เก็บค่าตั้ง + ยอดที่ปิดรอบแล้ว
+// ════════════════════════════════════════════════════════════════
+const DEFAULT_INC = { tiers: [{ max: 70, amt: 1000 }, { max: 90, amt: 800 }, { max: null, amt: 500 }],
+  tolerance: 6, deduct: 100, installAmt: 100, repeatDays: 7, calcDay: 8, role: 'technician', start: '2026-11' };
+async function incConfig(env) {
+  const r = await env.DB.prepare(`SELECT value FROM settings WHERE key='inc_cfg'`).first();
+  return { ...DEFAULT_INC, ...(safeJSON(r?.value, {}) || {}) };
+}
+async function getIncentive(env) {
+  const { results } = await env.DB.prepare(`SELECT month, data, locked_at, locked_by FROM inc_locks ORDER BY month DESC`).all();
+  return json({ config: await incConfig(env), locks: results.map(x => ({ ...x, data: safeJSON(x.data, null) })) });
+}
+async function putIncConfig(request, env, me) {
+  const b = await request.json(), old = await incConfig(env);
+  const n = (v, d) => (Number.isFinite(+v) && +v >= 0 ? +v : d);
+  const tiers = (Array.isArray(b.tiers) ? b.tiers : old.tiers).map(t => ({ max: t.max === null || t.max === '' ? null : n(t.max, 0), amt: n(t.amt, 0) }))
+    .sort((a, c) => (a.max ?? 1e9) - (c.max ?? 1e9));
+  const cfg = { tiers, tolerance: n(b.tolerance, old.tolerance), deduct: n(b.deduct, old.deduct), installAmt: n(b.installAmt, old.installAmt),
+    repeatDays: n(b.repeatDays, old.repeatDays), calcDay: Math.min(28, Math.max(1, n(b.calcDay, old.calcDay))),
+    role: String(b.role ?? old.role), start: /^\d{4}-\d{2}$/.test(b.start) ? b.start : old.start };
+  await env.DB.prepare(`INSERT INTO settings (key,value) VALUES ('inc_cfg',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value`).bind(JSON.stringify(cfg)).run();
+  const ch = Object.keys(cfg).filter(k => JSON.stringify(cfg[k]) !== JSON.stringify(old[k])).map(k => ({ f: 'inc.' + k, from: JSON.stringify(old[k]), to: JSON.stringify(cfg[k]) }));
+  if (ch.length) await audit(env, request, me, 'update', 'incentive', 'config', 'ตั้งค่าอินเซนทีฟช่าง', ch);
+  return json({ config: cfg });
+}
+async function lockInc(month, request, env, me) {
+  if (!/^\d{4}-\d{2}$/.test(month)) return json({ error: 'เดือนไม่ถูกต้อง' }, 400);
+  const ex = await env.DB.prepare(`SELECT 1 AS x FROM inc_locks WHERE month=?`).bind(month).first();
+  if (ex) return json({ error: 'เดือนนี้ปิดรอบไปแล้ว' }, 409);
+  const b = await request.json();
+  const at = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Bangkok' });
+  await env.DB.prepare(`INSERT INTO inc_locks (month,data,locked_at,locked_by) VALUES (?,?,?,?)`).bind(month, JSON.stringify(b.snapshot ?? null), at, me.name).run();
+  const tot = (b.snapshot?.rows || []).reduce((a, r) => a + (+r.total || 0), 0);
+  await audit(env, request, me, 'create', 'incentive', month, `ปิดรอบอินเซนทีฟ ${month}`, { month, total: tot, people: (b.snapshot?.rows || []).length });
+  return json({ ok: true, lock: { month, data: b.snapshot ?? null, locked_at: at, locked_by: me.name } });
+}
+async function unlockInc(month, request, env, me) {
+  const old = await env.DB.prepare(`SELECT * FROM inc_locks WHERE month=?`).bind(month).first();
+  if (!old) return json({ error: 'เดือนนี้ยังไม่ได้ปิดรอบ' }, 404);
+  await env.DB.prepare(`DELETE FROM inc_locks WHERE month=?`).bind(month).run();
+  await audit(env, request, me, 'delete', 'incentive', month, `ยกเลิกปิดรอบอินเซนทีฟ ${month}`, { month, locked_at: old.locked_at, locked_by: old.locked_by });
+  return json({ ok: true });
 }
 
 async function deleteJob(id, request, env, me) {
