@@ -443,6 +443,18 @@ tr.lg-del td{background:#FFF7F7}tr.lg-warn td{background:#FFFBEB}
 /* ══ BATCH 6 ═══ */
 .sticky-head{position:sticky;top:0;z-index:150;box-shadow:0 2px 10px rgba(15,23,42,.06)}
 .sticky-head .topbar{position:static}
+tr.jrow{cursor:pointer}
+tr.jrow:hover td{background:#F5F8FF}
+.jdate{white-space:nowrap;font-size:12.5px;line-height:1.5}
+.jdate>div{display:flex;align-items:baseline;gap:6px}
+.jdate>div:last-child{flex-wrap:wrap;margin-top:3px}
+.jdate small{font-size:10px;font-weight:800;color:var(--faint);width:24px;flex-shrink:0}
+.jdate .due-tag{flex-basis:100%;margin-left:30px;width:max-content}
+.jdet{min-width:240px;max-width:360px}
+tr.jrow .tn{min-width:130px}
+tr.jrow .vtrack{flex-wrap:wrap;min-width:200px;max-width:220px}
+.jdet-t{font-size:12.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;word-break:break-word}
+.jdet-m{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:11px;color:var(--muted);font-weight:600}
 tr.od-row td{background:#FEF2F2}
 tr.od-row:hover td{background:#FEE2E2}
 tr.od-row td:first-child{box-shadow:inset 4px 0 0 #EF4444}
@@ -1145,7 +1157,7 @@ tr:hover td{background:var(--card-2)}
               </button>
             </div>
           </div>
-          <div class="tw"><table><thead><tr><th>เลขงาน</th><th>วันที่แจ้ง</th><th>กำหนดส่ง</th><th>ลูกค้า</th><th>รายละเอียด</th><th>ผู้รับงาน</th><th>สถานะ</th><th>ตรวจสอบ</th><th>ค่าบริการ</th><th>ค่าคอม/คน</th><th>ไฟล์แนบ</th><th></th></tr></thead><tbody id="jobs-tbody"></tbody></table></div>
+          <div class="tw"><table><thead><tr><th>เลขงาน</th><th>วันที่</th><th>ลูกค้า</th><th>รายละเอียด</th><th>ผู้รับงาน</th><th>สถานะ</th><th>ตรวจสอบ</th><th>ค่าบริการ</th><th>ค่าคอม/คน</th><th>ไฟล์แนบ</th></tr></thead><tbody id="jobs-tbody"></tbody></table></div>
           <div id="jobs-pg"></div>
         </div>
       </div>
@@ -1598,7 +1610,7 @@ tr:hover td{background:var(--card-2)}
   <div class="modal" style="max-width:500px">
     <div class="mh"><div class="mt">รายละเอียดงาน</div><button class="cx" onclick="cm('det-ov')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
     <div class="mb" id="det-body"></div>
-    <div class="mf"><button class="btn btn-out" onclick="cm('det-ov')">ปิด</button></div>
+    <div class="mf" id="det-mf"><button class="btn btn-out" onclick="cm('det-ov')">ปิด</button></div>
   </div>
 </div>
 
@@ -2662,7 +2674,7 @@ function renderJobs(){
   document.getElementById('jobs-count-label').textContent=`${tot} รายการ`;
   const sl=list.slice((jPage-1)*JPP,jPage*JPP);
   const tb=document.getElementById('jobs-tbody');
-  if(!sl.length){tb.innerHTML=`<tr class="empty"><td colspan="12"><div class="ei"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>ไม่พบรายการ</td></tr>`;}
+  if(!sl.length){tb.innerHTML=`<tr class="empty"><td colspan="10"><div class="ei"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>ไม่พบรายการ</td></tr>`;}
   else{tb.innerHTML=sl.map(j=>{
     const comm=cjc(j),vc=Object.values(j.verify||{}).filter(Boolean).length;
     const chips=asgChips(j.assignees);
@@ -2670,23 +2682,19 @@ function renderJobs(){
     const hasRcpt=!!j.receiptData,hasForm=!!j.jobFormData;
     const fileCell=`<div class="fv-col">${hasRcpt?fvBtn(`viewJobFile('${j.id}','rcpt')`,'🧾 ดูใบเสร็จ','r'):''}${hasForm?fvBtn(`viewJobFile('${j.id}','form')`,'📋 ดูใบงาน','f'):''}${hasRcpt?'':(can('jobs.upload')?`<button class="btn-upload-quick rcpt" onclick="openQuickUpload('${j.id}','rcpt')">+ ใบเสร็จ</button>`:`<span style="font-size:11px;color:var(--faint)">ยังไม่แนบ</span>`)}</div>`;
     const od=overdueDays(j);
-    return`<tr class="${od>0?'od-row':''}">
+    const apt=j.appointAt?`<span>🕘 นัด ${fDate(j.appointAt.slice(0,10))} ${j.appointAt.slice(11,16)}</span>`:'';
+    const cc=j.customerCode?`<span>รหัส ${esc(j.customerCode)}</span>`:'';
+    return`<tr class="jrow ${od>0?'od-row':''}" onclick="jobRowClick(event,'${j.id}')" title="คลิกเพื่อดูรายละเอียด">
       <td class="tmono">${j.jobNumber||'—'}<div>${jtBadge(j.jobType)}</div></td>
-      <td style="font-size:12.5px;white-space:nowrap">${fDate(j.reportDate)}</td>
-      <td style="font-size:12.5px;white-space:nowrap">${dueCell(j,od)}</td>
+      <td class="jdate"><div><small>แจ้ง</small>${fDate(j.reportDate)}</div><div><small>ส่ง</small>${dueCell(j,od)}</div></td>
       <td><div class="tn">${j.customer}</div><div class="ts">${j.phone||''}</div></td>
-      <td style="max-width:140px"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px" title="${j.details||''}">${j.details||'—'}</div></td>
+      <td class="jdet"><div class="jdet-t">${esc(j.details||'—')}</div>${apt||cc?`<div class="jdet-m">${cc}${apt}</div>`:''}</td>
       <td>${chips}</td>
       <td>${sbadge(j.status)}</td>
       <td><div class="vtrack">${vdots(j.verify,can('jobs.verify')?j.id:null)}</div><div style="font-size:10px;color:var(--faint);margin-top:2px;font-weight:700">${vc}/5</div></td>
       <td style="font-weight:700">${j.serviceFee?fMoney(j.serviceFee):'<span style="color:var(--faint)">—</span>'}</td>
       <td>${comm!==null?`<span class="comm-val">${fMoney(comm)}</span>${payTag(jobPayMonth(j),!!j.payCycle)}`:`<span class="comm-na">${cjcWhy(j)}</span>`}${incChip(j)}</td>
       <td>${fileCell}</td>
-      <td><div class="ta">
-        <button class="btn btn-ghost btn-icon" onclick="viewJob('${j.id}')"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
-        <button class="btn btn-ghost btn-icon" data-perm="jobs.edit" style="display:none" onclick="openJobModal('${j.id}')"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4z"/></svg></button>
-        <button class="btn btn-red-ghost btn-icon" data-perm="jobs.delete" style="display:none" onclick="delJob('${j.id}')"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6M10 11v6M14 11v6M9 6V4h6v2"/></svg></button>
-      </div></td>
     </tr>`;
   }).join('');}
   renderJobStats();renderPg('jobs-pg',jPage,pages,p=>{jPage=p;renderJobs();});updAdminUI();
@@ -2896,9 +2904,11 @@ async function saveJob(){
   }catch(e){toast('ผิดพลาด: '+e.message,'e');}
   finally{setLd('job-sbtn',false);}
 }
+const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function jobRowClick(e,id){if(e.target.closest('button,a,input,select,label,.vpill,.fv-btn,.pay-tag'))return;if(window.getSelection&&String(window.getSelection()).length)return;viewJob(id);}
 async function delJob(id){
   if(!confirm('ยืนยันลบรายการนี้?'))return;
-  try{await DEL(`/api/jobs/${id}`);DB.jobs=DB.jobs.filter(j=>j.id!==id);renderJobs();updBadges();toast('ลบแล้ว','e');}
+  try{await DEL(`/api/jobs/${id}`);cm('det-ov');DB.jobs=DB.jobs.filter(j=>j.id!==id);renderJobs();updBadges();toast('ลบแล้ว','e');}
   catch(e){toast('ลบไม่สำเร็จ','e');}
 }
 function viewJob(id){
@@ -2941,6 +2951,7 @@ function viewJob(id){
       </div>
     </div>
   `;
+  document.getElementById('det-mf').innerHTML=`${can('jobs.delete')?`<button class="btn btn-red-ghost" style="margin-right:auto" onclick="delJob('${j.id}')"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6M10 11v6M14 11v6M9 6V4h6v2"/></svg> ลบงาน</button>`:''}<button class="btn btn-out" onclick="cm('det-ov')">ปิด</button>${can('jobs.edit')?`<button class="btn btn-primary" onclick="cm('det-ov');openJobModal('${j.id}')"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4z"/></svg> แก้ไขงาน</button>`:''}`;
   document.getElementById('det-ov').classList.add('open');
 }
 
