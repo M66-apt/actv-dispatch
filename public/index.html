@@ -141,6 +141,43 @@ body{font-family:'Sarabun',system-ui,sans-serif;background:var(--canvas);color:v
 .main,.content,.section,.card{min-width:0}
 #app{max-width:100vw}
 @media(max-width:900px){.tb-left .tb-breadcrumb{display:none}.topbar{padding:0 14px}.tb-uname,.tb-urole{display:none}}
+/* ══ BATCH 17: job types + incentive ═══ */
+#inc-ov{z-index:1600}
+.jt{display:inline-block;margin-top:3px;font-family:'Sarabun',sans-serif;font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.jt-none{color:#B45309;background:#FFFBEB;border:1px dashed #FCD34D}
+.jt-req{color:var(--red)}
+.ic{margin-top:4px;font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:10px;width:max-content;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ic.ok{color:#047857;background:#ECFDF5}.ic.pend{color:#B45309;background:#FFFBEB}.ic.bad{color:#B91C1C;background:#FEF2F2}
+.inc-box{border-radius:14px;padding:12px 14px;margin-bottom:14px;border:1.5px solid}
+.inc-box.ok{border-color:#A7F3D0;background:#F0FDF4}.inc-box.pend{border-color:#FCD34D;background:#FFFBEB}.inc-box.bad{border-color:#FCA5A5;background:#FEF2F2}
+.inc-box-h{font-size:13px;font-weight:800;margin-bottom:8px}
+.inc-ck{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:center;font-size:12.5px;padding:3px 0}
+.inc-ck b{text-align:center}.inc-ck small{color:var(--muted);font-size:11.5px;text-align:right}
+.inc-ck.ok b{color:#047857}.inc-ck.bad b,.inc-ck.bad small{color:#B91C1C}.inc-ck.pend b{color:#B45309}.inc-ck.na{opacity:.55}
+.inc-card{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:18px 20px;margin-bottom:18px;box-shadow:var(--sh-xs);position:relative;overflow:hidden}
+.inc-card::before{content:'';position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#F59E0B,#3B82F6,#10B981)}
+.inc-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.inc-t{font-size:18px;font-weight:900}.inc-sub{font-size:12.5px;color:var(--muted)}
+.inc-nav{display:flex;gap:4px}.inc-nav button{width:30px;height:30px;border-radius:8px;border:1px solid var(--rule);background:var(--card-2);cursor:pointer;font-size:16px;font-weight:700;color:var(--ink)}
+.inc-st{font-size:12px;font-weight:800;padding:4px 12px;border-radius:20px}
+.inc-st.est{color:#B45309;background:#FFFBEB}.inc-st.ok{color:#047857;background:#ECFDF5}.inc-st.lk{color:#1D4ED8;background:#EFF6FF}
+.inc-acts{margin-left:auto;display:flex;gap:6px}.inc-acts .btn{font-size:12.5px;padding:7px 12px}
+.inc-kpi{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.inc-k{background:var(--card-2);border-radius:14px;padding:12px 14px}
+.inc-k .l{font-size:12px;font-weight:700;color:var(--muted)}.inc-k .v{font-size:24px;font-weight:900}.inc-k .v small{font-size:12px;color:var(--muted);font-weight:600}.inc-k .s{font-size:11.5px;color:var(--faint);margin-top:2px}
+.inc-bar{position:relative;height:10px;border-radius:10px;background:#E2E8F0;margin:10px 0 18px}
+.inc-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#10B981,#F59E0B,#EF4444)}
+.inc-bar i{position:absolute;top:-3px;width:2px;height:16px;background:#334155}
+.inc-bar i span{position:absolute;top:16px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted)}
+.inc-tiers{display:flex;gap:6px;flex-wrap:wrap}.inc-tiers span{font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px;background:#fff;color:var(--muted);border:1px solid var(--rule)}
+.inc-tiers span.on{background:#FEF3C7;color:#B45309;border-color:#FCD34D}
+.inc-warn{font-size:12.5px;color:#B45309;background:#FFFBEB;border:1px solid #FCD34D;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.inc-row{cursor:pointer}.inc-row.on td{background:var(--blue-bg)}
+.inc-det td{background:#F8FAFC}.inc-det-h{font-size:12.5px;font-weight:800;color:#B91C1C;margin-bottom:6px}
+.inc-f{font-size:12.5px;padding:3px 0;display:flex;gap:8px;align-items:center}.inc-f span{color:var(--muted)}
+.inc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.inc-grid label{font-size:12px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.cm-sep{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.04em;margin:4px 0 10px}
+@media(max-width:900px){.inc-kpi{grid-template-columns:1fr 1fr}.inc-k.wide{grid-column:1/-1}.inc-grid{grid-template-columns:1fr}}
 /* ══ BATCH 16: file viewer ═══ */
 #fv-ov{z-index:1700}
 .fv-modal{max-width:1000px;width:96vw;height:92vh;display:flex;flex-direction:column;padding:0}
@@ -1093,6 +1130,7 @@ tr:hover td{background:var(--card-2)}
               <input type="hidden" id="jobs-mf" value=""><button type="button" class="mp-btn" id="jobs-mf-btn" onclick="mpOpen('jobs-mf',this)"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="mp-lbl">ทุกเดือน</span><svg class="mp-car" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
               <select class="fs" id="jobs-sf" onchange="renderJobs()"><option value="">ทุกสถานะ</option><option value="pending">รอดำเนินการ</option><option value="active">กำลังดำเนินการ</option><option value="done">เสร็จสิ้น</option></select>
               <select class="fs" id="jobs-tf" onchange="renderJobs()"><option value="">ทุกช่าง</option></select>
+              <select class="fs" id="jobs-jtf" onchange="jPage=1;renderJobs()"><option value="">ทุกประเภท</option><option value="repair">งานซ่อม</option><option value="install_nc">ติดตั้งเนต/เคเบิล</option><option value="install_cctv">ติดตั้งกล้องวงจรปิด</option><option value="install_other">ติดตั้งอื่นๆ</option><option value="service">งานบริการอื่นๆ</option><option value="none">⚠ ยังไม่ระบุประเภท</option></select>
               <button class="btn btn-out" data-perm="jobs.create" style="display:none" onclick="openImportModal('jobs')">
                 <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 นำเข้า
@@ -1172,6 +1210,8 @@ tr:hover td{background:var(--card-2)}
             <button class="btn btn-out" onclick="printCommReport()" title="พิมพ์รายงานค่าคอมมิชชั่น" style="white-space:nowrap"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> พิมพ์รายงาน</button>
           </div>
         </div>
+        <div class="inc-card" id="inc-card"></div>
+        <div class="cm-sep">ค่าคอมมิชชั่น 3% (งานซ่อม / ติดตั้งกล้อง / ติดตั้งอื่นๆ) และค่าคอมขาย</div>
         <div class="cm-hero" id="comm-stats"></div>
         <div class="cm-body">
           <div class="cm-lb">
@@ -1195,6 +1235,15 @@ tr:hover td{background:var(--card-2)}
 </div>
 
 <div id="mp-pop"></div>
+
+<!-- ══ INCENTIVE SETTINGS ═════════════════════════════════ -->
+<div class="ov" id="inc-ov" onclick="coo(event,'inc-ov')">
+  <div class="modal" style="max-width:560px;width:96vw">
+    <div class="mh"><div class="mt">⚙️ ตั้งค่าอินเซนทีฟช่าง</div><button class="cx" onclick="cm('inc-ov')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="mb" id="inc-set-body"></div>
+    <div class="mf" style="display:flex;gap:8px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--rule)"><button class="btn btn-out" onclick="cm('inc-ov')">ยกเลิก</button><button class="btn btn-primary" onclick="incSaveCfg()">บันทึก</button></div>
+  </div>
+</div>
 
 <!-- ══ FILE VIEWER ════════════════════════════════════════ -->
 <div class="ov" id="fv-ov" onclick="coo(event,'fv-ov')">
@@ -1327,6 +1376,10 @@ tr:hover td{background:var(--card-2)}
       <div class="fg">
         <div class="f"><label class="fl">เลขที่งาน *</label><input type="text" class="fi" id="job-number" placeholder="JB-0001"></div>
         <div class="f"><label class="fl">วันที่แจ้ง</label><input type="date" class="fi" id="job-report-date"></div>
+        <div class="f"><label class="fl">ประเภทงาน *</label><select class="fsel" id="job-type" onchange="jtForm()"><option value="">— เลือกประเภทงาน —</option><option value="repair">งานซ่อม (เนต / เคเบิล / อื่นๆ)</option><option value="install_nc">งานติดตั้งเนต / เคเบิล</option><option value="install_cctv">งานติดตั้งกล้องวงจรปิด</option><option value="install_other">งานติดตั้งอื่นๆ</option><option value="service">งานบริการอื่นๆ (บิล / เอกสาร / สำนักงาน)</option></select><div class="fhint" id="job-type-hint"></div></div>
+        <div class="f"><label class="fl">รหัสลูกค้า <span class="jt-req">*</span></label><input type="text" class="fi" id="job-ccode" placeholder="เช่น C-10234"></div>
+        <div class="f"><label class="fl">วัน-เวลานัดหมาย <span class="jt-req">*</span></label><input type="datetime-local" class="fi" id="job-appoint"></div>
+        <div class="f"><label class="fl">เวลาถึงหน้างาน</label><input type="datetime-local" class="fi" id="job-arrive"><div class="fhint" id="job-arrive-hint">ผู้ดูแลช่างกรอก หรือช่างกด "📍 ถึงหน้างาน"</div></div>
         <div class="f"><label class="fl">ชื่อลูกค้า *</label><input type="text" class="fi" id="job-customer" placeholder="ชื่อ-นามสกุล"></div>
         <div class="f"><label class="fl">เบอร์โทร</label><input type="tel" class="fi" id="job-phone" placeholder="08x-xxx-xxxx"></div>
         <div class="f s2"><label class="fl">รายละเอียดงาน</label><textarea class="fi fta" id="job-details" placeholder="รายละเอียดปัญหา..."></textarea></div>
@@ -1604,8 +1657,8 @@ function fMoney(n){if(n==null||n==='')return'—';return'฿'+Number(n).toLocale
 function vFilled(val){if(val===null||val===undefined||val===false||val==='')return false;if(Array.isArray(val))return val.length>0;return true;}
 // ค่าคอมช่าง: สถานะสำเร็จ + แนบใบเสร็จ + ตรวจสอบครบ 5 ขั้น → 3% ของค่าบริการ หารจำนวนช่าง
 function vCount(v){return['v1','v2','v3','v4','v5'].filter(k=>vFilled(v?.[k])).length;}
-function cjc(j){if(j.status!=='done'||!j.receiptData||vCount(j.verify)<5)return null;if(!j.serviceFee||j.serviceFee<=0)return null;return(j.serviceFee*0.03)/((j.assignees||[]).length||1);}
-function cjcWhy(j){const m=[];if(j.status!=='done')m.push('รอปิดงาน');if(!j.receiptData)m.push('รอใบเสร็จ');const n=vCount(j.verify);if(n<5)m.push(`ตรวจ ${n}/5`);if(!m.length&&!j.serviceFee)m.push('ไม่มีค่าบริการ');return m.join(' · ');}
+function cjc(j){if(NO3.includes(j.jobType))return null;if(j.status!=='done'||!j.receiptData||vCount(j.verify)<5)return null;if(!j.serviceFee||j.serviceFee<=0)return null;return(j.serviceFee*0.03)/((j.assignees||[]).length||1);}
+function cjcWhy(j){if(NO3.includes(j.jobType))return j.jobType==='install_nc'?'ไม่คิด 3% (รับอินเซนทีฟ)':'ไม่คิดค่าคอม';const m=[];if(j.status!=='done')m.push('รอปิดงาน');if(!j.receiptData)m.push('รอใบเสร็จ');const n=vCount(j.verify);if(n<5)m.push(`ตรวจ ${n}/5`);if(!m.length&&!j.serviceFee)m.push('ไม่มีค่าบริการ');return m.join(' · ');}
 // รอบจ่าย (YYYY-MM)
 // ช่าง: งานสมบูรณ์เมื่อครบทั้ง "สำเร็จ" และ "ใบเสร็จ" → เดือนของวันที่ครบหลังสุด
 function jobCommDate(j){const d=normDate(j.completionDate||j.doneAt||''),r=normDate(j.receiptAt||''),v=normDate(j.verifiedAt||'');const a=[d,r,v].filter(x=>x.length>=7).sort();return a.length?a[a.length-1]:normDate(j.reportDate||'');}
@@ -2100,6 +2153,124 @@ async function ckCapture(){
   catch(e){toast('สร้างภาพไม่สำเร็จ: '+e.message,'e');}finally{box.remove();}
 }
 
+function parseJT(v){v=String(v||'').trim().toLowerCase().replace(/\s+/g,'');if(!v)return'';if(JT[v])return v;
+  if(/ซ่อม|repair/.test(v))return'repair';if(/กล้อง|cctv/.test(v))return'install_cctv';if(/เนต|เน็ต|เคเบิล|cable|net/.test(v))return'install_nc';if(/ติดตั้ง|install/.test(v))return'install_other';if(/บริการ|บิล|เอกสาร|service/.test(v))return'service';return'';}
+// ━━━━ JOB TYPES / INCENTIVE ━━━━━━━━━━━━━━━━━━━━━━━━━━
+const JT={repair:['งานซ่อม','#B45309','#FEF3C7'],install_nc:['ติดตั้งเนต/เคเบิล','#1D4ED8','#DBEAFE'],install_cctv:['ติดตั้งกล้องวงจรปิด','#7C3AED','#EDE9FE'],install_other:['ติดตั้งอื่นๆ','#0E7490','#CFFAFE'],service:['งานบริการอื่นๆ','#475569','#F1F5F9']};
+const INC_TYPES=['repair','install_nc'],NO3=['install_nc','service'];
+function jtBadge(t){if(!t)return'<span class="jt jt-none">ยังไม่ระบุประเภท</span>';const x=JT[t];return x?`<span class="jt" style="color:${x[1]};background:${x[2]}">${x[0]}</span>`:'';}
+function jtForm(){const t=document.getElementById('job-type').value,inc=INC_TYPES.includes(t);
+  document.querySelectorAll('#job-ov .jt-req').forEach(e=>e.style.visibility=inc?'':'hidden');
+  document.getElementById('job-type-hint').textContent=t==='repair'?'นับเข้าเงินเหมางานซ่อม + ค่าคอม 3% (ถ้ามีค่าบริการ)':t==='install_nc'?'อินเซนทีฟ 100 บาท/งาน/คน (ไม่คิด 3%)':t==='install_cctv'||t==='install_other'?'ค่าคอม 3% ของค่าบริการ':t==='service'?'ไม่คิดค่าคอม / อินเซนทีฟ':'';}
+let INC={cfg:{tiers:[{max:70,amt:1000},{max:90,amt:800},{max:null,amt:500}],tolerance:6,deduct:100,installAmt:100,repeatDays:7,calcDay:8,role:'technician',start:'2026-11'},locks:[],month:'',open:null};
+const dtMin=s=>{const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]).getTime()/6e4:null;};
+const addDays=(d,n)=>{const[y,m,dd]=d.split('-').map(Number);const t=new Date(y,m-1,dd+n);return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;};
+const mAdd=(k,n)=>{const[y,m]=k.split('-').map(Number);const t=new Date(y,m-1+n,1);return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}`;};
+const jDone=j=>normDate(j.completionDate||j.doneAt||'');
+// เงื่อนไข 6 ข้อของงาน 1 งาน
+function incConds(j){
+  const cfg=INC.cfg,c=[];
+  c.push({k:'done',ok:j.status==='done',label:'ปิดงานแล้ว',detail:j.status==='done'?fDate(jDone(j)):'ยังไม่ปิดงาน'});
+  const a=dtMin(j.appointAt),r=dtMin(j.arriveAt);let d1;
+  if(a==null)d1='ไม่มีเวลานัด';else if(r==null)d1='ไม่มีเวลาถึงหน้างาน';else d1=r<=a?`ถึงก่อนนัด ${Math.round(a-r)} นาที`:`สาย ${Math.round(r-a)} นาที`;
+  c.push({k:'c1',ok:a!=null&&r!=null&&r<=a,label:'1. ตรงต่อเวลา',detail:d1});
+  if(j.jobType==='install_nc'){
+    const d=jDone(j);let ok=true,det='',pend=false;
+    if(!j.customerCode){ok=false;det='ไม่มีรหัสลูกค้า';}
+    else if(d){const end=addDays(d,cfg.repeatDays);const rp=DB.jobs.find(x=>x.id!==j.id&&x.jobType==='repair'&&x.customerCode===j.customerCode&&normDate(x.reportDate)>=d&&normDate(x.reportDate)<=end);
+      if(rp){ok=false;det=`ซ่อมซ้ำ ${rp.jobNumber||''} (${fDate(rp.reportDate)})`;}else if(today()<end){pend=true;det=`รอครบ ${cfg.repeatDays} วัน (${fDate(end)})`;}else det=`ไม่มีซ่อมซ้ำถึง ${fDate(end)}`;}
+    c.push({k:'c2',ok,pend,label:`2. ไม่ซ่อมซ้ำใน ${cfg.repeatDays} วัน`,detail:det});
+  }else c.push({k:'c2',ok:true,na:true,label:'2. ไม่ซ่อมซ้ำ (เฉพาะงานติดตั้ง)',detail:'ไม่ใช้กับงานซ่อม'});
+  const vc=vCount(j.verify);
+  c.push({k:'c36',ok:vc===5,label:'3–6. เอกสาร · พิกัด · ภาพ 3 ส่วน · รายงานสรุป',detail:`ตรวจสอบ ${vc}/5`});
+  const fails=c.filter(x=>!x.ok);
+  return{pass:!fails.length,pend:c.some(x=>x.pend),checks:c,why:fails.map(x=>x.k==='done'?'ยังไม่ปิดงาน':x.k==='c1'?x.detail:x.k==='c2'?x.detail:`ตรวจ ${vc}/5`)};
+}
+function incChip(j){if(!INC_TYPES.includes(j.jobType))return'';const e=incConds(j);
+  return e.pass?`<div class="ic ${e.pend?'pend':'ok'}">${e.pend?'⏳ รอครบ 7 วัน':'✓ ผ่านเงื่อนไข'}</div>`:`<div class="ic bad" title="${e.why.join(' · ')}">✗ ${e.why[0]}${e.why.length>1?` +${e.why.length-1}`:''}</div>`;}
+function incCompute(m){
+  const cfg=INC.cfg,techs=DB.staff.filter(x=>x.role===cfg.role).map(x=>x.name);
+  const rep=DB.jobs.filter(j=>j.jobType==='repair'&&normDate(j.reportDate).slice(0,7)===m);
+  const N=rep.length,tiers=cfg.tiers,tier=tiers.find(t=>t.max==null||N<=t.max)||tiers[tiers.length-1],rate=+tier.amt||0;
+  const ins=DB.jobs.filter(j=>j.jobType==='install_nc'&&j.status==='done'&&jDone(j).slice(0,7)===m);
+  const ev=new Map([...rep,...ins].map(j=>[j.id,incConds(j)]));
+  const rows=techs.map(n=>{
+    const mr=rep.filter(j=>(j.assignees||[]).includes(n)),fr=mr.filter(j=>!ev.get(j.id).pass);
+    const over=Math.max(0,fr.length-cfg.tolerance),ded=Math.min(rate,over*cfg.deduct),lump=rate-ded;
+    const mi=ins.filter(j=>(j.assignees||[]).includes(n)),pi=mi.filter(j=>ev.get(j.id).pass),ia=pi.length*cfg.installAmt;
+    return{name:n,rep:mr.length,repFail:fr.length,over,ded,lump,ins:mi.length,insPass:pi.length,insAmt:ia,total:lump+ia,
+      fails:[...fr,...mi.filter(j=>!ev.get(j.id).pass)].map(j=>({id:j.id,no:j.jobNumber,type:j.jobType,why:ev.get(j.id).why.join(' · ')}))};
+  });
+  const calcDate=`${mAdd(m,1)}-${String(cfg.calcDay).padStart(2,'0')}`;
+  const untyped=DB.jobs.filter(j=>!j.jobType&&normDate(j.reportDate).slice(0,7)===m).length;
+  return{month:m,N,rate,tiers,rows,calcDate,ready:today()>=calcDate,pend:ins.filter(j=>ev.get(j.id).pend).length,untyped,insTotal:ins.length};
+}
+async function arriveNow(id){
+  const send=async geo=>{try{const r=await POST(`/api/jobs/${id}/arrive`,geo||{});const i=DB.jobs.findIndex(j=>j.id===id);if(i>=0)DB.jobs[i]=r.job;normAll();renderJobs();viewJob(id);toast(`บันทึกเวลาถึงหน้างาน ${r.job.arriveAt.slice(11,16)} น. แล้ว`);}catch(e){toast(e.message,'e');}};
+  if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>send({lat:p.coords.latitude,lng:p.coords.longitude}),()=>send(null),{timeout:8000,enableHighAccuracy:true});else send(null);
+}
+
+// ── incentive card ──
+function incDefaultMonth(){const c=today().slice(0,7),p=mAdd(c,-1);return INC.locks.some(l=>l.month===p)?c:p;}
+function renderInc(){
+  const el=document.getElementById('inc-card');if(!el)return;
+  if(!can('comm.view')&&!can('comm.all')){el.innerHTML='';return;}
+  if(!INC.month)INC.month=incDefaultMonth();
+  const m=INC.month,lock=INC.locks.find(l=>l.month===m),cfg=INC.cfg,admin=currentUser?.role==='admin';
+  const R=lock?.data||incCompute(m);
+  let rows=R.rows||[];if(!can('comm.all'))rows=rows.filter(r=>r.name===currentUser?.name);
+  const sum=rows.reduce((a,r)=>a+(+r.total||0),0);
+  const status=lock?`<span class="inc-st lk">🔒 ปิดรอบแล้ว · ${fDate(lock.locked_at.slice(0,10))} ${lock.locked_at.slice(11,16)} น. โดย ${lock.locked_by}</span>`:R.ready?'<span class="inc-st ok">✓ พร้อมปิดรอบ</span>':`<span class="inc-st est">ประมาณการ · คำนวณจริงได้ ${fDate(R.calcDate)}</span>`;
+  const tiers=R.tiers||cfg.tiers,maxT=Math.max(...tiers.filter(t=>t.max!=null).map(t=>t.max),R.N)*1.15||100;
+  const bar=`<div class="inc-bar"><div class="inc-fill" style="width:${Math.min(100,R.N/maxT*100)}%"></div>${tiers.filter(t=>t.max!=null).map(t=>`<i style="left:${t.max/maxT*100}%"><span>${t.max}</span></i>`).join('')}</div>
+    <div class="inc-tiers">${tiers.map((t,i)=>{const lo=i?tiers[i-1].max+1:0;const on=t.amt===R.rate&&(t.max==null||R.N<=t.max)&&(i===0||R.N>tiers[i-1].max);return`<span class="${on?'on':''}">${t.max==null?`> ${tiers[i-1].max}`:i?`${lo}–${t.max}`:`≤ ${t.max}`} งาน · ${fMoney(t.amt)}</span>`;}).join('')}</div>`;
+  el.innerHTML=`
+  <div class="inc-hd">
+    <div><div class="inc-t">🏆 อินเซนทีฟช่าง</div><div class="inc-sub">งานเดือน <b>${mLabel(m)}</b> → จ่ายรอบ <b>${mLabel(mAdd(m,1))}</b></div></div>
+    <div class="inc-nav"><button onclick="INC.month=mAdd(INC.month,-1);INC.open=null;renderInc()">‹</button><button onclick="INC.month=mAdd(INC.month,1);INC.open=null;renderInc()">›</button></div>
+    ${status}
+    <div class="inc-acts">${admin?`<button class="btn btn-out" onclick="incSettings()">⚙️ ตั้งค่า</button>${lock?`<button class="btn btn-out" onclick="incUnlock('${m}')">🔓 ยกเลิกปิดรอบ</button>`:`<button class="btn btn-primary" ${R.ready?'':'disabled title="ปิดรอบได้ตั้งแต่ '+fDate(R.calcDate)+'"'} onclick="incLock('${m}')">🔒 ยืนยันปิดรอบ</button>`}`:''}</div>
+  </div>
+  <div class="inc-kpi">
+    <div class="inc-k wide"><div class="l">งานซ่อมทั้งบริษัท</div><div class="v">${R.N} <small>งาน</small></div>${bar}</div>
+    <div class="inc-k"><div class="l">เงินเหมางานซ่อม</div><div class="v" style="color:#B45309">${fMoney(R.rate)}<small> /คน</small></div><div class="s">ไม่ผ่านเกิน ${cfg.tolerance} งาน หักงานละ ${fMoney(cfg.deduct)}</div></div>
+    <div class="inc-k"><div class="l">ติดตั้งเนต/เคเบิล</div><div class="v" style="color:#1D4ED8">${R.insTotal??0}<small> งาน</small></div><div class="s">${fMoney(cfg.installAmt)}/งาน/คน${R.pend?` · ⏳ รอครบ ${cfg.repeatDays} วัน ${R.pend} งาน`:''}</div></div>
+    <div class="inc-k"><div class="l">${can('comm.all')?'รวมอินเซนทีฟ':'อินเซนทีฟของฉัน'}</div><div class="v" style="color:#047857">${fMoney(sum)}</div><div class="s">${rows.length} คน</div></div>
+  </div>
+  ${!lock&&R.untyped?`<div class="inc-warn">⚠ มีงานเดือนนี้ ${R.untyped} งานยังไม่ระบุประเภท — ไม่ถูกนับในอินเซนทีฟ <a href="#" onclick="event.preventDefault();document.getElementById('jobs-jtf').value='none';document.getElementById('jobs-mf').value='${m}';mpSync('jobs-mf');showSec('jobs');renderJobs()">ไปกำหนดประเภท →</a></div>`:''}
+  <div class="tw"><table class="inc-tb"><thead><tr><th>ช่าง</th><th>งานซ่อม</th><th>ไม่ผ่าน</th><th>หัก</th><th>เงินเหมาสุทธิ</th><th>ติดตั้ง ผ่าน/ทั้งหมด</th><th>ค่าติดตั้ง</th><th>รวม</th></tr></thead><tbody>
+  ${rows.length?rows.map(r=>`<tr class="inc-row${INC.open===r.name?' on':''}" onclick="INC.open=INC.open==='${r.name.replace(/'/g,"\\'")}'?null:'${r.name.replace(/'/g,"\\'")}';renderInc()">
+    <td>${asgChips([r.name])}</td><td>${r.rep}</td><td>${r.repFail?`<b style="color:${r.repFail>cfg.tolerance?'#B91C1C':'#B45309'}">${r.repFail}</b>${r.repFail>cfg.tolerance?` <small>(เกิน ${r.over})</small>`:''}`:'0'}</td>
+    <td>${r.ded?`<span style="color:#B91C1C">−${fMoney(r.ded)}</span>`:'—'}</td><td><b>${fMoney(r.lump)}</b></td><td>${r.insPass}/${r.ins}</td><td>${fMoney(r.insAmt)}</td><td><span class="comm-val">${fMoney(r.total)}</span></td></tr>
+    ${INC.open===r.name?`<tr class="inc-det"><td colspan="8">${r.fails?.length?`<div class="inc-det-h">งานที่ไม่ผ่านเงื่อนไข (${r.fails.length})</div>${r.fails.map(f=>`<div class="inc-f"><a href="#" onclick="event.preventDefault();event.stopPropagation();viewJob('${f.id}')" class="tmono">${f.no||'—'}</a> ${jtBadge(f.type)} <span>${f.why}</span></div>`).join('')}`:'<div style="color:#047857;font-weight:700">✓ ทุกงานผ่านเงื่อนไข</div>'}</td></tr>`:''}`).join(''):`<tr class="empty"><td colspan="8">ไม่มีพนักงานในบทบาท "${roleLabel(cfg.role)}"</td></tr>`}
+  </tbody></table></div>`;
+}
+async function incLock(m){
+  const R=incCompute(m);
+  if(!confirm(`ยืนยันปิดรอบอินเซนทีฟงานเดือน ${mLabel(m)}?\n\nงานซ่อม ${R.N} งาน · อัตรา ${fMoney(R.rate)} · รวม ${fMoney(R.rows.reduce((a,r)=>a+r.total,0))}\nยอดจะถูกล็อก แก้ข้อมูลงานทีหลังจะไม่เปลี่ยนยอดนี้`))return;
+  try{const r=await POST(`/api/incentive/lock/${m}`,{snapshot:{...R,lockedFrom:'web'}});INC.locks=INC.locks.filter(l=>l.month!==m);INC.locks.push(r.lock);renderInc();toast(`ปิดรอบ ${mLabel(m)} แล้ว`);}
+  catch(e){toast(e.message,'e');}
+}
+async function incUnlock(m){
+  if(!confirm(`ยกเลิกปิดรอบงานเดือน ${mLabel(m)}?\nยอดจะกลับมาคำนวณสดจากข้อมูลปัจจุบัน`))return;
+  try{await DEL(`/api/incentive/lock/${m}`);INC.locks=INC.locks.filter(l=>l.month!==m);renderInc();toast('ยกเลิกปิดรอบแล้ว','w');}catch(e){toast(e.message,'e');}
+}
+let INCF=null;
+function incSettings(){INCF=JSON.parse(JSON.stringify(INC.cfg));incSetRender();document.getElementById('inc-ov').classList.add('open');}
+function incSetRender(){const c=INCF;
+  document.getElementById('inc-set-body').innerHTML=`
+  <div class="fl" style="margin-bottom:6px">อัตราเงินเหมางานซ่อม (ตามจำนวนงานซ่อมทั้งบริษัท/เดือน)</div>
+  ${c.tiers.map((t,i)=>`<div class="rs-row"><span>${t.max==null?'มากกว่าขั้นก่อนหน้า':'ไม่เกิน'}</span>${t.max==null?'':`<input type="number" class="fi" value="${t.max}" onchange="INCF.tiers[${i}].max=+this.value"> <span>งาน</span>`}<span style="margin-left:auto">ได้</span><input type="number" class="fi" style="width:100px" value="${t.amt}" onchange="INCF.tiers[${i}].amt=+this.value"><span>บาท/คน</span></div>`).join('')}
+  <div class="inc-grid">
+    <label>ไม่ผ่านได้ไม่เกิน (งาน)<input type="number" class="fi" value="${c.tolerance}" onchange="INCF.tolerance=+this.value"></label>
+    <label>หักงานที่เกิน งานละ (บาท)<input type="number" class="fi" value="${c.deduct}" onchange="INCF.deduct=+this.value"></label>
+    <label>ติดตั้งเนต/เคเบิล งานละ (บาท/คน)<input type="number" class="fi" value="${c.installAmt}" onchange="INCF.installAmt=+this.value"></label>
+    <label>ตรวจซ่อมซ้ำภายใน (วัน)<input type="number" class="fi" value="${c.repeatDays}" onchange="INCF.repeatDays=+this.value"></label>
+    <label>คำนวณได้วันที่ (ของเดือนถัดไป)<input type="number" class="fi" min="1" max="28" value="${c.calcDay}" onchange="INCF.calcDay=+this.value"></label>
+    <label>บทบาทที่ได้รับเงินเหมา<select class="fsel" onchange="INCF.role=this.value">${DB.roles.map(r=>`<option value="${r.id}"${r.id===c.role?' selected':''}>${r.label}</option>`).join('')}</select></label>
+  </div>`;}
+async function incSaveCfg(){try{const r=await PUT('/api/incentive/config',INCF);INC.cfg=r.config;cm('inc-ov');renderInc();renderJobs();toast('บันทึกการตั้งค่าอินเซนทีฟแล้ว');}catch(e){toast(e.message,'e');}}
+
 // ━━━━ FILE VIEWER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 let FV_URL=null;
 function dataToBlobUrl(d){const[h,b]=d.split(',');const mime=(h.match(/data:([^;]+)/)||[])[1]||'application/octet-stream';const bin=atob(b);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:mime}));}
@@ -2138,7 +2309,8 @@ async function enterApp(){
   startClock();
   try{
     const safe=p=>GET(p).catch(e=>{if(e.status===403)return{};throw e;});
-    const[jr,sr,str,rr,chr]=await Promise.all([safe('/api/jobs'),safe('/api/sales'),GET('/api/staff'),safe('/api/roles'),safe('/api/channels')]);
+    const[jr,sr,str,rr,chr,inr]=await Promise.all([safe('/api/jobs'),safe('/api/sales'),GET('/api/staff'),safe('/api/roles'),safe('/api/channels'),safe('/api/incentive')]);
+    if(inr&&inr.config){INC.cfg=inr.config;INC.locks=inr.locks||[];}
     DB.channels=chr.channels||[];
     DB.jobs=jr.jobs||[];DB.sales=sr.sales||[];DB.staff=str.staff||[];if(rr.roles)DB.roles=rr.roles;normAll();
     populateSels();renderJobs();renderSales();updBadges();['jobs-mf','sales-mf','comm-mf','logs-mf'].forEach(mpSync);updAdminUI();showFirstSec();
@@ -2374,14 +2546,17 @@ async function delRole(id){
 // ━━━━ AUDIT LOG ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 let LG={rows:[],total:0,eid:null,elabel:''};
 const LOG_ACT={create:['เพิ่ม','#059669','#D1FAE5'],update:['แก้ไข','#1D4ED8','#DBEAFE'],delete:['ลบ','#DC2626','#FEE2E2'],login:['เข้าระบบ','#475569','#F1F5F9'],login_fail:['เข้าระบบไม่สำเร็จ','#B45309','#FEF3C7'],pin_change:['เปลี่ยนรหัส','#7C3AED','#EDE9FE'],pin_reset:['ตั้งรหัสให้','#7C3AED','#EDE9FE']};
-const LOG_ENT={check:'เช็คช่อง',channel:'รายชื่อช่อง',job:'งานช่าง',sale:'งานขาย',staff:'พนักงาน',role:'บทบาท',auth:'ระบบ'};
-const F_LABEL={jobNumber:'เลขงาน',reportDate:'วันที่แจ้ง',customer:'ลูกค้า',phone:'เบอร์',details:'รายละเอียด',dueDate:'กำหนดส่ง',techReport:'รายงานช่าง',status:'สถานะ',assignees:'ผู้รับงาน',completionDate:'วันที่เสร็จ',serviceFee:'ค่าบริการ',verify:'ตรวจสอบ',receiptData:'ใบเสร็จ',jobFormData:'ใบงาน',saleDate:'วันที่ขาย',amount:'มูลค่า',commType:'ประเภท',staff:'พนักงาน',name:'ชื่อ',role:'บทบาท',label:'ชื่อบทบาท','perms+':'เพิ่มสิทธิ์','perms-':'ลบสิทธิ์',perms:'สิทธิ์',pin:'รหัสผ่าน',payCycle:'รอบชำระ',chStatus:'สถานะช่อง',note:'หมายเหตุ',chAllOk:'เช็คทั้งหมด',import:'นำเข้า',num:'เลขช่อง',grp:'กลุ่ม',active:'ใช้งาน',slots:'ช่วงเวลา',roster:'เวร',result:'ผลการเช็ค',slot:'รอบ',checker:'ชื่อผู้เช็ค',entered:'เช็คเมื่อ'};
+const LOG_ENT={incentive:'อินเซนทีฟ',check:'เช็คช่อง',channel:'รายชื่อช่อง',job:'งานช่าง',sale:'งานขาย',staff:'พนักงาน',role:'บทบาท',auth:'ระบบ'};
+const F_LABEL={jobNumber:'เลขงาน',reportDate:'วันที่แจ้ง',customer:'ลูกค้า',phone:'เบอร์',details:'รายละเอียด',dueDate:'กำหนดส่ง',techReport:'รายงานช่าง',status:'สถานะ',assignees:'ผู้รับงาน',completionDate:'วันที่เสร็จ',serviceFee:'ค่าบริการ',verify:'ตรวจสอบ',receiptData:'ใบเสร็จ',jobFormData:'ใบงาน',saleDate:'วันที่ขาย',amount:'มูลค่า',commType:'ประเภท',staff:'พนักงาน',name:'ชื่อ',role:'บทบาท',label:'ชื่อบทบาท','perms+':'เพิ่มสิทธิ์','perms-':'ลบสิทธิ์',perms:'สิทธิ์',pin:'รหัสผ่าน',payCycle:'รอบชำระ',jobType:'ประเภทงาน',customerCode:'รหัสลูกค้า',appointAt:'นัดหมาย',arriveAt:'ถึงหน้างาน',total:'ยอดรวม',people:'จำนวนคน',month:'เดือน',locked_at:'ปิดรอบเมื่อ',locked_by:'ปิดรอบโดย',chStatus:'สถานะช่อง',note:'หมายเหตุ',chAllOk:'เช็คทั้งหมด',import:'นำเข้า',num:'เลขช่อง',grp:'กลุ่ม',active:'ใช้งาน',slots:'ช่วงเวลา',roster:'เวร',result:'ผลการเช็ค',slot:'รอบ',checker:'ชื่อผู้เช็ค',entered:'เช็คเมื่อ'};
 const ST_L={pending:'รอดำเนินการ',active:'กำลังดำเนินการ',done:'สำเร็จ'};
 function fmtV(f,v){
   if((v===''||v==null)&&f==='payCycle')return'<i class="lg-e">อัตโนมัติ</i>';
   if(v===''||v==null)return'<i class="lg-e">ว่าง</i>';
   if(f==='status')return ST_L[v]||v;
   if(f==='payCycle')return mLabel(v);
+  if(f==='jobType')return JT[v]?.[0]||v;
+  if(f==='appointAt'||f==='arriveAt')return String(v).replace('T',' ');
+  if(f.startsWith('inc.'))return String(v).replace(/[{}"\[\]]/g,' ');
   if(f==='active')return(v===1||v===true||v==='1')?'ใช้งาน':'ปิด';
   if(f==='serviceFee'||f==='amount')return fMoney(v);
   if(/Date$/.test(f))return fDate(v);
@@ -2477,6 +2652,7 @@ function renderJobs(){
     if(mFilter&&!j.reportDate?.startsWith(mFilter))return false;
     if(sf&&j.status!==sf)return false;
     if(tf&&!(j.assignees||[]).includes(tf))return false;
+    {const jt=document.getElementById('jobs-jtf')?.value;if(jt&&(jt==='none'?!!j.jobType:j.jobType!==jt))return false;}
     if(q&&!j.customer?.toLowerCase().includes(q)&&!(j.jobNumber||'').toLowerCase().includes(q))return false;
     return true;
   });
@@ -2495,7 +2671,7 @@ function renderJobs(){
     const fileCell=`<div class="fv-col">${hasRcpt?fvBtn(`viewJobFile('${j.id}','rcpt')`,'🧾 ดูใบเสร็จ','r'):''}${hasForm?fvBtn(`viewJobFile('${j.id}','form')`,'📋 ดูใบงาน','f'):''}${hasRcpt?'':(can('jobs.upload')?`<button class="btn-upload-quick rcpt" onclick="openQuickUpload('${j.id}','rcpt')">+ ใบเสร็จ</button>`:`<span style="font-size:11px;color:var(--faint)">ยังไม่แนบ</span>`)}</div>`;
     const od=overdueDays(j);
     return`<tr class="${od>0?'od-row':''}">
-      <td class="tmono">${j.jobNumber||'—'}</td>
+      <td class="tmono">${j.jobNumber||'—'}<div>${jtBadge(j.jobType)}</div></td>
       <td style="font-size:12.5px;white-space:nowrap">${fDate(j.reportDate)}</td>
       <td style="font-size:12.5px;white-space:nowrap">${dueCell(j,od)}</td>
       <td><div class="tn">${j.customer}</div><div class="ts">${j.phone||''}</div></td>
@@ -2504,7 +2680,7 @@ function renderJobs(){
       <td>${sbadge(j.status)}</td>
       <td><div class="vtrack">${vdots(j.verify,can('jobs.verify')?j.id:null)}</div><div style="font-size:10px;color:var(--faint);margin-top:2px;font-weight:700">${vc}/5</div></td>
       <td style="font-weight:700">${j.serviceFee?fMoney(j.serviceFee):'<span style="color:var(--faint)">—</span>'}</td>
-      <td>${comm!==null?`<span class="comm-val">${fMoney(comm)}</span>${payTag(jobPayMonth(j),!!j.payCycle)}`:`<span class="comm-na">${cjcWhy(j)}</span>`}</td>
+      <td>${comm!==null?`<span class="comm-val">${fMoney(comm)}</span>${payTag(jobPayMonth(j),!!j.payCycle)}`:`<span class="comm-na">${cjcWhy(j)}</span>`}${incChip(j)}</td>
       <td>${fileCell}</td>
       <td><div class="ta">
         <button class="btn btn-ghost btn-icon" onclick="viewJob('${j.id}')"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
@@ -2592,6 +2768,11 @@ function openJobModal(id=null){
   document.getElementById('jfhint').style.color='';
   if(job){
     document.getElementById('job-number').value=job.jobNumber||'';
+    document.getElementById('job-type').value=job.jobType||'';
+    document.getElementById('job-ccode').value=job.customerCode||'';
+    document.getElementById('job-appoint').value=job.appointAt||'';
+    document.getElementById('job-arrive').value=job.arriveAt||'';
+    document.getElementById('job-arrive-hint').textContent=job.arriveBy?`บันทึกโดย ${job.arriveBy}${job.arriveGeo?' · มีพิกัด':''}`:'ผู้ดูแลช่างกรอก หรือช่างกด "📍 ถึงหน้างาน"';
     document.getElementById('job-report-date').value=job.reportDate||'';
     document.getElementById('job-customer').value=job.customer||'';
     document.getElementById('job-phone').value=job.phone||'';
@@ -2610,11 +2791,12 @@ function openJobModal(id=null){
     document.getElementById('job-number').value='';
     document.getElementById('job-report-date').value=today();
     document.getElementById('job-paycycle').innerHTML=cycleOpts('',null);
-    ['job-customer','job-phone','job-details','job-due','job-tech','job-cdate','job-fee'].forEach(id=>document.getElementById(id).value='');
+    ['job-customer','job-phone','job-details','job-due','job-tech','job-cdate','job-fee','job-type','job-ccode','job-appoint','job-arrive'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('job-arrive-hint').textContent='ผู้ดูแลช่างกรอก หรือช่างกด "📍 ถึงหน้างาน"';
     document.getElementById('job-status').value='pending';
     Array.from(document.getElementById('job-assignees').options).forEach(o=>o.selected=false);
   }
-  toggleCDate();updCommPrev();
+  toggleCDate();updCommPrev();jtForm();
   document.getElementById('job-ov').classList.add('open');
 }
 function toggleCDate(){const v=document.getElementById('job-status').value;document.getElementById('cdate-grp').style.display=v==='done'?'flex':'none';if(v==='done'&&!document.getElementById('job-cdate').value)document.getElementById('job-cdate').value=today();updCommPrev();}
@@ -2691,6 +2873,9 @@ async function saveJob(){
   const num=document.getElementById('job-number').value.trim();
   const cust=document.getElementById('job-customer').value.trim();
   if(!num||!cust){toast('กรุณากรอกเลขที่งานและชื่อลูกค้า','e');return;}
+  const jtype=document.getElementById('job-type').value,ccode=document.getElementById('job-ccode').value.trim(),appt=document.getElementById('job-appoint').value;
+  if(!jtype){toast('กรุณาเลือกประเภทงาน','e');document.getElementById('job-type').focus();return;}
+  if(INC_TYPES.includes(jtype)&&(!ccode||!appt)){toast('งานซ่อม / ติดตั้งเนต-เคเบิล ต้องกรอกรหัสลูกค้าและเวลานัดหมาย','e');return;}
   setLd('job-sbtn',true);
   const status=document.getElementById('job-status').value;
   const body={
@@ -2702,6 +2887,7 @@ async function saveJob(){
     serviceFee:parseFloat(document.getElementById('job-fee').value)||0,
     receiptData:rcptJ,receiptName:rcptJN,jobFormData:formJ,jobFormName:formJN,verify:{...VS},
     payCycle:document.getElementById('job-paycycle').value,
+    jobType:jtype,customerCode:ccode,appointAt:appt,arriveAt:document.getElementById('job-arrive').value,
   };
   try{
     if(editJobId){const r=await PUT(`/api/jobs/${editJobId}`,body);const i=DB.jobs.findIndex(j=>j.id===editJobId);if(i>=0)DB.jobs[i]=r.job;}
@@ -2722,7 +2908,7 @@ function viewJob(id){
   document.getElementById('det-body').innerHTML=`
     <div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-        <span class="tmono" style="font-size:17px;font-weight:900">${j.jobNumber||'—'}</span>${sbadge(j.status)}
+        <span class="tmono" style="font-size:17px;font-weight:900">${j.jobNumber||'—'} ${jtBadge(j.jobType)}</span>${sbadge(j.status)}
       </div>
       <div class="dg">
         <div class="di"><div class="dl">ลูกค้า</div><div class="dv">${j.customer}</div></div>
@@ -2730,7 +2916,12 @@ function viewJob(id){
         <div class="di"><div class="dl">วันที่แจ้ง</div><div class="dv">${fDate(j.reportDate)}</div></div>
         <div class="di"><div class="dl">กำหนดส่ง</div><div class="dv">${fDate(j.dueDate||j.due)}</div></div>
         ${j.completionDate?`<div class="di"><div class="dl">วันที่เสร็จ</div><div class="dv">${fDate(j.completionDate)}</div></div>`:''}
+        <div class="di"><div class="dl">รหัสลูกค้า</div><div class="dv">${j.customerCode||'—'}</div></div>
+        <div class="di"><div class="dl">นัดหมาย</div><div class="dv">${j.appointAt?fDate(j.appointAt.slice(0,10))+' '+j.appointAt.slice(11,16)+' น.':'—'}</div></div>
+        <div class="di"><div class="dl">ถึงหน้างาน</div><div class="dv">${j.arriveAt?fDate(j.arriveAt.slice(0,10))+' '+j.arriveAt.slice(11,16)+' น.':'—'}${j.arriveGeo?` <a href="https://maps.google.com/?q=${j.arriveGeo}" target="_blank" rel="noopener" style="font-size:12px">📍 แผนที่</a>`:''}${j.arriveBy?`<div style="font-size:11px;color:var(--muted)">โดย ${j.arriveBy}</div>`:''}</div></div>
       </div>
+      ${!j.arriveAt&&j.status!=='done'&&((j.assignees||[]).includes(currentUser?.name)||can('jobs.verify')||can('jobs.edit'))?`<button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:14px" onclick="arriveNow('${j.id}')">📍 ถึงหน้างาน — บันทึกเวลาตอนนี้</button>`:''}
+      ${INC_TYPES.includes(j.jobType)?(()=>{const e=incConds(j);return`<div class="inc-box ${e.pass?(e.pend?'pend':'ok'):'bad'}"><div class="inc-box-h">เงื่อนไขอินเซนทีฟ · ${e.pass?(e.pend?'⏳ ผ่าน (รอครบระยะตรวจ)':'✓ ผ่านครบ'):'✗ ไม่ผ่าน'}</div>${e.checks.map(c=>`<div class="inc-ck ${c.na?'na':c.ok?(c.pend?'pend':'ok'):'bad'}"><b>${c.na?'–':c.ok?(c.pend?'⏳':'✓'):'✗'}</b><span>${c.label}</span><small>${c.detail||''}</small></div>`).join('')}</div>`;})():''}
       <div style="margin-bottom:14px"><div class="dl" style="font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px">รายละเอียด</div><div class="dbox">${j.details||'—'}</div></div>
       <div style="margin-bottom:14px"><div class="dl" style="font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px">รายงานช่าง / การแก้ไขก่อนปิดงาน</div><div class="dbox" style="white-space:pre-wrap">${(j.techReport||'').replace(/</g,'&lt;')||'<span style="color:var(--faint)">ยังไม่มีรายงานจากช่าง</span>'}</div></div>
       <div style="margin-bottom:14px"><div class="dl" style="font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">ตรวจสอบ ${vCount(j.verify)}/5</div><div class="vtrack" style="flex-wrap:wrap">${vdots(j.verify,null)}</div></div>
@@ -2882,6 +3073,7 @@ async function cyMove(){
 function commTab(t){commTabCur=t;document.querySelectorAll('#comm-seg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   document.getElementById('cm-tw-tech').style.display=t==='tech'?'':'none';document.getElementById('cm-tw-sale').style.display=t==='sale'?'':'none';}
 function renderCommission(){
+  try{renderInc();}catch(e){console.error(e);}
   const mFilter=document.getElementById('comm-mf').value;
   const pp={};const P=n=>pp[n]||(pp[n]={tech:[],sale:[]});
   DB.jobs.forEach(j=>{
@@ -3241,9 +3433,9 @@ async function saveVP(){
 // ━━━━ IMPORT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 const IMP={
   jobs:{
-    headers:['เลขงาน','วันที่','ลูกค้า','เบอร์','รายละเอียด','ผู้รับงาน','สถานะ','ค่าบริการ','กำหนดส่ง','รายงานช่าง (การแก้ไขก่อนปิดงาน)','วันที่เสร็จ'],
-    example:'JB-0001,2026-10-15,นายสมชาย ใจดี,0812345678,สัญญาณภาพไม่ชัด,สมหมาย|สมศักดิ์,done,500,2026-10-17,"เปลี่ยนหัว F-Type, ปรับจานใหม่",2026-10-16',
-    hint:`<strong>รูปแบบ CSV งานช่าง:</strong><br><code>เลขงาน</code>, <code>วันที่ (YYYY-MM-DD)</code>, <code>ชื่อลูกค้า</code>, <code>เบอร์</code>, <code>รายละเอียด</code>, <code>ผู้รับงาน (ใช้ | คั่นหลายคน)</code>, <code>สถานะ (pending/active/done)</code>, <code>ค่าบริการ</code>, <code>กำหนดส่ง</code>, <code>รายงานช่าง — การแก้ไขก่อนปิดงาน</code>, <code>วันที่เสร็จ</code><br><span style="color:var(--muted)">3 คอลัมน์ท้ายไม่บังคับ · ถ้าข้อความมีจุลภาค ( , ) ให้ครอบด้วย " "</span>`
+    headers:['เลขงาน','วันที่','ลูกค้า','เบอร์','รายละเอียด','ผู้รับงาน','สถานะ','ค่าบริการ','กำหนดส่ง','รายงานช่าง (การแก้ไขก่อนปิดงาน)','วันที่เสร็จ','ประเภทงาน','รหัสลูกค้า','วันเวลานัด','เวลาถึงหน้างาน'],
+    example:'JB-0001,2026-10-15,นายสมชาย ใจดี,0812345678,สัญญาณภาพไม่ชัด,สมหมาย|สมศักดิ์,done,500,2026-10-17,"เปลี่ยนหัว F-Type, ปรับจานใหม่",2026-10-16,งานซ่อม,C-10234,2026-10-16 09:00,2026-10-16 08:50',
+    hint:`<strong>รูปแบบ CSV งานช่าง:</strong><br><code>เลขงาน</code>, <code>วันที่ (YYYY-MM-DD)</code>, <code>ชื่อลูกค้า</code>, <code>เบอร์</code>, <code>รายละเอียด</code>, <code>ผู้รับงาน (ใช้ | คั่นหลายคน)</code>, <code>สถานะ (pending/active/done)</code>, <code>ค่าบริการ</code>, <code>กำหนดส่ง</code>, <code>รายงานช่าง</code>, <code>วันที่เสร็จ</code>, <code>ประเภทงาน (งานซ่อม / ติดตั้งเนตเคเบิล / ติดตั้งกล้อง / ติดตั้งอื่นๆ / บริการอื่นๆ)</code>, <code>รหัสลูกค้า</code>, <code>วันเวลานัด (YYYY-MM-DD HH:MM)</code>, <code>เวลาถึงหน้างาน</code><br><span style="color:var(--muted)">คอลัมน์ที่ 9 เป็นต้นไปไม่บังคับ · ถ้าข้อความมีจุลภาค ( , ) ให้ครอบด้วย " "</span>`
   },
   sales:{
     headers:['วันที่','ลูกค้า','เบอร์','รายละเอียด','มูลค่า','ประเภท','พนักงาน'],
@@ -3322,9 +3514,10 @@ async function doImport(){
   for(const row of impRows){
     try{
       if(impType==='jobs'){
-        const[jn,dt,cust,ph,det,asgn,st,fee,due,tech,cdt]=row;if(!jn||!cust)continue;
+        const[jn,dt,cust,ph,det,asgn,st,fee,due,tech,cdt,jty,cc,apt,arr]=row;if(!jn||!cust)continue;
+        const jtv=parseJT(jty);
         const stv=['pending','active','done'].includes((st||'').trim())?(st||'pending').trim():'pending';
-        await POST('/api/jobs',{due:normDate((due||'').trim()),techReport:(tech||'').trim(),completionDate:stv==='done'?normDate((cdt||'').trim()):'',jobNumber:jn.trim(),reportDate:normDate(dt?.trim())||today(),customer:cust.trim(),phone:(ph||'').trim(),details:(det||'').trim(),status:['pending','active','done'].includes((st||'').trim())?(st||'pending').trim():'pending',assignees:(asgn||'').trim().split('|').map(a=>a.trim()).filter(Boolean),serviceFee:parseFloat((fee||'').replace(/[^\d.]/g,''))||0,verify:{}});ok++;
+        await POST('/api/jobs',{jobType:jtv,customerCode:(cc||'').trim(),appointAt:(apt||'').trim(),arriveAt:(arr||'').trim(),due:normDate((due||'').trim()),techReport:(tech||'').trim(),completionDate:stv==='done'?normDate((cdt||'').trim()):'',jobNumber:jn.trim(),reportDate:normDate(dt?.trim())||today(),customer:cust.trim(),phone:(ph||'').trim(),details:(det||'').trim(),status:['pending','active','done'].includes((st||'').trim())?(st||'pending').trim():'pending',assignees:(asgn||'').trim().split('|').map(a=>a.trim()).filter(Boolean),serviceFee:parseFloat((fee||'').replace(/[^\d.]/g,''))||0,verify:{}});ok++;
       }else{
         const[dt,cust,ph,det,amt,type,staff]=row;if(!cust)continue;
         await POST('/api/sales',{date:(dt||'').trim()||today(),customer:cust.trim(),phone:(ph||'').trim(),details:(det||'').trim(),amount:parseFloat((amt||'').replace(/[^\d.]/g,''))||0,commType:['project','net-cable'].includes((type||'').trim())?(type||'net-cable').trim():'net-cable',staff:(staff||'').trim()||DB.staff[0]?.name||''});ok++;
