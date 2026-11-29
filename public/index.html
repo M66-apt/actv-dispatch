@@ -443,6 +443,11 @@ tr.lg-del td{background:#FFF7F7}tr.lg-warn td{background:#FFFBEB}
 /* ══ BATCH 6 ═══ */
 .sticky-head{position:sticky;top:0;z-index:150;box-shadow:0 2px 10px rgba(15,23,42,.06)}
 .sticky-head .topbar{position:static}
+.btn.btn-sm{padding:4px 10px;font-size:11.5px;min-height:0;height:auto}
+.vp-has{display:flex;align-items:center;gap:6px;margin-bottom:8px;font-size:12px;color:var(--green);font-weight:700}
+.vp-has span{flex:1}
+.vp-hint{font-size:11.5px;font-weight:700;margin-top:6px;color:var(--blue)}
+.vp-hint.ok{color:var(--green)}.vp-hint.bad{color:#B45309;background:#FEF3C7;padding:6px 8px;border-radius:8px}
 tr.jrow{cursor:pointer}
 tr.jrow:hover td{background:#F5F8FF}
 .jdate{white-space:nowrap;font-size:12.5px;line-height:1.5}
@@ -2299,8 +2304,11 @@ function openFV(title,data,name){
   document.getElementById('fv-ov').classList.add('open');
 }
 function fvZoom(){const b=document.getElementById('fv-body');b.classList.toggle('zoom');document.getElementById('fv-zoom').textContent=b.classList.contains('zoom')?'🔍 พอดีจอ':'🔍 ขยาย';}
+// ใบงาน: ไฟล์หลักอยู่ที่ jobFormData · งานเก่าที่ส่งผ่านปุ่ม "ส่งใบงาน" เก็บไฟล์ไว้ใน verify.v2
+function jobForm(j){if(j?.jobFormData)return{data:j.jobFormData,name:j.jobFormName||''};const v=j?.verify?.v2;return typeof v==='string'&&v.startsWith('data:')?{data:v,name:'ใบงาน'}:null;}
 function viewJobFile(id,kind){const j=DB.jobs.find(x=>x.id===id);if(!j)return;
-  kind==='rcpt'?openFV(`ใบเสร็จ · ${j.jobNumber||''} ${j.customer||''}`,j.receiptData,j.receiptName):openFV(`ใบงาน · ${j.jobNumber||''} ${j.customer||''}`,j.jobFormData,j.jobFormName);}
+  if(kind==='rcpt')return openFV(`ใบเสร็จ · ${j.jobNumber||''} ${j.customer||''}`,j.receiptData,j.receiptName);
+  const f=jobForm(j);if(f)openFV(`ใบงาน · ${j.jobNumber||''} ${j.customer||''}`,f.data,f.name);}
 function viewSaleFile(id){const x=DB.sales.find(y=>y.id===id);if(!x)return;openFV(`ใบเสร็จ · ${x.customer||''}`,x.receiptData,x.receiptName);}
 const fvBtn=(on,label,cls)=>`<button class="fv-btn ${cls}" onclick="event.stopPropagation();${on}">${label}</button>`;
 
@@ -2679,7 +2687,7 @@ function renderJobs(){
     const comm=cjc(j),vc=Object.values(j.verify||{}).filter(Boolean).length;
     const chips=asgChips(j.assignees);
     // file attachment column
-    const hasRcpt=!!j.receiptData,hasForm=!!j.jobFormData;
+    const hasRcpt=!!j.receiptData,hasForm=!!jobForm(j);
     const fileCell=`<div class="fv-col">${hasRcpt?fvBtn(`viewJobFile('${j.id}','rcpt')`,'🧾 ดูใบเสร็จ','r'):''}${hasForm?fvBtn(`viewJobFile('${j.id}','form')`,'📋 ดูใบงาน','f'):''}${hasRcpt?'':(can('jobs.upload')?`<button class="btn-upload-quick rcpt" onclick="openQuickUpload('${j.id}','rcpt')">+ ใบเสร็จ</button>`:`<span style="font-size:11px;color:var(--faint)">ยังไม่แนบ</span>`)}</div>`;
     const od=overdueDays(j);
     const apt=j.appointAt?`<span>🕘 นัด ${fDate(j.appointAt.slice(0,10))} ${j.appointAt.slice(11,16)}</span>`:'';
@@ -2947,7 +2955,7 @@ function viewJob(id){
       <div class="dsep"></div>
       <div style="display:flex;gap:8px">
         ${j.receiptData?fvBtn(`viewJobFile('${j.id}','rcpt')`,'🧾 ดูใบเสร็จ','r big'):'<span class="fv-none">🧾 ยังไม่มีใบเสร็จ</span>'}
-        ${j.jobFormData?fvBtn(`viewJobFile('${j.id}','form')`,'📋 ดูใบงาน','f big'):'<span class="fv-none">📋 ยังไม่มีใบงาน</span>'}
+        ${jobForm(j)?fvBtn(`viewJobFile('${j.id}','form')`,'📋 ดูใบงาน','f big'):'<span class="fv-none">📋 ยังไม่มีใบงาน</span>'}
       </div>
     </div>
   `;
@@ -3309,8 +3317,9 @@ function buildVPBody(k,cur){
     <input id="vp-v1" type="text" class="fs" placeholder="เช่น 09:30 น. หรือ 2 ชั่วโมง 30 นาที" value="${val}" style="width:100%;box-sizing:border-box">`;
   }
   if(k==='v2'){
-    return`<label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">อัพโหลดใบส่งงาน (รูปภาพ / PDF)</label>
-    ${cur?`<div style="font-size:12px;color:var(--green);margin-bottom:8px;display:flex;align-items:center;gap:4px"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>มีไฟล์แนบอยู่แล้ว</div>`:''}
+    const j=DB.jobs.find(x=>x.id===vpJobId),f=jobForm(j);
+    return`<label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">อัพโหลดใบส่งงาน (รูปภาพ / PDF) · เลขงาน <b class="tmono">${j?.jobNumber||'—'}</b></label>
+    ${f?`<div class="vp-has"><span>✓ มีใบงานแนบอยู่แล้ว</span><button class="btn btn-out btn-sm" onclick="viewJobFile('${j.id}','form')">ดูใบงาน</button>${can('jobs.upload')||can('jobs.edit')||can('jobs.verify')?`<button class="btn btn-red-ghost btn-sm" onclick="vpDelForm()">ลบ</button>`:''}</div>`:cur?`<div class="vp-has"><span>✓ ติ๊กส่งใบงานแล้ว (ไม่มีไฟล์)</span><button class="btn btn-red-ghost btn-sm" onclick="vpDelForm()">ยกเลิก</button></div>`:''}
     <input type="file" id="vp-v2f" accept="image/*,.pdf" onchange="vpFileChange(this)" style="display:none">
     <button class="btn btn-out" onclick="document.getElementById('vp-v2f').click()" style="width:100%">เลือกไฟล์ใบส่งงาน</button>
     <div id="vp-v2prev" style="margin-top:8px;font-size:12px;color:var(--blue)"></div>`;
@@ -3347,16 +3356,32 @@ function renderVPImgSlots(imgs){
   }
   return slots.join('');
 }
+let vpFormName='',vpFormOk=null;
 function vpFileChange(inp){
   const file=inp.files[0];if(!file)return;
-  if(file.size>5*1024*1024){toast('ไฟล์ใหญ่เกิน 5MB','e');return;}
-  const r=new FileReader();
-  r.onload=e=>{
-    vpTempData=e.target.result;
-    const prev=document.getElementById('vp-v2prev');
-    if(prev)prev.innerHTML=vpTempData.startsWith('data:image')?`<img src="${vpTempData}" style="max-height:80px;border-radius:6px">`:`📄 ${file.name}`;
-  };
-  r.readAsDataURL(file);
+  upLoad(file,e=>{
+    vpTempData=e.target.result;vpFormName=file.name;vpFormOk=null;
+    const prev=document.getElementById('vp-v2prev');if(!prev)return;
+    prev.innerHTML=(vpTempData.startsWith('data:image')?`<img src="${vpTempData}" style="max-height:80px;border-radius:6px">`:`📄 ${file.name}`)+'<div id="vp-v2hint" class="vp-hint"></div>';
+    const hn=document.getElementById('vp-v2hint'),jn=DB.jobs.find(x=>x.id===vpJobId)?.jobNumber||'',mine=vpTempData;
+    const set=(ok,msg)=>{vpFormOk=ok;hn.className='vp-hint '+(ok===true?'ok':ok===false?'bad':'');hn.textContent=msg;};
+    if(!jn)return set(null,'');
+    if(ocrNorm(file.name).includes(ocrNorm(jn)))return set(true,'✓ ชื่อไฟล์ตรงกับเลขงาน');
+    if(!vpTempData.startsWith('data:image'))return set(false,`⚠ ชื่อไฟล์ไม่มีเลขงาน "${jn}" (PDF อ่านข้อความไม่ได้) — ตรวจสอบด้วยตนเอง`);
+    set(null,'🔍 กำลังอ่านเลขงานบนรูป...');
+    ocrMatch(vpTempData,jn,p=>{if(vpTempData===mine)hn.textContent=`🔍 กำลังอ่านเลขงานบนรูป... ${p}%`;})
+      .then(r=>{if(vpTempData!==mine)return;r.ok?set(true,'✓ พบเลขงานบนรูป ตรงกับงานนี้'):set(false,`⚠ ไม่พบเลขงาน "${jn}" บนรูป — อาจแนบผิดงาน`);})
+      .catch(()=>{if(vpTempData===mine)set(false,'⚠ อ่านข้อความบนรูปไม่สำเร็จ — ตรวจสอบด้วยตนเอง');});
+  });
+}
+async function vpDelForm(){
+  const j=DB.jobs.find(x=>x.id===vpJobId);if(!j)return;
+  if(!confirm(`ลบใบงานของ ${j.jobNumber||''} ?\nรายการตรวจสอบ "ส่งใบงาน" จะถูกยกเลิกด้วย`))return;
+  const body={...j,jobFormData:'',jobFormName:'',verify:{...(j.verify||{}),v2:null}};
+  if(j.status==='done')body.status=j.techReport?'active':'pending';
+  try{const r=await PUT(`/api/jobs/${j.id}`,body);const i=DB.jobs.findIndex(x=>x.id===j.id);if(i>=0)DB.jobs[i]=r.job;
+    closeVP();renderJobs();updBadges();if(document.getElementById('det-ov').classList.contains('open'))viewJob(j.id);toast('ลบใบงานแล้ว — สถานะงานกลับเป็นยังไม่เสร็จ','e');}
+  catch(e){toast('ลบไม่สำเร็จ: '+e.message,'e');}
 }
 function vpAddImg(){
   const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
@@ -3421,19 +3446,28 @@ function getVPValue(){
 function closeVP(){
   document.getElementById('vp-bg').style.display='none';
   document.getElementById('vp-panel').style.display='none';
-  vpJobId=null;vpKey=null;vpTempData=null;
+  vpJobId=null;vpKey=null;vpTempData=null;vpFormName='';vpFormOk=null;
 }
 async function saveVP(){
-  const val=getVPValue();
+  let val=getVPValue();
   if(vpKey!=='v5'&&(val===null||val==='')){toast('กรุณากรอกข้อมูล','e');return;}
   const j=DB.jobs.find(x=>x.id===vpJobId);if(!j)return;
   const v={...(j.verify||{v1:null,v2:null,v3:null,v4:null,v5:false})};
+  const extra={};
+  if(vpKey==='v2'){
+    const isNew=typeof val==='string'&&val.startsWith('data:')&&val!==(j.verify?.v2);
+    if(isNew&&vpFormOk===null&&document.getElementById('vp-v2hint')?.textContent.startsWith('🔍')){toast('รอระบบอ่านเลขงานบนรูปสักครู่','i');return;}
+    if(isNew&&vpFormOk===false&&!confirm(`เลขงานบนใบงานไม่ตรงกับ ${j.jobNumber||''}\nยืนยันว่าแนบใบงานถูกงานแล้ว?`))return;
+    // เก็บไฟล์ไว้ที่ช่องใบงาน (ปุ่ม "ดูใบงาน") ไม่เก็บซ้ำใน verify
+    if(isNew&&(can('jobs.upload')||can('jobs.edit'))){extra.jobFormData=val;extra.jobFormName=vpFormName||'ใบงาน';val=true;}
+  }
   v[vpKey]=val;
   // v2 filled → auto set status done
   const newStatus=(vpKey==='v2'&&val)?'done':j.status;
+  if(newStatus==='done'&&!j.completionDate)extra.completionDate=today();
   const btn=document.getElementById('vp-save');btn.disabled=true;btn.textContent='บันทึก...';
   try{
-    const r=await PUT(`/api/jobs/${vpJobId}`,{...j,verify:v,status:newStatus});
+    const r=await PUT(`/api/jobs/${vpJobId}`,{...j,...extra,verify:v,status:newStatus});
     const i=DB.jobs.findIndex(x=>x.id===vpJobId);if(i>=0)DB.jobs[i]=r.job;
     closeVP();renderJobs();updBadges();
     toast(vpKey==='v2'&&val?'ส่งใบงานแล้ว — ปิดงานสำเร็จ':'บันทึกข้อมูลตรวจสอบแล้ว','i'+(vpKey==='v2'&&val?'':''));
