@@ -448,6 +448,49 @@ tr.lg-del td{background:#FFF7F7}tr.lg-warn td{background:#FFFBEB}
 .vp-has span{flex:1}
 .vp-hint{font-size:11.5px;font-weight:700;margin-top:6px;color:var(--blue)}
 .vp-hint.ok{color:var(--green)}.vp-hint.bad{color:#B45309;background:#FEF3C7;padding:6px 8px;border-radius:8px}
+/* customer box in job form */
+.cust-box{position:relative;background:#F6F8FC;border:1px solid var(--rule);border-radius:14px;padding:12px 14px}
+.cust-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.cust-ttl{font-size:12.5px;font-weight:800;color:var(--ink)}
+.cust-state{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px}
+.cust-state.old{background:#E3F4EA;color:#1E7A4C}.cust-state.new{background:#E4ECFA;color:#2457C5}.cust-state.none{background:#EEF0F4;color:var(--muted)}
+#job-ov .fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#job-ov .fg>.f{min-width:0}
+.cust-box{min-width:0}
+.cust-grid{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr) minmax(0,150px);gap:10px}
+.cust-f{min-width:0}.cust-f .fi{width:100%;min-width:0;box-sizing:border-box}
+.cust-state{max-width:100%}
+.cust-dd{position:absolute;left:14px;right:14px;z-index:20;background:var(--card);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--sh-xl);max-height:300px;overflow:auto;padding:4px}
+.cust-it{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;padding:9px 10px;border-radius:9px;cursor:pointer;font-size:13px}
+.cust-it:hover,.cust-it.on{background:#EEF3FF}
+.cust-it .cc{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:var(--blue)}
+.cust-it .cn{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cust-it .cp{font-size:12px;color:var(--muted);font-family:'IBM Plex Mono',monospace}
+.cust-it mark{background:#FFE58A;color:inherit;border-radius:3px;padding:0 1px}
+.cust-dd-h{font-size:11px;color:var(--faint);font-weight:700;padding:6px 10px 4px}
+.cust-dd-new{padding:9px 10px;font-size:12.5px;color:var(--blue);font-weight:700;border-top:1px dashed var(--rule);margin-top:4px}
+.cust-upd{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:12px;color:#92400E;background:#FEF3C7;padding:8px 10px;border-radius:10px;cursor:pointer;line-height:1.5}
+.cust-upd input{margin-top:3px}
+@media(max-width:700px){.cust-grid{grid-template-columns:1fr}.cust-it{grid-template-columns:1fr auto;gap:2px 10px}.cust-it .cn{grid-column:1/-1;order:3;white-space:normal}.cu-hj{grid-template-columns:70px 1fr auto}.cu-hj .d{display:none}}
+@media(max-width:900px){#job-ov .fg{grid-template-columns:minmax(0,1fr)}}
+/* customers page */
+.cu-strip{display:flex;gap:10px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--rule)}
+.cu-kpi{display:flex;align-items:baseline;gap:6px;background:#F6F8FC;border:1px solid var(--rule);border-radius:10px;padding:7px 12px;font-size:12px;color:var(--muted)}
+.cu-kpi b{font-size:17px;color:var(--ink)}
+.cu-kpi.warn{background:#FEF3C7;border-color:#F6D58E;color:#92400E;cursor:pointer}.cu-kpi.warn b{color:#92400E}
+tr.cu-row{cursor:pointer}tr.cu-row:hover td{background:#F5F8FF}
+.cu-code{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--blue);font-size:12.5px}
+.cu-sub{font-size:11.5px;color:var(--muted);max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cu-hint{font-size:12.5px;color:var(--muted);background:#F6F8FC;border-radius:10px;padding:10px 12px;line-height:1.6}
+.cu-prev{margin-top:10px;font-size:12.5px}
+.cu-prev .cu-kpi{display:inline-flex;margin:0 6px 6px 0}
+.cu-hist{margin-top:16px}
+.cu-hist h4{font-size:13px;margin:0 0 8px;font-weight:800}
+.cu-hj{display:grid;grid-template-columns:78px 130px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--rule);border-radius:10px;margin-bottom:6px;font-size:12.5px;cursor:pointer}
+.cu-hj:hover{background:#F5F8FF}
+.cu-hj .d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.cum-why{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:#E3F4EA;color:#1E7A4C;white-space:nowrap}
+.cum-why.n{background:#E4ECFA;color:#2457C5}
 tr.jrow{cursor:pointer}
 tr.jrow:hover td{background:#F5F8FF}
 .jdate{white-space:nowrap;font-size:12.5px;line-height:1.5}
@@ -1084,6 +1127,10 @@ tr:hover td{background:var(--card-2)}
         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
         จ่ายงานช่าง <span class="tab-ct" id="tc-jobs">0</span>
       </div>
+      <div class="tab" data-perm="jobs.view" id="tab-customers" onclick="showSec('customers')">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        ลูกค้า <span class="tab-ct" id="tc-cust">0</span>
+      </div>
       <div class="tab" data-perm="sales.view" id="tab-sales" onclick="showSec('sales')">
         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4"/><circle cx="9" cy="20" r="1"/><circle cx="20" cy="20" r="1"/></svg>
         รายงานงานขาย <span class="tab-ct" id="tc-sales">0</span>
@@ -1196,6 +1243,27 @@ tr:hover td{background:var(--card-2)}
       </div>
 
       <!-- LOGS -->
+      <!-- CUSTOMERS -->
+      <div class="section" id="section-customers">
+        <div class="card">
+          <div class="ch">
+            <div class="ch-left"><h2>ทะเบียนลูกค้า</h2><span class="cnt" id="cu-count"></span></div>
+            <div class="fr">
+              <div class="sbox">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input class="si" type="text" id="cu-q" placeholder="ค้นหารหัส / ชื่อ / เบอร์..." oninput="clearTimeout(window._cuq);window._cuq=setTimeout(renderCustomers,200)">
+              </div>
+              <select class="fs" id="cu-f" onchange="renderCustomers()"><option value="">ทั้งหมด</option><option value="nojob">ยังไม่มีงาน</option><option value="nophone">ไม่มีเบอร์</option></select>
+              <button class="btn btn-out" data-perm="jobs.edit" style="display:none" onclick="cumOpen()">🔗 เติมรหัสให้ใบงานเก่า</button>
+              <button class="btn btn-out" data-perm="jobs.edit" style="display:none" onclick="cuiOpen()"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg> นำเข้า</button>
+              <button class="btn btn-primary" data-perm="jobs.create|jobs.edit" style="display:none" onclick="cuOpen(null)">＋ เพิ่มลูกค้า</button>
+            </div>
+          </div>
+          <div class="cu-strip" id="cu-strip"></div>
+          <div class="tw"><table><thead><tr><th>รหัสลูกค้า</th><th>ชื่อลูกค้า</th><th>เบอร์โทร</th><th>ที่อยู่ / หมายเหตุ</th><th style="text-align:center">งาน</th><th>งานล่าสุด</th></tr></thead><tbody id="cu-tbody"></tbody></table></div>
+        </div>
+      </div>
+
       <div class="section" id="section-logs">
         <div class="card">
           <div class="ch">
@@ -1207,7 +1275,7 @@ tr:hover td{background:var(--card-2)}
               </div>
               <input type="hidden" id="logs-mf" value=""><button type="button" class="mp-btn" id="logs-mf-btn" onclick="mpOpen('logs-mf',this)"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="mp-lbl">ทุกเดือน</span><svg class="mp-car" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
               <select class="fs" id="logs-actor" onchange="loadLogs(true)"><option value="">ทุกคน</option></select>
-              <select class="fs" id="logs-entity" onchange="loadLogs(true)"><option value="">ทุกประเภท</option><option value="job">งานช่าง</option><option value="sale">งานขาย</option><option value="staff">พนักงาน</option><option value="role">บทบาท/สิทธิ์</option><option value="check">เช็คช่องสัญญาณ</option><option value="channel">รายชื่อช่อง</option><option value="auth">การเข้าระบบ</option></select>
+              <select class="fs" id="logs-entity" onchange="loadLogs(true)"><option value="">ทุกประเภท</option><option value="job">งานช่าง</option><option value="customer">ลูกค้า</option><option value="sale">งานขาย</option><option value="staff">พนักงาน</option><option value="role">บทบาท/สิทธิ์</option><option value="check">เช็คช่องสัญญาณ</option><option value="channel">รายชื่อช่อง</option><option value="auth">การเข้าระบบ</option></select>
             </div>
           </div>
           <div class="tw"><table><thead><tr><th style="width:120px">เวลา</th><th>ผู้ใช้</th><th>การกระทำ</th><th>รายการ</th><th>รายละเอียด</th></tr></thead><tbody id="logs-tbody"></tbody></table></div>
@@ -1394,11 +1462,18 @@ tr:hover td{background:var(--card-2)}
         <div class="f"><label class="fl">เลขที่งาน *</label><input type="text" class="fi" id="job-number" placeholder="JB-0001"></div>
         <div class="f"><label class="fl">วันที่แจ้ง</label><input type="date" class="fi" id="job-report-date"></div>
         <div class="f"><label class="fl">ประเภทงาน *</label><select class="fsel" id="job-type" onchange="jtForm()"><option value="">— เลือกประเภทงาน —</option><option value="repair">งานซ่อม (เนต / เคเบิล / อื่นๆ)</option><option value="install_nc">งานติดตั้งเนต / เคเบิล</option><option value="install_cctv">งานติดตั้งกล้องวงจรปิด</option><option value="install_other">งานติดตั้งอื่นๆ</option><option value="service">งานบริการอื่นๆ (บิล / เอกสาร / สำนักงาน)</option></select><div class="fhint" id="job-type-hint"></div></div>
-        <div class="f"><label class="fl">รหัสลูกค้า <span class="jt-req">*</span></label><input type="text" class="fi" id="job-ccode" placeholder="เช่น C-10234"></div>
+        <div class="f s2 cust-box">
+          <div class="cust-hd"><span class="cust-ttl">👤 ข้อมูลลูกค้า</span><span id="cust-state" class="cust-state"></span></div>
+          <div class="cust-grid">
+            <div class="f cust-f"><label class="fl">รหัสลูกค้า <span class="jt-req">*</span></label><input type="text" class="fi" id="job-ccode" placeholder="พิมพ์รหัส เช่น C-10234" autocomplete="off" oninput="custIn(this,'code')" onkeydown="custKey(event)" onblur="custBlur()"></div>
+            <div class="f cust-f"><label class="fl">ชื่อลูกค้า *</label><input type="text" class="fi" id="job-customer" placeholder="พิมพ์บางคำเพื่อค้นหา" autocomplete="off" oninput="custIn(this,'name')" onkeydown="custKey(event)" onblur="custBlur()"></div>
+            <div class="f cust-f"><label class="fl">เบอร์โทร</label><input type="tel" class="fi" id="job-phone" placeholder="08x-xxx-xxxx" autocomplete="off" oninput="custIn(this,'phone')" onkeydown="custKey(event)" onblur="custBlur()"></div>
+          </div>
+          <div class="cust-dd" id="cust-dd" style="display:none"></div>
+          <label class="cust-upd" id="cust-upd" style="display:none"><input type="checkbox" id="cust-upd-ck" checked> <span id="cust-upd-t"></span></label>
+        </div>
         <div class="f"><label class="fl">วัน-เวลานัดหมาย <span class="jt-req">*</span></label><input type="datetime-local" class="fi" id="job-appoint"></div>
         <div class="f"><label class="fl">เวลาถึงหน้างาน</label><input type="datetime-local" class="fi" id="job-arrive"><div class="fhint" id="job-arrive-hint">ผู้ดูแลช่างกรอก หรือช่างกด "📍 ถึงหน้างาน"</div></div>
-        <div class="f"><label class="fl">ชื่อลูกค้า *</label><input type="text" class="fi" id="job-customer" placeholder="ชื่อ-นามสกุล"></div>
-        <div class="f"><label class="fl">เบอร์โทร</label><input type="tel" class="fi" id="job-phone" placeholder="08x-xxx-xxxx"></div>
         <div class="f s2"><label class="fl">รายละเอียดงาน</label><textarea class="fi fta" id="job-details" placeholder="รายละเอียดปัญหา..."></textarea></div>
         <div class="f"><label class="fl">กำหนดส่ง</label><input type="date" class="fi" id="job-due"></div>
         <div class="f"><label class="fl">สถานะ</label>
@@ -1611,6 +1686,51 @@ tr:hover td{background:var(--card-2)}
 </div>
 
 <!-- ══ MODAL: DETAIL ══════════════════════════════════════ -->
+<div class="ov" id="cu-ov" onclick="coo(event,'cu-ov')">
+  <div class="modal" style="max-width:620px">
+    <div class="mh"><div class="mt" id="cu-mt">ลูกค้า</div><button class="cx" onclick="cm('cu-ov')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="mb">
+      <div class="fg">
+        <div class="f"><label class="fl">รหัสลูกค้า *</label><input type="text" class="fi" id="cu-code" placeholder="เช่น C-10234" autocomplete="off"></div>
+        <div class="f"><label class="fl">ชื่อลูกค้า *</label><input type="text" class="fi" id="cu-name" placeholder="ชื่อ-นามสกุล / ชื่อร้าน"></div>
+        <div class="f"><label class="fl">เบอร์โทร</label><input type="tel" class="fi" id="cu-phone" placeholder="08x-xxx-xxxx"></div>
+        <div class="f"><label class="fl">หมายเหตุ</label><input type="text" class="fi" id="cu-note" placeholder="เช่น แพ็กเกจ / จุดสังเกต"></div>
+        <div class="f s2"><label class="fl">ที่อยู่</label><textarea class="fi fta" id="cu-addr" style="min-height:60px" placeholder="บ้านเลขที่ หมู่ ตำบล..."></textarea></div>
+      </div>
+      <div class="fhint" id="cu-meta" style="margin-top:8px"></div>
+      <div id="cu-hist"></div>
+    </div>
+    <div class="mf" id="cu-mf"></div>
+  </div>
+</div>
+<div class="ov" id="cui-ov" onclick="coo(event,'cui-ov')">
+  <div class="modal" style="max-width:640px">
+    <div class="mh"><div class="mt">นำเข้ารายชื่อลูกค้า</div><button class="cx" onclick="cm('cui-ov')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="mb">
+      <div class="cu-hint">วางข้อมูลจาก Excel / CSV เรียงคอลัมน์: <code>รหัสลูกค้า</code>, <code>ชื่อลูกค้า</code>, <code>เบอร์</code>, <code>ที่อยู่</code>, <code>หมายเหตุ</code> (3 คอลัมน์หลังไม่บังคับ · มีหัวตารางหรือไม่ก็ได้ · คั่นด้วย , หรือ Tab)</div>
+      <div style="display:flex;gap:8px;margin:10px 0">
+        <button class="btn btn-out btn-sm" onclick="cuiTemplate()">⬇ ดาวน์โหลด template</button>
+        <button class="btn btn-out btn-sm" onclick="document.getElementById('cui-file').click()">📄 เลือกไฟล์ .csv</button>
+        <input type="file" id="cui-file" accept=".csv,.txt" style="display:none" onchange="cuiFile(this)">
+      </div>
+      <textarea class="fi fta" id="cui-text" style="min-height:160px;font-family:'IBM Plex Mono',monospace;font-size:12px" placeholder="C-10234,คุณสมชาย ใจดี,0812345678,12 ม.3 ต.ตลาดหลวง,&#10;C-10235,ร้านทองดี,0898765432,,ลูกค้าธุรกิจ" oninput="cuiPreview()"></textarea>
+      <label class="cust-upd" style="display:flex;margin-top:10px"><input type="checkbox" id="cui-over" onchange="cuiPreview()"> <span>รหัสที่มีอยู่แล้ว: อัปเดตชื่อ / เบอร์ / ที่อยู่ ตามไฟล์ (ไม่ติ๊ก = ข้ามไป ไม่แก้ของเดิม)</span></label>
+      <div id="cui-prev" class="cu-prev"></div>
+    </div>
+    <div class="mf"><button class="btn btn-out" onclick="cm('cui-ov')">ยกเลิก</button><button class="btn btn-primary" id="cui-btn" onclick="cuiSave()">นำเข้า</button></div>
+  </div>
+</div>
+<div class="ov" id="cum-ov" onclick="coo(event,'cum-ov')">
+  <div class="modal" style="max-width:860px">
+    <div class="mh"><div class="mt">เติมรหัสลูกค้าให้ใบงานเก่า</div><button class="cx" onclick="cm('cum-ov')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="mb">
+      <div class="cu-hint">ระบบจับคู่ใบงานที่ยังไม่มีรหัสลูกค้า กับทะเบียนลูกค้า จาก <b>เบอร์โทรที่ตรงกัน</b> หรือ <b>ชื่อที่ตรงกัน</b> (ไม่สนคำนำหน้า คุณ/นาย/นาง และช่องว่าง) — จับคู่เฉพาะที่ตรงกับลูกค้าเพียงรายเดียว ตรวจแล้วติ๊กออกรายการที่ไม่ใช่ได้</div>
+      <div id="cum-sum" class="cu-strip" style="margin:12px 0 0;border:0;padding:0"></div>
+      <div class="tw" style="max-height:52vh;overflow:auto;margin-top:10px;border:1px solid var(--rule);border-radius:12px"><table><thead><tr><th><input type="checkbox" checked onchange="document.querySelectorAll('.cum-ck').forEach(c=>c.checked=this.checked);cumCount()"></th><th>ใบงาน</th><th>ลูกค้าในใบงาน</th><th>จับคู่กับ</th><th>เหตุผล</th></tr></thead><tbody id="cum-tbody"></tbody></table></div>
+    </div>
+    <div class="mf"><button class="btn btn-out" onclick="cm('cum-ov')">ปิด</button><button class="btn btn-primary" id="cum-btn" onclick="cumSave()">เติมรหัส</button></div>
+  </div>
+</div>
 <div class="ov" id="det-ov" onclick="coo(event,'det-ov')">
   <div class="modal" style="max-width:500px">
     <div class="mh"><div class="mt">รายละเอียดงาน</div><button class="cx" onclick="cm('det-ov')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -2329,7 +2449,8 @@ async function enterApp(){
   startClock();
   try{
     const safe=p=>GET(p).catch(e=>{if(e.status===403)return{};throw e;});
-    const[jr,sr,str,rr,chr,inr]=await Promise.all([safe('/api/jobs'),safe('/api/sales'),GET('/api/staff'),safe('/api/roles'),safe('/api/channels'),safe('/api/incentive')]);
+    const[jr,sr,str,rr,chr,inr,cur]=await Promise.all([safe('/api/jobs'),safe('/api/sales'),GET('/api/staff'),safe('/api/roles'),safe('/api/channels'),safe('/api/incentive'),safe('/api/customers')]);
+    custSet(cur.customers||[]);
     if(inr&&inr.config){INC.cfg=inr.config;INC.locks=inr.locks||[];}
     DB.channels=chr.channels||[];
     DB.jobs=jr.jobs||[];DB.sales=sr.sales||[];DB.staff=str.staff||[];if(rr.roles)DB.roles=rr.roles;normAll();
@@ -2352,11 +2473,11 @@ function updAdminUI(){
   document.querySelectorAll('.admin-only').forEach(el=>el.style.display=on?'':'none');
   document.querySelectorAll('[data-perm]').forEach(el=>el.style.display=el.dataset.perm.split('|').some(can)?'':'none');
 }
-const SEC_PERM={channels:'ch.view',jobs:'jobs.view',sales:'sales.view',commission:'comm.view|comm.all',logs:'@admin'};
+const SEC_PERM={channels:'ch.view',jobs:'jobs.view',customers:'jobs.view',sales:'sales.view',commission:'comm.view|comm.all',logs:'@admin'};
 function secAllowed(n){const p=SEC_PERM[n];if(p==='@admin')return currentUser?.role==='admin';return p.split('|').some(can);}
 function showFirstSec(){const cur=document.querySelector('.section.on')?.id.replace('section-','');
   if(cur&&secAllowed(cur)){showSec(cur);return;}
-  const f=['channels','jobs','sales','commission','logs'].find(secAllowed);
+  const f=['channels','jobs','customers','sales','commission','logs'].find(secAllowed);
   if(f)showSec(f);else{document.querySelectorAll('.section').forEach(x=>x.classList.remove('on'));document.getElementById('topbar-title').textContent='ไม่มีสิทธิ์เข้าถึงข้อมูล';}}
 function onUserClick(){
   if(!currentUser)return;
@@ -2566,7 +2687,7 @@ async function delRole(id){
 // ━━━━ AUDIT LOG ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 let LG={rows:[],total:0,eid:null,elabel:''};
 const LOG_ACT={create:['เพิ่ม','#059669','#D1FAE5'],update:['แก้ไข','#1D4ED8','#DBEAFE'],delete:['ลบ','#DC2626','#FEE2E2'],login:['เข้าระบบ','#475569','#F1F5F9'],login_fail:['เข้าระบบไม่สำเร็จ','#B45309','#FEF3C7'],pin_change:['เปลี่ยนรหัส','#7C3AED','#EDE9FE'],pin_reset:['ตั้งรหัสให้','#7C3AED','#EDE9FE']};
-const LOG_ENT={incentive:'อินเซนทีฟ',check:'เช็คช่อง',channel:'รายชื่อช่อง',job:'งานช่าง',sale:'งานขาย',staff:'พนักงาน',role:'บทบาท',auth:'ระบบ'};
+const LOG_ENT={customer:'ลูกค้า',incentive:'อินเซนทีฟ',check:'เช็คช่อง',channel:'รายชื่อช่อง',job:'งานช่าง',sale:'งานขาย',staff:'พนักงาน',role:'บทบาท',auth:'ระบบ'};
 const F_LABEL={jobNumber:'เลขงาน',reportDate:'วันที่แจ้ง',customer:'ลูกค้า',phone:'เบอร์',details:'รายละเอียด',dueDate:'กำหนดส่ง',techReport:'รายงานช่าง',status:'สถานะ',assignees:'ผู้รับงาน',completionDate:'วันที่เสร็จ',serviceFee:'ค่าบริการ',verify:'ตรวจสอบ',receiptData:'ใบเสร็จ',jobFormData:'ใบงาน',saleDate:'วันที่ขาย',amount:'มูลค่า',commType:'ประเภท',staff:'พนักงาน',name:'ชื่อ',role:'บทบาท',label:'ชื่อบทบาท','perms+':'เพิ่มสิทธิ์','perms-':'ลบสิทธิ์',perms:'สิทธิ์',pin:'รหัสผ่าน',payCycle:'รอบชำระ',jobType:'ประเภทงาน',customerCode:'รหัสลูกค้า',appointAt:'นัดหมาย',arriveAt:'ถึงหน้างาน',total:'ยอดรวม',people:'จำนวนคน',month:'เดือน',locked_at:'ปิดรอบเมื่อ',locked_by:'ปิดรอบโดย',chStatus:'สถานะช่อง',note:'หมายเหตุ',chAllOk:'เช็คทั้งหมด',import:'นำเข้า',num:'เลขช่อง',grp:'กลุ่ม',active:'ใช้งาน',slots:'ช่วงเวลา',roster:'เวร',result:'ผลการเช็ค',slot:'รอบ',checker:'ชื่อผู้เช็ค',entered:'เช็คเมื่อ'};
 const ST_L={pending:'รอดำเนินการ',active:'กำลังดำเนินการ',done:'สำเร็จ'};
 function fmtV(f,v){
@@ -2631,7 +2752,7 @@ function changePin(){closeDrawer();showPin('change-old');}
 function logout(silent){if(currentUser?.token)fetch('/api/auth/logout',{method:'POST',headers:authH()}).catch(()=>{});closeDrawer();currentUser=null;DB.jobs=[];DB.sales=[];document.getElementById('app').classList.remove('on');document.getElementById('login-screen').style.display='';renderLoginStaff();playWelcome();if(silent!==true)toast('ออกจากระบบแล้ว','i');}
 
 // ━━━━ NAV ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-const TITLES={channels:'เช็คช่องสัญญาณ ห้องส่ง',jobs:'จ่ายงานช่าง',sales:'รายงานงานขาย',commission:'ค่าคอมมิชชั่น',logs:'บันทึกการใช้งาน'};
+const TITLES={channels:'เช็คช่องสัญญาณ ห้องส่ง',jobs:'จ่ายงานช่าง',customers:'ทะเบียนลูกค้า',sales:'รายงานงานขาย',commission:'ค่าคอมมิชชั่น',logs:'บันทึกการใช้งาน'};
 function showSec(name){
   if(currentUser&&!secAllowed(name)){toast('ไม่มีสิทธิ์เข้าดูหน้านี้','w');return;}
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('on'));
@@ -2643,6 +2764,7 @@ function showSec(name){
   document.getElementById('topbar-title').textContent=TITLES[name];
   if(name==='commission')renderCommission();
   if(name==='logs')loadLogs(true);
+  if(name==='customers')renderCustomers();
   if(name==='channels')ckLoad(CK.date||today());
 }
 function updBadges(){
@@ -2785,7 +2907,7 @@ function openJobModal(id=null){
   if(job){
     document.getElementById('job-number').value=job.jobNumber||'';
     document.getElementById('job-type').value=job.jobType||'';
-    document.getElementById('job-ccode').value=job.customerCode||'';
+    document.getElementById('job-ccode').value=job.customerCode||'';custAuto=false;setTimeout(custState,0);
     document.getElementById('job-appoint').value=job.appointAt||'';
     document.getElementById('job-arrive').value=job.arriveAt||'';
     document.getElementById('job-arrive-hint').textContent=job.arriveBy?`บันทึกโดย ${job.arriveBy}${job.arriveGeo?' · มีพิกัด':''}`:'ผู้ดูแลช่างกรอก หรือช่างกด "📍 ถึงหน้างาน"';
@@ -2807,7 +2929,7 @@ function openJobModal(id=null){
     document.getElementById('job-number').value='';
     document.getElementById('job-report-date').value=today();
     document.getElementById('job-paycycle').innerHTML=cycleOpts('',null);
-    ['job-customer','job-phone','job-details','job-due','job-tech','job-cdate','job-fee','job-type','job-ccode','job-appoint','job-arrive'].forEach(id=>document.getElementById(id).value='');
+    ['job-customer','job-phone','job-details','job-due','job-tech','job-cdate','job-fee','job-type','job-ccode','job-appoint','job-arrive'].forEach(id=>document.getElementById(id).value='');custAuto=false;setTimeout(custState,0);
     document.getElementById('job-arrive-hint').textContent='ผู้ดูแลช่างกรอก หรือช่างกด "📍 ถึงหน้างาน"';
     document.getElementById('job-status').value='pending';
     Array.from(document.getElementById('job-assignees').options).forEach(o=>o.selected=false);
@@ -2889,7 +3011,7 @@ async function saveJob(){
   const num=document.getElementById('job-number').value.trim();
   const cust=document.getElementById('job-customer').value.trim();
   if(!num||!cust){toast('กรุณากรอกเลขที่งานและชื่อลูกค้า','e');return;}
-  const jtype=document.getElementById('job-type').value,ccode=document.getElementById('job-ccode').value.trim(),appt=document.getElementById('job-appoint').value;
+  const jtype=document.getElementById('job-type').value,ccode=cleanCode(document.getElementById('job-ccode').value),appt=document.getElementById('job-appoint').value;
   if(!jtype){toast('กรุณาเลือกประเภทงาน','e');document.getElementById('job-type').focus();return;}
   if(INC_TYPES.includes(jtype)&&(!ccode||!appt)){toast('งานซ่อม / ติดตั้งเนต-เคเบิล ต้องกรอกรหัสลูกค้าและเวลานัดหมาย','e');return;}
   setLd('job-sbtn',true);
@@ -2904,13 +3026,200 @@ async function saveJob(){
     receiptData:rcptJ,receiptName:rcptJN,jobFormData:formJ,jobFormName:formJN,verify:{...VS},
     payCycle:document.getElementById('job-paycycle').value,
     jobType:jtype,customerCode:ccode,appointAt:appt,arriveAt:document.getElementById('job-arrive').value,
+    custUpdate:document.getElementById('cust-upd').style.display!=='none'&&document.getElementById('cust-upd-ck').checked,
   };
   try{
     if(editJobId){const r=await PUT(`/api/jobs/${editJobId}`,body);const i=DB.jobs.findIndex(j=>j.id===editJobId);if(i>=0)DB.jobs[i]=r.job;}
     else{const r=await POST('/api/jobs',body);DB.jobs.unshift(r.job);}
-    cm('job-ov');renderJobs();updBadges();toast(editJobId?'บันทึกการแก้ไขแล้ว':'เพิ่มงานแล้ว');
+    custAfterSave(body);cm('job-ov');renderJobs();updBadges();toast(editJobId?'บันทึกการแก้ไขแล้ว':'เพิ่มงานแล้ว');
   }catch(e){toast('ผิดพลาด: '+e.message,'e');}
   finally{setLd('job-sbtn',false);}
+}
+// ━━━━ CUSTOMERS (ทะเบียนลูกค้า) ━━━━━━━━━━━━━━━━━━━━━━━━━━
+const cleanCode=v=>String(v??'').trim().replace(/\s+/g,'').toUpperCase().slice(0,40);
+const cDigits=v=>String(v??'').replace(/\D/g,'');
+const cName=v=>String(v??'').toLowerCase().replace(/^(คุณ|นางสาว|นาง|นาย|น\.ส\.|ด\.ช\.|ด\.ญ\.|ร้าน|บจก\.?|หจก\.?)\s*/,'').replace(/[\s.\-_,()]/g,'');
+let CUST=new Map(),custAuto=false,custHits=[],custSel=-1,custField='';
+function custSet(list){CUST=new Map();(list||[]).forEach(c=>{c._n=cName(c.name);c._p=cDigits(c.phone);c._c=c.code.toLowerCase();CUST.set(c.code,c);});
+  DB.customers=[...CUST.values()];const t=document.getElementById('tc-cust');if(t)t.textContent=CUST.size;}
+function custPut(c){const o=CUST.get(c.code)||{};custSet([...[...CUST.values()].filter(x=>x.code!==c.code),{...o,...c}]);}
+function custJobs(code){return DB.jobs.filter(j=>cleanCode(j.customerCode)===code).sort((a,b)=>(b.reportDate||'').localeCompare(a.reportDate||''));}
+// ค้นหา: ทุกคำต้องเจอในรหัส/ชื่อ/เบอร์ · รหัสตรงขึ้นก่อน
+function custFind(q,field,lim=8){
+  q=String(q||'').trim();if(!q)return[];
+  const toks=q.toLowerCase().split(/\s+/).map(t=>({n:cName(t)||t,d:cDigits(t),r:t}));
+  const out=[];
+  for(const c of CUST.values()){
+    let sc=0,ok=true;
+    for(const t of toks){
+      const inCode=c._c.includes(t.r),inName=t.n&&c._n.includes(t.n),inPhone=t.d.length>=3&&c._p.includes(t.d);
+      if(!(inCode||inName||inPhone)){ok=false;break;}
+      if(c._c===t.r)sc+=100;else if(c._c.startsWith(t.r))sc+=30;
+      if(inName&&c._n.startsWith(t.n))sc+=20;if(inPhone&&c._p.endsWith(t.d))sc+=10;
+    }
+    if(ok)out.push([sc,c]);
+  }
+  return out.sort((a,b)=>b[0]-a[0]||a[1].name.localeCompare(b[1].name,'th')).slice(0,lim).map(x=>x[1]);
+}
+function custHL(txt,q){txt=esc(txt);const ws=String(q||'').trim().split(/\s+/).filter(w=>w.length>=1).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  return ws.length?txt.replace(new RegExp('('+ws.join('|')+')','gi'),'<mark>$1</mark>'):txt;}
+const $v=id=>document.getElementById(id);
+function custIn(el,field){
+  if(field!=='code'||!custAuto)custAuto=custAuto&&field==='code';
+  if(field==='code'){const c=CUST.get(cleanCode(el.value));
+    if(c&&(!$v('job-customer').value.trim()||custAuto)){custFill(c,false);}
+    else if(!c&&custAuto){$v('job-customer').value='';$v('job-phone').value='';custAuto=false;}}
+  else custAuto=false;
+  const q=el.value.trim(),min=field==='phone'?3:field==='code'?1:2;
+  custField=field;custHits=(field==='phone'?cDigits(q).length:q.length)>=min?custFind(q,field):[];
+  if(field==='code'&&custAuto&&CUST.get(cleanCode(q)))custHits=[];
+  custDD(q);custState();
+}
+function custDD(q){
+  const dd=$v('cust-dd');custSel=-1;
+  if(!custHits.length){
+    const show=custField==='name'&&q.length>=2&&!cleanCode($v('job-ccode').value);
+    dd.style.display=show?'':'none';
+    if(show)dd.innerHTML=`<div class="cust-dd-new">ไม่พบ "${esc(q)}" ในทะเบียน — พิมพ์ต่อได้เลย ใส่รหัสลูกค้าแล้วระบบจะเพิ่มเป็นลูกค้าใหม่เมื่อบันทึกงาน</div>`;
+    return;}
+  const fld=$v(custField==='code'?'job-ccode':custField==='name'?'job-customer':'job-phone');
+  dd.style.top=(fld.offsetTop+fld.offsetHeight+4)+'px';
+  dd.innerHTML=`<div class="cust-dd-h">ลูกค้าในทะเบียน ${custHits.length>=8?'(แสดง 8 รายการแรก พิมพ์เพิ่มเพื่อกรอง)':`· ${custHits.length} รายการ`}</div>`+
+    custHits.map((c,i)=>`<div class="cust-it" data-i="${i}" onmousedown="event.preventDefault();custPick(${i})"><span class="cc">${custHL(c.code,q)}</span><span class="cn">${custHL(c.name,q)}${c.address?`<div class="cp" style="font-family:inherit;overflow:hidden;text-overflow:ellipsis">${esc(c.address)}</div>`:''}</span><span class="cp">${custHL(c.phone||'—',q)}</span></div>`).join('');
+  dd.style.display='';
+}
+function custKey(e){
+  const dd=$v('cust-dd');if(dd.style.display==='none'||!custHits.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();custSel=(custSel+(e.key==='ArrowDown'?1:-1)+custHits.length)%custHits.length;
+    dd.querySelectorAll('.cust-it').forEach((x,i)=>x.classList.toggle('on',i===custSel));dd.querySelector('.cust-it.on')?.scrollIntoView({block:'nearest'});}
+  else if(e.key==='Enter'&&custSel>=0){e.preventDefault();custPick(custSel);}
+  else if(e.key==='Escape'){e.stopPropagation();dd.style.display='none';}
+}
+function custBlur(){setTimeout(()=>{if(!document.activeElement?.closest?.('.cust-box'))$v('cust-dd').style.display='none';custState();},150);}
+function custPick(i){const c=custHits[i];if(!c)return;custFill(c,true);$v('cust-dd').style.display='none';custState();}
+function custFill(c,all){$v('job-ccode').value=c.code;$v('job-customer').value=c.name;$v('job-phone').value=c.phone||'';custAuto=true;}
+function custState(){
+  const st=$v('cust-state'),up=$v('cust-upd');if(!st)return;
+  const code=cleanCode($v('job-ccode').value),nm=$v('job-customer').value.trim(),ph=$v('job-phone').value.trim(),c=CUST.get(code);
+  up.style.display='none';
+  if(!code){st.className='cust-state none';st.textContent=nm?'ยังไม่มีรหัส — งานนี้จะไม่ถูกเก็บในทะเบียนลูกค้า':'พิมพ์รหัส ชื่อ หรือเบอร์ เพื่อค้นหาลูกค้าเดิม';return;}
+  if(!c){st.className='cust-state new';st.textContent='＋ ลูกค้าใหม่ — เพิ่มเข้าทะเบียนเมื่อบันทึกงาน';return;}
+  const js=custJobs(code).filter(j=>j.id!==editJobId);
+  st.className='cust-state old';st.textContent=`✓ ลูกค้าเดิม · เคยมีงาน ${js.length} ครั้ง${js[0]?` · ล่าสุด ${fDate(js[0].reportDate)}`:''}`;
+  const dn=nm&&nm!==c.name,dp=ph&&cDigits(ph)!==cDigits(c.phone);
+  if((dn||dp)&&(can('jobs.edit'))){up.style.display='';
+    $v('cust-upd-t').innerHTML=`ข้อมูลต่างจากทะเบียน (${dn?`ชื่อ: <b>${esc(c.name)}</b>`:''}${dn&&dp?' · ':''}${dp?`เบอร์: <b>${esc(c.phone||'—')}</b>`:''}) — ติ๊กไว้ = อัปเดตทะเบียนลูกค้า ${esc(code)} เป็นข้อมูลใหม่นี้ด้วย`;}
+}
+function custAfterSave(b){
+  const code=cleanCode(b.customerCode);if(!code||!b.customer)return;
+  const c=CUST.get(code);
+  if(!c)custPut({code,name:b.customer,phone:b.phone||'',address:'',note:''});
+  else if(b.custUpdate)custPut({...c,name:b.customer,phone:b.phone||c.phone});
+}
+
+// ── หน้าทะเบียนลูกค้า ──
+function renderCustomers(){
+  const tb=$v('cu-tbody');if(!tb)return;
+  const q=$v('cu-q').value.trim(),f=$v('cu-f').value;
+  const stats=new Map();DB.jobs.forEach(j=>{const k=cleanCode(j.customerCode);if(!k)return;const s=stats.get(k)||{n:0,last:''};s.n++;if((j.reportDate||'')>s.last)s.last=j.reportDate||'';stats.set(k,s);});
+  let list=q?custFind(q,'',100000):[...CUST.values()].sort((a,b)=>a.code.localeCompare(b.code,'en',{numeric:true}));
+  if(f==='nojob')list=list.filter(c=>!stats.get(c.code));
+  if(f==='nophone')list=list.filter(c=>!c._p);
+  const noCode=DB.jobs.filter(j=>!cleanCode(j.customerCode)).length;
+  $v('cu-count').textContent=`${CUST.size.toLocaleString()} ราย`;
+  $v('cu-strip').innerHTML=`<span class="cu-kpi">ลูกค้าในทะเบียน <b>${CUST.size.toLocaleString()}</b></span><span class="cu-kpi">มีงานแล้ว <b>${[...CUST.keys()].filter(k=>stats.get(k)).length.toLocaleString()}</b></span>`+
+    (noCode?`<span class="cu-kpi warn" ${can('jobs.edit')?'onclick="cumOpen()" title="กดเพื่อเติมรหัสอัตโนมัติ"':''}>ใบงานที่ยังไม่มีรหัสลูกค้า <b>${noCode.toLocaleString()}</b>${can('jobs.edit')?' → เติมรหัส':''}</span>`:'');
+  const LIM=300,show=list.slice(0,LIM);
+  tb.innerHTML=show.length?show.map(c=>{const s=stats.get(c.code);return`<tr class="cu-row" onclick="cuOpen('${esc(c.code)}')">
+    <td><span class="cu-code">${custHL(c.code,q)}</span></td><td><div class="tn">${custHL(c.name,q)}</div></td><td class="tmono" style="font-size:12.5px">${c.phone?custHL(c.phone,q):'<span style="color:var(--faint)">—</span>'}</td>
+    <td>${c.address?`<div class="cu-sub">${esc(c.address)}</div>`:''}${c.note?`<div class="cu-sub" style="color:var(--amber)">${esc(c.note)}</div>`:''}${!c.address&&!c.note?'<span style="color:var(--faint)">—</span>':''}</td>
+    <td style="text-align:center;font-weight:800">${s?s.n:'<span style="color:var(--faint)">0</span>'}</td><td style="font-size:12.5px">${s?.last?fDate(s.last):'—'}</td></tr>`;}).join('')+(list.length>LIM?`<tr><td colspan="6" style="text-align:center;color:var(--muted);font-size:12.5px;padding:14px">แสดง ${LIM} จาก ${list.length.toLocaleString()} ราย — พิมพ์ค้นหาเพื่อกรอง</td></tr>`:'')
+    :`<tr><td colspan="6"><div class="ei" style="padding:40px;text-align:center;color:var(--muted)">${CUST.size?'ไม่พบลูกค้าที่ค้นหา':'ยังไม่มีลูกค้าในทะเบียน — กด "นำเข้า" เพื่อวางรายชื่อจาก Excel หรือเพิ่มอัตโนมัติเมื่อบันทึกงานที่มีรหัสลูกค้า'}</div></td></tr>`;
+}
+let cuEdit=null;
+function cuOpen(code){
+  const c=code?CUST.get(code):null;cuEdit=c?c.code:null;
+  const ro=c?!can('jobs.edit'):!(can('jobs.create')||can('jobs.edit'));
+  $v('cu-mt').textContent=c?`ลูกค้า ${c.code}`:'เพิ่มลูกค้าใหม่';
+  [['cu-code','code'],['cu-name','name'],['cu-phone','phone'],['cu-note','note'],['cu-addr','address']].forEach(([id,k])=>{$v(id).value=c?.[k]||'';$v(id).disabled=ro;});
+  $v('cu-meta').textContent=c?.updatedAt?`แก้ไขล่าสุด ${c.updatedAt.replace('T',' ').slice(0,16)}${c.updatedBy?` โดย ${c.updatedBy}`:''}${c?' · เปลี่ยนรหัสได้ ใบงานที่ใช้รหัสเดิมจะเปลี่ยนตาม':''}`:'';
+  const js=c?custJobs(c.code):[];
+  $v('cu-hist').innerHTML=c?`<div class="cu-hist"><h4>ประวัติงาน (${js.length})</h4>${js.length?js.slice(0,50).map(j=>`<div class="cu-hj" onclick="cm('cu-ov');viewJob('${j.id}')"><span>${fDate(j.reportDate)}</span><span class="tmono" style="font-size:12px">${esc(j.jobNumber||'—')}</span><span class="d">${jtBadge(j.jobType)} ${esc(j.details||'')}</span>${sbadge(j.status)}</div>`).join(''):'<div class="fhint">ยังไม่มีใบงานที่ใช้รหัสนี้</div>'}</div>`:'';
+  $v('cu-mf').innerHTML=`${c&&currentUser?.role==='admin'?`<button class="btn btn-red-ghost" style="margin-right:auto" onclick="cuDel()">ลบลูกค้า</button>`:''}<button class="btn btn-out" onclick="cm('cu-ov')">${ro?'ปิด':'ยกเลิก'}</button>${ro?'':`<button class="btn btn-primary" id="cu-sbtn" onclick="cuSave()">บันทึก</button>`}`;
+  $v('cu-ov').classList.add('open');setTimeout(()=>$v(c?'cu-name':'cu-code').focus(),50);
+}
+async function cuSave(){
+  const b={code:cleanCode($v('cu-code').value),name:$v('cu-name').value.trim(),phone:$v('cu-phone').value.trim(),note:$v('cu-note').value.trim(),address:$v('cu-addr').value.trim()};
+  if(!b.code||!b.name){toast('กรุณากรอกรหัสและชื่อลูกค้า','e');return;}
+  if(!cuEdit&&CUST.get(b.code)){toast(`รหัส ${b.code} มีอยู่แล้ว (${CUST.get(b.code).name})`,'e');return;}
+  if(cuEdit&&b.code!==cuEdit&&!confirm(`เปลี่ยนรหัส ${cuEdit} → ${b.code}?\nใบงานที่ใช้รหัสเดิม ${custJobs(cuEdit).length} งานจะเปลี่ยนตาม`))return;
+  const btn=$v('cu-sbtn');btn.disabled=true;
+  try{const r=await PUT(`/api/customers/${encodeURIComponent(cuEdit||b.code)}`,b);
+    if(r.renamedFrom){CUST.delete(r.renamedFrom);DB.jobs.forEach(j=>{if(cleanCode(j.customerCode)===r.renamedFrom)j.customerCode=r.customer.code;});}
+    custPut(r.customer);cm('cu-ov');renderCustomers();renderJobs();toast(cuEdit?'บันทึกข้อมูลลูกค้าแล้ว':'เพิ่มลูกค้าแล้ว');}
+  catch(e){toast('บันทึกไม่สำเร็จ: '+e.message,'e');}finally{btn.disabled=false;}
+}
+async function cuDel(){
+  const c=CUST.get(cuEdit);if(!c)return;const n=custJobs(c.code).length;
+  if(!confirm(`ลบลูกค้า ${c.code} · ${c.name} ออกจากทะเบียน?${n?`\n(ใบงาน ${n} งานยังเก็บรหัสนี้ไว้เหมือนเดิม)`:''}`))return;
+  try{await DEL(`/api/customers/${encodeURIComponent(c.code)}`);CUST.delete(c.code);custSet([...CUST.values()]);cm('cu-ov');renderCustomers();toast('ลบลูกค้าแล้ว','e');}
+  catch(e){toast('ลบไม่สำเร็จ: '+e.message,'e');}
+}
+// ── นำเข้า ──
+let cuiRows=[];
+function cuiOpen(){$v('cui-text').value='';$v('cui-over').checked=false;cuiRows=[];$v('cui-prev').innerHTML='';$v('cui-ov').classList.add('open');}
+function cuiTemplate(){const csv='รหัสลูกค้า,ชื่อลูกค้า,เบอร์,ที่อยู่,หมายเหตุ\nC-10234,คุณสมชาย ใจดี,0812345678,12 ม.3 ต.ตลาดหลวง อ.เมือง,\n';
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,﻿'+encodeURIComponent(csv);a.download='template_customers_actv.csv';a.click();}
+function cuiFile(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{$v('cui-text').value=String(e.target.result).replace(/^﻿/,'');cuiPreview();};r.readAsText(f,'utf-8');inp.value='';}
+function cuiPreview(){
+  const txt=$v('cui-text').value;const lines=txt.includes('\t')?txt.split(/\r?\n/).filter(l=>l.trim()).map(l=>l.split('\t').map(x=>x.trim())):parseCSV(txt);
+  if(lines.length&&/รหัส|code/i.test(lines[0][0]||''))lines.shift();
+  const over=$v('cui-over').checked,seen=new Set();let add=0,upd=0,same=0,bad=0,dup=0;
+  cuiRows=[];
+  for(const l of lines){const r={code:cleanCode(l[0]),name:(l[1]||'').trim(),phone:(l[2]||'').trim(),address:(l[3]||'').trim(),note:(l[4]||'').trim()};
+    if(!r.code||!r.name){bad++;continue;}if(seen.has(r.code)){dup++;continue;}seen.add(r.code);cuiRows.push(r);
+    const o=CUST.get(r.code);if(!o)add++;else if(over&&(o.name!==r.name||(r.phone&&o.phone!==r.phone)||(r.address&&o.address!==r.address)||(r.note&&o.note!==r.note)))upd++;else same++;}
+  $v('cui-prev').innerHTML=lines.length?`<span class="cu-kpi">ลูกค้าใหม่ <b>${add}</b></span><span class="cu-kpi">อัปเดต <b>${upd}</b></span><span class="cu-kpi">มีอยู่แล้ว ข้าม <b>${same}</b></span>${bad?`<span class="cu-kpi warn">ข้อมูลไม่ครบ (ไม่มีรหัส/ชื่อ) <b>${bad}</b></span>`:''}${dup?`<span class="cu-kpi warn">รหัสซ้ำในไฟล์ <b>${dup}</b></span>`:''}`:'';
+  $v('cui-btn').textContent=add+upd?`นำเข้า ${add+upd} ราย`:'นำเข้า';$v('cui-btn').disabled=!(add+upd);
+}
+async function cuiSave(){
+  if(!cuiRows.length)return;const btn=$v('cui-btn');btn.disabled=true;btn.textContent='กำลังนำเข้า...';
+  try{const r=await POST('/api/customers/import',{rows:cuiRows,overwrite:$v('cui-over').checked});
+    const cr=await GET('/api/customers');custSet(cr.customers||[]);cm('cui-ov');renderCustomers();
+    toast(`นำเข้าแล้ว: เพิ่ม ${r.added} · อัปเดต ${r.updated} · ข้าม ${r.same}`);
+    const n=DB.jobs.filter(j=>!cleanCode(j.customerCode)).length;if(n&&can('jobs.edit'))setTimeout(()=>{if(confirm(`มีใบงาน ${n} งานที่ยังไม่มีรหัสลูกค้า\nต้องการให้ระบบจับคู่รหัสให้เลยไหม?`))cumOpen();},300);}
+  catch(e){toast('นำเข้าไม่สำเร็จ: '+e.message,'e');}finally{btn.disabled=false;cuiPreview();}
+}
+// ── เติมรหัสให้ใบงานเก่า ──
+let cumItems=[];
+function cumOpen(){
+  const byP=new Map(),byN=new Map();
+  for(const c of CUST.values()){if(c._p.length>=9){const k=c._p.slice(-9);byP.set(k,byP.has(k)?null:c);}if(c._n){byN.set(c._n,byN.has(c._n)?null:c);}}
+  let amb=0,none=0;cumItems=[];
+  for(const j of DB.jobs){if(cleanCode(j.customerCode))continue;
+    const p=cDigits(j.phone),n=cName(j.customer);let c=null,why='';
+    if(p.length>=9&&byP.has(p.slice(-9))){c=byP.get(p.slice(-9));why='p';}
+    if(!c&&n&&byN.has(n)){c=byN.get(n);why='n';}
+    if(c===null&&(byP.get(p.slice(-9))===null||byN.get(n)===null)){amb++;continue;}
+    if(!c){none++;continue;}
+    cumItems.push({j,c,why});}
+  cumItems.sort((a,b)=>(b.j.reportDate||'').localeCompare(a.j.reportDate||''));
+  $v('cum-sum').innerHTML=`<span class="cu-kpi">จับคู่ได้ <b>${cumItems.length}</b> งาน</span>${amb?`<span class="cu-kpi" title="ชื่อ/เบอร์ตรงกับลูกค้ามากกว่า 1 ราย ต้องเลือกเองในใบงาน">ตรงหลายราย ข้าม <b>${amb}</b></span>`:''}${none?`<span class="cu-kpi">ไม่พบในทะเบียน <b>${none}</b></span>`:''}`;
+  $v('cum-tbody').innerHTML=cumItems.length?cumItems.map((x,i)=>`<tr><td><input type="checkbox" class="cum-ck" data-i="${i}" checked onchange="cumCount()"></td>
+    <td><div class="tmono" style="font-size:12px">${esc(x.j.jobNumber||'—')}</div><div class="ts">${fDate(x.j.reportDate)}</div></td>
+    <td><div class="tn">${esc(x.j.customer||'')}</div><div class="ts">${esc(x.j.phone||'')}</div></td>
+    <td><span class="cu-code">${esc(x.c.code)}</span><div class="tn" style="font-size:12.5px">${esc(x.c.name)}</div><div class="ts">${esc(x.c.phone||'')}</div></td>
+    <td><span class="cum-why ${x.why}">${x.why==='p'?'เบอร์ตรง':'ชื่อตรง'}</span></td></tr>`).join('')
+    :`<tr><td colspan="5" style="text-align:center;padding:30px;color:var(--muted)">${DB.jobs.some(j=>!cleanCode(j.customerCode))?'ไม่มีใบงานที่จับคู่กับทะเบียนได้ — ลองนำเข้ารายชื่อลูกค้าก่อน หรือเติมรหัสในใบงานเอง':'ใบงานทุกงานมีรหัสลูกค้าแล้ว 🎉'}</td></tr>`;
+  cumCount();$v('cum-ov').classList.add('open');
+}
+function cumCount(){const n=document.querySelectorAll('.cum-ck:checked').length;$v('cum-btn').textContent=n?`เติมรหัส ${n} งาน`:'เติมรหัส';$v('cum-btn').disabled=!n;}
+async function cumSave(){
+  const sel=[...document.querySelectorAll('.cum-ck:checked')].map(c=>cumItems[+c.dataset.i]);if(!sel.length)return;
+  const btn=$v('cum-btn');btn.disabled=true;btn.textContent='กำลังบันทึก...';
+  try{const r=await POST('/api/customers/assign',{items:sel.map(x=>({jobId:x.j.id,code:x.c.code}))});
+    sel.forEach(x=>{x.j.customerCode=x.c.code;});cm('cum-ov');renderJobs();renderCustomers();toast(`เติมรหัสลูกค้าให้ใบงานแล้ว ${r.updated} งาน`);}
+  catch(e){toast('บันทึกไม่สำเร็จ: '+e.message,'e');cumCount();}
 }
 const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 function jobRowClick(e,id){if(e.target.closest('button,a,input,select,label,.vpill,.fv-btn,.pay-tag'))return;if(window.getSelection&&String(window.getSelection()).length)return;viewJob(id);}
@@ -3569,7 +3878,7 @@ async function doImport(){
       }
     }catch(e){fail++;}
   }
-  try{if(impType==='jobs'){const r=await GET('/api/jobs');DB.jobs=r.jobs||[];}else{const r=await GET('/api/sales');DB.sales=r.sales||[];}if(impType==='jobs')renderJobs();else renderSales();updBadges();}catch(e){}
+  try{if(impType==='jobs'){const r=await GET('/api/jobs');DB.jobs=r.jobs||[];const cr=await GET('/api/customers').catch(()=>null);if(cr)custSet(cr.customers||[]);}else{const r=await GET('/api/sales');DB.sales=r.sales||[];}if(impType==='jobs')renderJobs();else renderSales();updBadges();}catch(e){}
   const res=document.getElementById('imp-result');
   res.className=`imp-result${fail>0?' err':''}`;
   res.textContent=fail===0?`✓ นำเข้าสำเร็จ ${ok} รายการ`:`นำเข้าสำเร็จ ${ok} รายการ — ล้มเหลว ${fail} รายการ`;
