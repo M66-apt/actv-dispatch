@@ -448,6 +448,22 @@ tr.lg-del td{background:#FFF7F7}tr.lg-warn td{background:#FFFBEB}
 .vp-has span{flex:1}
 .vp-hint{font-size:11.5px;font-weight:700;margin-top:6px;color:var(--blue)}
 .vp-hint.ok{color:var(--green)}.vp-hint.bad{color:#B45309;background:#FEF3C7;padding:6px 8px;border-radius:8px}
+/* job type manager */
+#jtm-ov{z-index:1650}
+.jtm-list{display:flex;flex-direction:column;gap:10px}
+.jtm-row{border:1px solid var(--rule);border-radius:14px;padding:12px 14px;background:var(--card)}
+.jtm-row.off{opacity:.55;background:#F6F8FC}
+.jtm-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.jtm-lock{font-size:11px;font-weight:700;color:var(--muted)}
+.jtm-n{font-size:11.5px;color:var(--muted);margin-left:auto}
+.jtm-on{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;cursor:pointer}
+.jtm-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.35fr) minmax(0,1.1fr) minmax(0,.8fr);gap:10px;align-items:end}
+.jtm-grid>.f:last-child{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}.jtm-grid>.f:last-child .fl{margin:0}.jtm-grid>.f:last-child .jtm-cols{flex-wrap:nowrap}
+.jtm-grid .f{min-width:0}.jtm-grid .fi,.jtm-grid .fsel{width:100%;box-sizing:border-box}
+.jtm-cols{display:flex;flex-wrap:wrap;gap:5px;padding:4px 0}
+.jtm-c{width:20px;height:20px;border-radius:6px;border:2px solid;cursor:pointer;box-sizing:border-box}
+.jtm-c.on{outline:2px solid var(--ink);outline-offset:1px}
+@media(max-width:700px){.jtm-grid{grid-template-columns:1fr 1fr}}
 /* customer box in job form */
 .cust-box{position:relative;background:#F6F8FC;border:1px solid var(--rule);border-radius:14px;padding:12px 14px}
 .cust-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
@@ -1194,7 +1210,7 @@ tr:hover td{background:var(--card-2)}
               <input type="hidden" id="jobs-mf" value=""><button type="button" class="mp-btn" id="jobs-mf-btn" onclick="mpOpen('jobs-mf',this)"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="mp-lbl">ทุกเดือน</span><svg class="mp-car" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
               <select class="fs" id="jobs-sf" onchange="renderJobs()"><option value="">ทุกสถานะ</option><option value="pending">รอดำเนินการ</option><option value="active">กำลังดำเนินการ</option><option value="done">เสร็จสิ้น</option></select>
               <select class="fs" id="jobs-tf" onchange="renderJobs()"><option value="">ทุกช่าง</option></select>
-              <select class="fs" id="jobs-jtf" onchange="jPage=1;renderJobs()"><option value="">ทุกประเภท</option><option value="repair">งานซ่อม</option><option value="install_nc">ติดตั้งเนต/เคเบิล</option><option value="install_cctv">ติดตั้งกล้องวงจรปิด</option><option value="install_other">ติดตั้งอื่นๆ</option><option value="service">งานบริการอื่นๆ</option><option value="none">⚠ ยังไม่ระบุประเภท</option></select>
+              <select class="fs" id="jobs-jtf" onchange="jPage=1;renderJobs()"><option value="">ทุกประเภท</option></select><button class="btn btn-out admin-only" style="display:none;padding:0 10px" title="จัดการประเภทงาน" onclick="jtmOpen()">⚙</button>
               <button class="btn btn-out" data-perm="jobs.create" style="display:none" onclick="openImportModal('jobs')">
                 <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 นำเข้า
@@ -1461,7 +1477,7 @@ tr:hover td{background:var(--card-2)}
       <div class="fg">
         <div class="f"><label class="fl">เลขที่งาน *</label><input type="text" class="fi" id="job-number" placeholder="JB-0001"></div>
         <div class="f"><label class="fl">วันที่แจ้ง</label><input type="date" class="fi" id="job-report-date"></div>
-        <div class="f"><label class="fl">ประเภทงาน *</label><select class="fsel" id="job-type" onchange="jtForm()"><option value="">— เลือกประเภทงาน —</option><option value="repair">งานซ่อม (เนต / เคเบิล / อื่นๆ)</option><option value="install_nc">งานติดตั้งเนต / เคเบิล</option><option value="install_cctv">งานติดตั้งกล้องวงจรปิด</option><option value="install_other">งานติดตั้งอื่นๆ</option><option value="service">งานบริการอื่นๆ (บิล / เอกสาร / สำนักงาน)</option></select><div class="fhint" id="job-type-hint"></div></div>
+        <div class="f"><label class="fl">ประเภทงาน *</label><select class="fsel" id="job-type" onchange="jtForm()"><option value="">— เลือกประเภทงาน —</option></select><div class="fhint" id="job-type-hint"></div></div>
         <div class="f s2 cust-box">
           <div class="cust-hd"><span class="cust-ttl">👤 ข้อมูลลูกค้า</span><span id="cust-state" class="cust-state"></span></div>
           <div class="cust-grid">
@@ -1686,6 +1702,13 @@ tr:hover td{background:var(--card-2)}
 </div>
 
 <!-- ══ MODAL: DETAIL ══════════════════════════════════════ -->
+<div class="ov" id="jtm-ov" onclick="coo(event,'jtm-ov')">
+  <div class="modal" style="max-width:720px">
+    <div class="mh"><div class="mt">⚙ จัดการประเภทงาน</div><button class="cx" onclick="cm('jtm-ov')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="mb" id="jtm-body"></div>
+    <div class="mf"><button class="btn btn-out" onclick="cm('jtm-ov')">ยกเลิก</button><button class="btn btn-primary" id="jtm-save" onclick="jtmSave()">บันทึก</button></div>
+  </div>
+</div>
 <div class="ov" id="cu-ov" onclick="coo(event,'cu-ov')">
   <div class="modal" style="max-width:620px">
     <div class="mh"><div class="mt" id="cu-mt">ลูกค้า</div><button class="cx" onclick="cm('cu-ov')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -1795,7 +1818,7 @@ function vFilled(val){if(val===null||val===undefined||val===false||val==='')retu
 // ค่าคอมช่าง: สถานะสำเร็จ + แนบใบเสร็จ + ตรวจสอบครบ 5 ขั้น → 3% ของค่าบริการ หารจำนวนช่าง
 function vCount(v){return['v1','v2','v3','v4','v5'].filter(k=>vFilled(v?.[k])).length;}
 function cjc(j){if(NO3.includes(j.jobType))return null;if(j.status!=='done'||!j.receiptData||vCount(j.verify)<5)return null;if(!j.serviceFee||j.serviceFee<=0)return null;return(j.serviceFee*0.03)/((j.assignees||[]).length||1);}
-function cjcWhy(j){if(NO3.includes(j.jobType))return j.jobType==='install_nc'?'ไม่คิด 3% (รับอินเซนทีฟ)':'ไม่คิดค่าคอม';const m=[];if(j.status!=='done')m.push('รอปิดงาน');if(!j.receiptData)m.push('รอใบเสร็จ');const n=vCount(j.verify);if(n<5)m.push(`ตรวจ ${n}/5`);if(!m.length&&!j.serviceFee)m.push('ไม่มีค่าบริการ');return m.join(' · ');}
+function cjcWhy(j){if(NO3.includes(j.jobType))return jtInc(j.jobType)==='install'?'ไม่คิด 3% (รับอินเซนทีฟ)':'ไม่คิดค่าคอม';const m=[];if(j.status!=='done')m.push('รอปิดงาน');if(!j.receiptData)m.push('รอใบเสร็จ');const n=vCount(j.verify);if(n<5)m.push(`ตรวจ ${n}/5`);if(!m.length&&!j.serviceFee)m.push('ไม่มีค่าบริการ');return m.join(' · ');}
 // รอบจ่าย (YYYY-MM)
 // ช่าง: งานสมบูรณ์เมื่อครบทั้ง "สำเร็จ" และ "ใบเสร็จ" → เดือนของวันที่ครบหลังสุด
 function jobCommDate(j){const d=normDate(j.completionDate||j.doneAt||''),r=normDate(j.receiptAt||''),v=normDate(j.verifiedAt||'');const a=[d,r,v].filter(x=>x.length>=7).sort();return a.length?a[a.length-1]:normDate(j.reportDate||'');}
@@ -2290,15 +2313,78 @@ async function ckCapture(){
   catch(e){toast('สร้างภาพไม่สำเร็จ: '+e.message,'e');}finally{box.remove();}
 }
 
-function parseJT(v){v=String(v||'').trim().toLowerCase().replace(/\s+/g,'');if(!v)return'';if(JT[v])return v;
-  if(/ซ่อม|repair/.test(v))return'repair';if(/กล้อง|cctv/.test(v))return'install_cctv';if(/เนต|เน็ต|เคเบิล|cable|net/.test(v))return'install_nc';if(/ติดตั้ง|install/.test(v))return'install_other';if(/บริการ|บิล|เอกสาร|service/.test(v))return'service';return'';}
-// ━━━━ JOB TYPES / INCENTIVE ━━━━━━━━━━━━━━━━━━━━━━━━━━
-const JT={repair:['งานซ่อม','#B45309','#FEF3C7'],install_nc:['ติดตั้งเนต/เคเบิล','#1D4ED8','#DBEAFE'],install_cctv:['ติดตั้งกล้องวงจรปิด','#7C3AED','#EDE9FE'],install_other:['ติดตั้งอื่นๆ','#0E7490','#CFFAFE'],service:['งานบริการอื่นๆ','#475569','#F1F5F9']};
-const INC_TYPES=['repair','install_nc'],NO3=['install_nc','service'];
-function jtBadge(t){if(!t)return'<span class="jt jt-none">ยังไม่ระบุประเภท</span>';const x=JT[t];return x?`<span class="jt" style="color:${x[1]};background:${x[2]}">${x[0]}</span>`:'';}
+// ━━━━ JOB TYPES (แอดมินเพิ่ม/แก้ได้) ━━━━━━━━━━━━━━━━━━━━
+// inc: repair = นับเข้าเงินเหมางานซ่อม · install = อินเซนทีฟติดตั้ง 100/งาน · none = ไม่นับ · comm: คิดค่าคอม 3% ของค่าบริการ
+const JT_COL=[['#B45309','#FEF3C7'],['#1D4ED8','#DBEAFE'],['#7C3AED','#EDE9FE'],['#0E7490','#CFFAFE'],['#475569','#F1F5F9'],['#BE185D','#FCE7F3'],['#15803D','#DCFCE7'],['#C2410C','#FFEDD5'],['#4338CA','#E0E7FF'],['#A16207','#FEF9C3'],['#0F766E','#CCFBF1'],['#B91C1C','#FEE2E2']];
+const JT_DEF=[
+  {key:'repair',label:'งานซ่อม',inc:'repair',comm:true,col:0,on:true,builtin:true},
+  {key:'install_nc',label:'ติดตั้งเนต/เคเบิล',inc:'install',comm:false,col:1,on:true,builtin:true},
+  {key:'install_cctv',label:'ติดตั้งกล้องวงจรปิด',inc:'none',comm:true,col:2,on:true,builtin:true},
+  {key:'install_other',label:'ติดตั้งอื่นๆ',inc:'none',comm:true,col:3,on:true,builtin:true},
+  {key:'service',label:'งานบริการอื่นๆ',inc:'none',comm:false,col:4,on:true,builtin:true},
+  {key:'signal',label:'ตัด-ต่อสัญญาณ',inc:'none',comm:false,col:5,on:true},
+  {key:'package',label:'ปรับแพ็กเกจ',inc:'none',comm:false,col:6,on:true}];
+const JT_NOTE={repair:'เนต / เคเบิล / อื่นๆ',service:'บิล / เอกสาร / สำนักงาน'};
+let JTL=JT_DEF.map(x=>({...x})),JT={};
+function jtSet(list){
+  JTL=(Array.isArray(list)&&list.length?list:JT_DEF).map(x=>({...x}));JT={};
+  JTL.forEach(t=>{const c=JT_COL[t.col]||JT_COL[4];JT[t.key]=[t.label,c[0],c[1]];});
+  const opt=t=>`<option value="${t.key}">${esc(t.label)}${JT_NOTE[t.key]?` (${JT_NOTE[t.key]})`:''}</option>`;
+  const sel=document.getElementById('job-type');
+  if(sel){const v=sel.value;sel.innerHTML='<option value="">— เลือกประเภทงาน —</option>'+JTL.filter(t=>t.on||t.key===v).map(opt).join('');sel.value=v;}
+  const f=document.getElementById('jobs-jtf');
+  if(f){const v=f.value;f.innerHTML='<option value="">ทุกประเภท</option>'+JTL.map(t=>`<option value="${t.key}">${esc(t.label)}${t.on?'':' (ปิดใช้)'}</option>`).join('')+'<option value="none">⚠ ยังไม่ระบุประเภท</option>';f.value=v;}
+}
+const jtOf=t=>JTL.find(x=>x.key===t);
+const jtInc=t=>jtOf(t)?.inc||'none';
+const jtFee=t=>!t?true:(jtOf(t)?.fee??true);
+const jtComm=t=>!t?true:jtFee(t)&&(jtOf(t)?.comm??true);
+const jtRule=t=>{const x=jtOf(t);if(!x)return'';const a=x.inc==='repair'?'นับเข้าเงินเหมางานซ่อม':x.inc==='install'?`อินเซนทีฟ ${INC.cfg.installAmt||100} บาท/งาน/คน`:'';
+  if(x.fee===false)return(a?a+' · ':'')+'ไม่มีค่าบริการ · ไม่คิดค่าคอม'+(a?'':' · ไม่นับอินเซนทีฟ');
+  return a?(a+(x.comm?' + ค่าคอม 3% (ถ้ามีค่าบริการ)':' (ไม่คิด 3%)')):(x.comm?'ค่าคอม 3% ของค่าบริการ':'ไม่คิดค่าคอม · ไม่นับอินเซนทีฟ');};
+function parseJT(v){const raw=String(v||'').trim();v=raw.toLowerCase().replace(/\s+/g,'');if(!v)return'';if(JT[v])return v;
+  const byLabel=JTL.find(t=>t.label.replace(/\s+/g,'').toLowerCase()===v);if(byLabel)return byLabel.key;
+  const has=k=>JT[k]?k:'';
+  if(/ตัด|ต่อสัญญาณ|ระงับ|disconnect/.test(v))return has('signal');if(/แพ็ก|แพค|แพ็ค|package/.test(v))return has('package');
+  if(/ซ่อม|repair/.test(v))return'repair';if(/กล้อง|cctv/.test(v))return'install_cctv';if(/เนต|เน็ต|เคเบิล|cable|net/.test(v))return'install_nc';if(/ติดตั้ง|install/.test(v))return'install_other';if(/บริการ|บิล|เอกสาร|service/.test(v))return'service';
+  const part=JTL.find(t=>v.includes(t.label.replace(/\s+/g,'').toLowerCase()));return part?part.key:'';}
+const INC_TYPES={includes:t=>jtInc(t)!=='none'},NO3={includes:t=>!jtComm(t)};
+function jtBadge(t){if(!t)return'<span class="jt jt-none">ยังไม่ระบุประเภท</span>';const x=JT[t];return x?`<span class="jt" style="color:${x[1]};background:${x[2]}">${esc(x[0])}</span>`:`<span class="jt jt-none">${esc(t)}</span>`;}
 function jtForm(){const t=document.getElementById('job-type').value,inc=INC_TYPES.includes(t);
+  {const fe=document.getElementById('job-fee'),nf=!jtFee(t);fe.disabled=nf;if(nf)fe.value='';fe.placeholder=nf?'ไม่มีค่าบริการ':'0';
+   const fl=fe.closest('.f')?.querySelector('.fl');if(fl)fl.innerHTML=nf?'ค่าบริการ (บาท) <span style="color:var(--faint);font-weight:600">· ประเภทนี้ไม่มีค่าบริการ</span>':'ค่าบริการ (บาท)';if(typeof updCommPrev==='function')updCommPrev();}
   document.querySelectorAll('#job-ov .jt-req').forEach(e=>e.style.visibility=inc?'':'hidden');
-  document.getElementById('job-type-hint').textContent=t==='repair'?'นับเข้าเงินเหมางานซ่อม + ค่าคอม 3% (ถ้ามีค่าบริการ)':t==='install_nc'?'อินเซนทีฟ 100 บาท/งาน/คน (ไม่คิด 3%)':t==='install_cctv'||t==='install_other'?'ค่าคอม 3% ของค่าบริการ':t==='service'?'ไม่คิดค่าคอม / อินเซนทีฟ':'';}
+  document.getElementById('job-type-hint').innerHTML=(t?jtRule(t):'')+(currentUser?.role==='admin'?` <a href="#" onclick="event.preventDefault();jtmOpen()" style="color:var(--blue);font-weight:700;white-space:nowrap">⚙ จัดการประเภทงาน</a>`:'');}
+// ── จัดการประเภทงาน (แอดมิน) ──
+let JTE=[];
+function jtmOpen(){JTE=JTL.map(x=>({...x}));jtmRender();document.getElementById('jtm-ov').classList.add('open');}
+function jtmRender(){
+  const used={};DB.jobs.forEach(j=>{if(j.jobType)used[j.jobType]=(used[j.jobType]||0)+1;});
+  document.getElementById('jtm-body').innerHTML=`<div class="cu-hint" style="margin-bottom:12px">กำหนดว่างานแต่ละประเภท <b>นับอินเซนทีฟ</b> แบบไหน และ <b>คิดค่าคอม 3%</b> หรือไม่ · ประเภทหลัก 5 แบบ (🔒) แก้ได้เฉพาะชื่อและสี เพื่อไม่ให้กติกาอินเซนทีฟเปลี่ยนโดยไม่ตั้งใจ · ประเภทที่มีงานใช้อยู่ลบไม่ได้ ให้ปิดใช้แทน</div>
+  <div class="jtm-list">${JTE.map((t,i)=>{const c=JT_COL[t.col]||JT_COL[4],n=used[t.key]||0;return`<div class="jtm-row ${t.on?'':'off'}">
+    <div class="jtm-top"><span class="jt" style="color:${c[0]};background:${c[1]}">${esc(t.label||'—')}</span>${t.builtin?'<span class="jtm-lock">🔒 หลัก</span>':''}<span class="jtm-n">${n} งาน</span>
+      <label class="jtm-on"><input type="checkbox" ${t.on?'checked':''} onchange="JTE[${i}].on=this.checked;jtmRender()"> ใช้งาน</label>
+      ${!t.builtin?`<button class="btn btn-red-ghost btn-sm" ${n?'disabled title="มีงานใช้อยู่ — ปิดใช้แทน"':''} onclick="JTE.splice(${i},1);jtmRender()">ลบ</button>`:''}</div>
+    <div class="jtm-grid">
+      <div class="f"><label class="fl">ชื่อประเภทงาน</label><input class="fi" value="${esc(t.label)}" maxlength="40" oninput="JTE[${i}].label=this.value" onchange="jtmRender()"></div>
+      <div class="f"><label class="fl">นับอินเซนทีฟ</label><select class="fsel" ${t.builtin?'disabled':''} onchange="JTE[${i}].inc=this.value;jtmRender()"><option value="none" ${t.inc==='none'?'selected':''}>ไม่นับ</option><option value="repair" ${t.inc==='repair'?'selected':''}>นับเป็นงานซ่อม (เงินเหมา)</option><option value="install" ${t.inc==='install'?'selected':''}>นับเป็นงานติดตั้ง (100/งาน)</option></select></div>
+      <div class="f"><label class="fl">ค่าบริการ</label><select class="fsel" ${t.builtin?'disabled':''} onchange="JTE[${i}].fee=this.value==='1';if(!JTE[${i}].fee)JTE[${i}].comm=false;jtmRender()"><option value="1" ${t.fee!==false?'selected':''}>มีค่าบริการ</option><option value="0" ${t.fee===false?'selected':''}>ไม่มีค่าบริการ</option></select></div>
+      <div class="f"><label class="fl">ค่าคอม 3%</label><select class="fsel" ${t.builtin||t.fee===false?'disabled':''} onchange="JTE[${i}].comm=this.value==='1';jtmRender()"><option value="1" ${t.comm&&t.fee!==false?'selected':''}>คิด 3%</option><option value="0" ${!t.comm||t.fee===false?'selected':''}>ไม่คิด</option></select></div>
+      <div class="f"><label class="fl">สี</label><div class="jtm-cols">${JT_COL.map((cc,k)=>`<span class="jtm-c ${k===t.col?'on':''}" style="background:${cc[1]};border-color:${cc[0]}" onclick="JTE[${i}].col=${k};jtmRender()"></span>`).join('')}</div></div>
+    </div></div>`;}).join('')}</div>
+  <button class="btn btn-out" style="margin-top:12px" onclick="jtmAdd()">＋ เพิ่มประเภทงาน</button>`;
+}
+function jtmAdd(){let k;do{k='t'+Math.random().toString(36).slice(2,8);}while(JTE.some(x=>x.key===k));
+  const used=new Set(JTE.map(x=>x.col));JTE.push({key:k,label:'',inc:'none',comm:false,fee:false,col:[...JT_COL.keys()].find(c=>!used.has(c))??7,on:true});jtmRender();
+  const ins=document.querySelectorAll('#jtm-body .jtm-row:last-child input.fi');ins[0]?.focus();}
+async function jtmSave(){
+  JTE.forEach(t=>t.label=String(t.label||'').trim());
+  if(JTE.some(t=>!t.label)){toast('กรุณาตั้งชื่อประเภทงานให้ครบ','e');return;}
+  const nm=JTE.map(t=>t.label);if(new Set(nm).size!==nm.length){toast('ชื่อประเภทงานซ้ำกัน','e');return;}
+  const btn=document.getElementById('jtm-save');btn.disabled=true;
+  try{const r=await PUT('/api/job-types',{types:JTE});jtSet(r.types);cm('jtm-ov');jtForm();renderJobs();toast('บันทึกประเภทงานแล้ว');}
+  catch(e){toast('บันทึกไม่สำเร็จ: '+e.message,'e');}finally{btn.disabled=false;}
+}
 let INC={cfg:{tiers:[{max:70,amt:1000},{max:90,amt:800},{max:null,amt:500}],tolerance:6,deduct:100,installAmt:100,repeatDays:7,calcDay:8,role:'technician',start:'2026-11'},locks:[],month:'',open:null};
 const dtMin=s=>{const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]).getTime()/6e4:null;};
 const addDays=(d,n)=>{const[y,m,dd]=d.split('-').map(Number);const t=new Date(y,m-1,dd+n);return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;};
@@ -2311,10 +2397,10 @@ function incConds(j){
   const a=dtMin(j.appointAt),r=dtMin(j.arriveAt);let d1;
   if(a==null)d1='ไม่มีเวลานัด';else if(r==null)d1='ไม่มีเวลาถึงหน้างาน';else d1=r<=a?`ถึงก่อนนัด ${Math.round(a-r)} นาที`:`สาย ${Math.round(r-a)} นาที`;
   c.push({k:'c1',ok:a!=null&&r!=null&&r<=a,label:'1. ตรงต่อเวลา',detail:d1});
-  if(j.jobType==='install_nc'){
+  if(jtInc(j.jobType)==='install'){
     const d=jDone(j);let ok=true,det='',pend=false;
     if(!j.customerCode){ok=false;det='ไม่มีรหัสลูกค้า';}
-    else if(d){const end=addDays(d,cfg.repeatDays);const rp=DB.jobs.find(x=>x.id!==j.id&&x.jobType==='repair'&&x.customerCode===j.customerCode&&normDate(x.reportDate)>=d&&normDate(x.reportDate)<=end);
+    else if(d){const end=addDays(d,cfg.repeatDays);const rp=DB.jobs.find(x=>x.id!==j.id&&jtInc(x.jobType)==='repair'&&cleanCode(x.customerCode)===cleanCode(j.customerCode)&&normDate(x.reportDate)>=d&&normDate(x.reportDate)<=end);
       if(rp){ok=false;det=`ซ่อมซ้ำ ${rp.jobNumber||''} (${fDate(rp.reportDate)})`;}else if(today()<end){pend=true;det=`รอครบ ${cfg.repeatDays} วัน (${fDate(end)})`;}else det=`ไม่มีซ่อมซ้ำถึง ${fDate(end)}`;}
     c.push({k:'c2',ok,pend,label:`2. ไม่ซ่อมซ้ำใน ${cfg.repeatDays} วัน`,detail:det});
   }else c.push({k:'c2',ok:true,na:true,label:'2. ไม่ซ่อมซ้ำ (เฉพาะงานติดตั้ง)',detail:'ไม่ใช้กับงานซ่อม'});
@@ -2327,9 +2413,9 @@ function incChip(j){if(!INC_TYPES.includes(j.jobType))return'';const e=incConds(
   return e.pass?`<div class="ic ${e.pend?'pend':'ok'}">${e.pend?'⏳ รอครบ 7 วัน':'✓ ผ่านเงื่อนไข'}</div>`:`<div class="ic bad" title="${e.why.join(' · ')}">✗ ${e.why[0]}${e.why.length>1?` +${e.why.length-1}`:''}</div>`;}
 function incCompute(m){
   const cfg=INC.cfg,techs=DB.staff.filter(x=>x.role===cfg.role).map(x=>x.name);
-  const rep=DB.jobs.filter(j=>j.jobType==='repair'&&normDate(j.reportDate).slice(0,7)===m);
+  const rep=DB.jobs.filter(j=>jtInc(j.jobType)==='repair'&&normDate(j.reportDate).slice(0,7)===m);
   const N=rep.length,tiers=cfg.tiers,tier=tiers.find(t=>t.max==null||N<=t.max)||tiers[tiers.length-1],rate=+tier.amt||0;
-  const ins=DB.jobs.filter(j=>j.jobType==='install_nc'&&j.status==='done'&&jDone(j).slice(0,7)===m);
+  const ins=DB.jobs.filter(j=>jtInc(j.jobType)==='install'&&j.status==='done'&&jDone(j).slice(0,7)===m);
   const ev=new Map([...rep,...ins].map(j=>[j.id,incConds(j)]));
   const rows=techs.map(n=>{
     const mr=rep.filter(j=>(j.assignees||[]).includes(n)),fr=mr.filter(j=>!ev.get(j.id).pass);
@@ -2449,8 +2535,8 @@ async function enterApp(){
   startClock();
   try{
     const safe=p=>GET(p).catch(e=>{if(e.status===403)return{};throw e;});
-    const[jr,sr,str,rr,chr,inr,cur]=await Promise.all([safe('/api/jobs'),safe('/api/sales'),GET('/api/staff'),safe('/api/roles'),safe('/api/channels'),safe('/api/incentive'),safe('/api/customers')]);
-    custSet(cur.customers||[]);
+    const[jr,sr,str,rr,chr,inr,cur,jtr]=await Promise.all([safe('/api/jobs'),safe('/api/sales'),GET('/api/staff'),safe('/api/roles'),safe('/api/channels'),safe('/api/incentive'),safe('/api/customers'),safe('/api/job-types')]);
+    custSet(cur.customers||[]);jtSet(jtr.types);
     if(inr&&inr.config){INC.cfg=inr.config;INC.locks=inr.locks||[];}
     DB.channels=chr.channels||[];
     DB.jobs=jr.jobs||[];DB.sales=sr.sales||[];DB.staff=str.staff||[];if(rr.roles)DB.roles=rr.roles;normAll();
@@ -2810,7 +2896,7 @@ function renderJobs(){
     const chips=asgChips(j.assignees);
     // file attachment column
     const hasRcpt=!!j.receiptData,hasForm=!!jobForm(j);
-    const fileCell=`<div class="fv-col">${hasRcpt?fvBtn(`viewJobFile('${j.id}','rcpt')`,'🧾 ดูใบเสร็จ','r'):''}${hasForm?fvBtn(`viewJobFile('${j.id}','form')`,'📋 ดูใบงาน','f'):''}${hasRcpt?'':(can('jobs.upload')?`<button class="btn-upload-quick rcpt" onclick="openQuickUpload('${j.id}','rcpt')">+ ใบเสร็จ</button>`:`<span style="font-size:11px;color:var(--faint)">ยังไม่แนบ</span>`)}</div>`;
+    const fileCell=`<div class="fv-col">${hasRcpt?fvBtn(`viewJobFile('${j.id}','rcpt')`,'🧾 ดูใบเสร็จ','r'):''}${hasForm?fvBtn(`viewJobFile('${j.id}','form')`,'📋 ดูใบงาน','f'):''}${hasRcpt||!jtFee(j.jobType)?'':(can('jobs.upload')?`<button class="btn-upload-quick rcpt" onclick="openQuickUpload('${j.id}','rcpt')">+ ใบเสร็จ</button>`:`<span style="font-size:11px;color:var(--faint)">ยังไม่แนบ</span>`)}</div>`;
     const od=overdueDays(j);
     const apt=j.appointAt?`<span>🕘 นัด ${fDate(j.appointAt.slice(0,10))} ${j.appointAt.slice(11,16)}</span>`:'';
     const cc=j.customerCode?`<span>รหัส ${esc(j.customerCode)}</span>`:'';
@@ -3022,7 +3108,7 @@ async function saveJob(){
     due:document.getElementById('job-due').value,techReport:document.getElementById('job-tech').value.trim(),status,
     assignees:Array.from(document.getElementById('job-assignees').selectedOptions).map(o=>o.value),
     completionDate:status==='done'?document.getElementById('job-cdate').value:'',
-    serviceFee:parseFloat(document.getElementById('job-fee').value)||0,
+    serviceFee:jtFee(jtype)?(parseFloat(document.getElementById('job-fee').value)||0):0,
     receiptData:rcptJ,receiptName:rcptJN,jobFormData:formJ,jobFormName:formJN,verify:{...VS},
     payCycle:document.getElementById('job-paycycle').value,
     jobType:jtype,customerCode:ccode,appointAt:appt,arriveAt:document.getElementById('job-arrive').value,
