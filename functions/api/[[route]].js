@@ -19,6 +19,11 @@
  *   PUT    /api/jobs/:id        [jobs.edit] full · [jobs.upload] files · [jobs.verify] checks/status
  *   DELETE /api/jobs/:id        [jobs.delete]
  *   POST   /api/jobs/:id/arrive { lat?, lng? }  stamp arrival (server time) [assignee · jobs.verify · jobs.edit]
+ *   GET    /api/customers               [jobs.view]  ทะเบียนลูกค้า (รหัส ชื่อ เบอร์ ที่อยู่ หมายเหตุ)
+ *   PUT    /api/customers/:code         [jobs.create|jobs.edit] เพิ่ม/แก้ไข · DELETE [admin]
+ *   POST   /api/customers/import { rows, overwrite }   [jobs.edit]
+ *   POST   /api/customers/assign { items:[{jobId,code}] }  เติมรหัสให้ใบงานเก่า [jobs.edit]
+ *   (บันทึกงานที่มีรหัสลูกค้า → เพิ่มลูกค้าใหม่อัตโนมัติ · custUpdate:true → อัปเดตชื่อ/เบอร์ของรหัสเดิม)
  *   GET    /api/incentive            config + locked months [comm.view|comm.all]
  *   PUT    /api/incentive/config     [admin]
  *   POST   /api/incentive/lock/:month { snapshot }   · DELETE = unlock [admin]
@@ -51,6 +56,7 @@ const CORS = {
   'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 };
 
+const cleanCode = v => String(v ?? '').trim().replace(/\s+/g, '').toUpperCase().slice(0, 40);
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -115,6 +121,7 @@ async function ensureCols(env) {
   await run(`ALTER TABLE jobs  ADD COLUMN arrive_at TEXT`);
   await run(`ALTER TABLE jobs  ADD COLUMN arrive_geo TEXT`);
   await run(`ALTER TABLE jobs  ADD COLUMN arrive_by TEXT`);
+  await run(`CREATE TABLE IF NOT EXISTS customers (code TEXT PRIMARY KEY, name TEXT NOT NULL DEFAULT '', phone TEXT DEFAULT '', address TEXT DEFAULT '', note TEXT DEFAULT '', created_at TEXT, updated_at TEXT, updated_by TEXT)`);
   await run(`CREATE TABLE IF NOT EXISTS inc_locks (month TEXT PRIMARY KEY, data TEXT, locked_at TEXT, locked_by TEXT)`);  // date all 5 verify checks became complete
   await run(`CREATE TABLE IF NOT EXISTS roles (id TEXT PRIMARY KEY, label TEXT NOT NULL, perms TEXT DEFAULT '[]', sort INTEGER DEFAULT 0)`);
   await run(`CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)`);
@@ -166,6 +173,22 @@ async function ensureCols(env) {
     const st = results.filter(r => allVerified(safeJSON(r.verify, {})))
       .map(r => env.DB.prepare(`UPDATE jobs SET verified_at=? WHERE id=?`).bind(String(r.updated_at || '').slice(0, 10), r.id));
     for (let i = 0; i < st.length; i += 50) await env.DB.batch(st.slice(i, i + 50));
+  }
+  { // ทะเบียนลูกค้า: ครั้งแรกดึงจากใบงานที่มีรหัสลูกค้าแล้ว (ใช้ชื่อ/เบอร์จากงานล่าสุด)
+    const done = await env.DB.prepare(`SELECT value FROM settings WHERE key='cust_backfill'`).first();
+    if (!done) {
+      const now = nowLocal();
+      const { results } = await env.DB.prepare(`SELECT customer_code AS code, customer AS name, phone FROM jobs
+        WHERE COALESCE(customer_code,'') <> '' ORDER BY report_date DESC, created_at DESC`).all();
+      const seen = new Set(), st = [];
+      for (const r of results) {
+        const code = cleanCode(r.code); if (!code || seen.has(code)) continue; seen.add(code);
+        st.push(env.DB.prepare(`INSERT OR IGNORE INTO customers (code,name,phone,created_at,updated_at,updated_by) VALUES (?,?,?,?,?,?)`)
+          .bind(code, r.name || '', r.phone || '', now, now, 'ระบบ (จากใบงาน)'));
+      }
+      for (let i = 0; i < st.length; i += 50) await env.DB.batch(st.slice(i, i + 50));
+      await env.DB.prepare(`INSERT OR REPLACE INTO settings (key,value) VALUES ('cust_backfill',?)`).bind(now).run();
+    }
   }
   colsReady = true;
 }
@@ -338,6 +361,14 @@ export async function onRequest(context) {
       if (!id && method === 'POST') return await createStaff(request, env, me);
       if (id && !sub && method === 'PUT') return await updateStaff(id, request, env, me);
       if (id && !sub && method === 'DELETE') return await deleteStaff(id, request, env, me);
+    }
+
+    if (resource === 'customers') {
+      if (!id && method === 'GET') return me.can('jobs.view') ? await getCustomers(env) : deny(me);
+      if (id === 'import' && method === 'POST') return me.can('jobs.edit') ? await importCustomers(request, env, me) : deny(me);
+      if (id === 'assign' && method === 'POST') return me.can('jobs.edit') ? await assignCustomerCodes(request, env, me) : deny(me);
+      if (id && method === 'PUT') return await putCustomer(id, request, env, me);
+      if (id && method === 'DELETE') return me.isAdmin ? await deleteCustomer(id, request, env, me) : deny(me);
     }
 
     if (resource === 'incentive') {
@@ -513,14 +544,15 @@ function jobFromBody(body) {
     verify: body.verify ?? { v1: false, v2: false, v3: false, v4: false, v5: false },
     payCycle: cleanCycle(body.payCycle ?? body.pay_cycle),
     jobType: JOB_TYPES.includes(body.jobType) ? body.jobType : '',
-    customerCode: String(body.customerCode ?? body.customer_code ?? '').trim(),
+    customerCode: cleanCode(body.customerCode ?? body.customer_code),
     appointAt: cleanDT(body.appointAt ?? body.appoint_at),
     arriveAt: cleanDT(body.arriveAt ?? body.arrive_at),
   };
 }
 
 async function createJob(request, env, me) {
-  const b = autoStatus(jobFromBody(await request.json()));
+  const raw = await request.json();
+  const b = autoStatus(jobFromBody(raw));
   const id = uid();
   const now = nowLocal();
   await env.DB.prepare(`
@@ -537,6 +569,7 @@ async function createJob(request, env, me) {
     b.jobType || null, b.customerCode || null, b.appointAt || null, b.arriveAt || null
   ).run();
   await stampJob(env, id);
+  await syncCustomer(env, request, me, b, raw.custUpdate);
   const job = parseJob(await env.DB.prepare(`SELECT * FROM jobs WHERE id=?`).bind(id).first());
   await audit(env, request, me, 'create', 'job', id, `${job.jobNumber || '—'} · ${job.customer}`, snapshot(job, JOB_FIELDS));
   return json({ job }, 201);
@@ -547,7 +580,8 @@ async function updateJob(id, request, env, me) {
   if (!canEdit && !canUp && !canVer) return deny(me);
   const old = parseJob(await env.DB.prepare(`SELECT * FROM jobs WHERE id=?`).bind(id).first());
   if (!old) return json({ error: 'ไม่พบงาน' }, 404);
-  const inc = jobFromBody(await request.json());
+  const raw = await request.json();
+  const inc = jobFromBody(raw);
   let b;
   if (canEdit) b = inc;
   else {
@@ -580,10 +614,100 @@ async function updateJob(id, request, env, me) {
     b.jobType || null, b.customerCode || null, b.appointAt || null, b.arriveAt || null, id
   ).run();
   await stampJob(env, id);
+  if (canEdit) await syncCustomer(env, request, me, b, raw.custUpdate);
   const job = parseJob(await env.DB.prepare(`SELECT * FROM jobs WHERE id=?`).bind(id).first());
   const ch = diff(old, job, JOB_FIELDS);
   if (ch.length) await audit(env, request, me, 'update', 'job', id, `${job.jobNumber || '—'} · ${job.customer}`, ch);
   return json({ job });
+}
+
+// ── ทะเบียนลูกค้า ──────────────────────────────────────────────
+const CUST_FIELDS = ['name', 'phone', 'address', 'note'];
+const custOut = r => ({ code: r.code, name: r.name || '', phone: r.phone || '', address: r.address || '', note: r.note || '', updatedAt: r.updated_at || '', updatedBy: r.updated_by || '' });
+// งานที่มีรหัสลูกค้า: รหัสใหม่ → เพิ่มลูกค้า · รหัสเดิม + custUpdate → อัปเดตชื่อ/เบอร์
+async function syncCustomer(env, request, me, b, update) {
+  const code = cleanCode(b.customerCode); if (!code || !String(b.customer || '').trim()) return;
+  const old = await env.DB.prepare(`SELECT * FROM customers WHERE code=?`).bind(code).first();
+  const now = nowLocal(), name = String(b.customer).trim(), phone = String(b.phone || '').trim();
+  if (!old) {
+    await env.DB.prepare(`INSERT INTO customers (code,name,phone,created_at,updated_at,updated_by) VALUES (?,?,?,?,?,?)`).bind(code, name, phone, now, now, me.name).run();
+    await audit(env, request, me, 'create', 'customer', code, `${code} · ${name}`, { name, phone, from: `งาน ${b.jobNumber || ''}` });
+  } else if (update && (old.name !== name || (phone && old.phone !== phone))) {
+    const nw = { ...old, name, phone: phone || old.phone };
+    await env.DB.prepare(`UPDATE customers SET name=?, phone=?, updated_at=?, updated_by=? WHERE code=?`).bind(nw.name, nw.phone, now, me.name, code).run();
+    await audit(env, request, me, 'update', 'customer', code, `${code} · ${name}`, diff(custOut(old), custOut(nw), CUST_FIELDS));
+  }
+}
+async function getCustomers(env) {
+  const { results } = await env.DB.prepare(`SELECT * FROM customers ORDER BY code`).all();
+  return json({ customers: results.map(custOut) });
+}
+async function putCustomer(codeIn, request, env, me) {
+  const b = await request.json();
+  const code = cleanCode(decodeURIComponent(codeIn)), newCode = cleanCode(b.code ?? code);
+  if (!code || !newCode) return json({ error: 'กรุณาระบุรหัสลูกค้า' }, 400);
+  const v = Object.fromEntries(CUST_FIELDS.map(f => [f, String(b[f] ?? '').trim()]));
+  if (!v.name) return json({ error: 'กรุณาระบุชื่อลูกค้า' }, 400);
+  const old = await env.DB.prepare(`SELECT * FROM customers WHERE code=?`).bind(code).first();
+  const now = nowLocal();
+  if (newCode !== code && await env.DB.prepare(`SELECT 1 AS x FROM customers WHERE code=?`).bind(newCode).first())
+    return json({ error: `รหัส ${newCode} มีอยู่แล้ว` }, 409);
+  if (!old) {
+    if (!me.can('jobs.create') && !me.can('jobs.edit')) return deny(me);
+    await env.DB.prepare(`INSERT INTO customers (code,name,phone,address,note,created_at,updated_at,updated_by) VALUES (?,?,?,?,?,?,?,?)`)
+      .bind(newCode, v.name, v.phone, v.address, v.note, now, now, me.name).run();
+    await audit(env, request, me, 'create', 'customer', newCode, `${newCode} · ${v.name}`, v);
+  } else {
+    if (!me.can('jobs.edit')) return deny(me);
+    await env.DB.prepare(`UPDATE customers SET code=?, name=?, phone=?, address=?, note=?, updated_at=?, updated_by=? WHERE code=?`)
+      .bind(newCode, v.name, v.phone, v.address, v.note, now, me.name, code).run();
+    const ch = diff(custOut(old), { ...v, code: newCode }, ['code', ...CUST_FIELDS]);
+    if (newCode !== code) { // เปลี่ยนรหัส → ใบงานที่ใช้รหัสเดิมเปลี่ยนตาม
+      await env.DB.prepare(`UPDATE jobs SET customer_code=? WHERE customer_code=?`).bind(newCode, code).run();
+    }
+    if (ch.length) await audit(env, request, me, 'update', 'customer', newCode, `${newCode} · ${v.name}`, ch);
+  }
+  const row = await env.DB.prepare(`SELECT * FROM customers WHERE code=?`).bind(newCode).first();
+  return json({ customer: custOut(row), renamedFrom: newCode !== code ? code : null });
+}
+async function deleteCustomer(codeIn, request, env, me) {
+  const code = cleanCode(decodeURIComponent(codeIn));
+  const old = await env.DB.prepare(`SELECT * FROM customers WHERE code=?`).bind(code).first();
+  if (!old) return json({ error: 'ไม่พบลูกค้า' }, 404);
+  await env.DB.prepare(`DELETE FROM customers WHERE code=?`).bind(code).run();
+  await audit(env, request, me, 'delete', 'customer', code, `${code} · ${old.name}`, custOut(old));
+  return json({ ok: true });
+}
+async function importCustomers(request, env, me) {
+  const b = await request.json();
+  const rows = Array.isArray(b.rows) ? b.rows.slice(0, 5000) : [];
+  const { results } = await env.DB.prepare(`SELECT * FROM customers`).all();
+  const have = new Map(results.map(r => [r.code, r]));
+  const now = nowLocal(), st = [], seen = new Set();
+  let added = 0, updated = 0, same = 0, bad = 0;
+  for (const r of rows) {
+    const code = cleanCode(r.code), name = String(r.name ?? '').trim();
+    if (!code || !name || seen.has(code)) { bad++; continue; }
+    seen.add(code);
+    const v = { name, phone: String(r.phone ?? '').trim(), address: String(r.address ?? '').trim(), note: String(r.note ?? '').trim() };
+    const o = have.get(code);
+    if (!o) { added++; st.push(env.DB.prepare(`INSERT INTO customers (code,name,phone,address,note,created_at,updated_at,updated_by) VALUES (?,?,?,?,?,?,?,?)`).bind(code, v.name, v.phone, v.address, v.note, now, now, me.name)); continue; }
+    const nw = { name: v.name, phone: v.phone || o.phone || '', address: v.address || o.address || '', note: v.note || o.note || '' };
+    if (!b.overwrite || CUST_FIELDS.every(f => (o[f] || '') === nw[f])) { same++; continue; }
+    updated++; st.push(env.DB.prepare(`UPDATE customers SET name=?, phone=?, address=?, note=?, updated_at=?, updated_by=? WHERE code=?`).bind(nw.name, nw.phone, nw.address, nw.note, now, me.name, code));
+  }
+  for (let i = 0; i < st.length; i += 50) await env.DB.batch(st.slice(i, i + 50));
+  await audit(env, request, me, 'create', 'customer', 'import', `นำเข้าลูกค้า ${added + updated} ราย`, { added, updated, same, bad });
+  return json({ added, updated, same, bad });
+}
+async function assignCustomerCodes(request, env, me) {
+  const b = await request.json();
+  const items = (Array.isArray(b.items) ? b.items : []).slice(0, 2000).map(x => ({ id: String(x.jobId || ''), code: cleanCode(x.code) })).filter(x => x.id && x.code);
+  const st = items.map(x => env.DB.prepare(`UPDATE jobs SET customer_code=?, updated_at=? WHERE id=? AND COALESCE(customer_code,'')=''`).bind(x.code, nowLocal(), x.id));
+  let n = 0;
+  for (let i = 0; i < st.length; i += 50) { const rs = await env.DB.batch(st.slice(i, i + 50)); n += rs.reduce((a, r) => a + (r.meta?.changes || 0), 0); }
+  await audit(env, request, me, 'update', 'customer', 'assign', `เติมรหัสลูกค้าให้ใบงานเก่า ${n} งาน`, { jobs: n });
+  return json({ updated: n });
 }
 
 // ช่างกด "ถึงหน้างาน" — เวลาจากเซิร์ฟเวอร์ + พิกัด (ครั้งแรกเท่านั้น ยกเว้น jobs.edit)
