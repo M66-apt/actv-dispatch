@@ -26,6 +26,7 @@
  *   (บันทึกงานที่มีรหัสลูกค้า → เพิ่มลูกค้าใหม่อัตโนมัติ · custUpdate:true → อัปเดตชื่อ/เบอร์ของรหัสเดิม)
  *   GET    /api/incentive            config + locked months [comm.view|comm.all]
  *   PUT    /api/incentive/config     [admin]
+ *   GET    /api/job-types            [jobs.view] ประเภทงาน (แอดมินเพิ่มเองได้) · PUT [admin]
  *   POST   /api/incentive/lock/:month { snapshot }   · DELETE = unlock [admin]
  *   GET    /api/sales           [sales.view] (comm.* only → own sales)
  *   POST   /api/sales           [sales.create]
@@ -389,6 +390,10 @@ export async function onRequest(context) {
       if (id && method === 'PUT') return await updateChannel(id, request, env, me);
       if (id && method === 'DELETE') return await deleteChannel(id, request, env, me);
     }
+    if (resource === 'job-types') {
+      if (method === 'GET') return me.can('jobs.view') ? json({ types: await getJobTypes(env) }) : deny(me);
+      if (method === 'PUT') return me.isAdmin ? await putJobTypes(request, env, me) : deny(me);
+    }
     if (resource === 'chk-config') {
       if (method === 'GET') return me.can('ch.view') ? json(await getChkConfig(env)) : deny(me);
       if (method === 'PUT') return me.can('ch.manage') ? await putChkConfig(request, env, me) : deny(me);
@@ -543,7 +548,7 @@ function jobFromBody(body) {
     jobFormName: body.jobFormName ?? body.job_form_name ?? '',
     verify: body.verify ?? { v1: false, v2: false, v3: false, v4: false, v5: false },
     payCycle: cleanCycle(body.payCycle ?? body.pay_cycle),
-    jobType: JOB_TYPES.includes(body.jobType) ? body.jobType : '',
+    jobType: /^[a-z0-9_]{1,32}$/.test(String(body.jobType || '')) ? body.jobType : '',
     customerCode: cleanCode(body.customerCode ?? body.customer_code),
     appointAt: cleanDT(body.appointAt ?? body.appoint_at),
     arriveAt: cleanDT(body.arriveAt ?? body.arrive_at),
@@ -553,6 +558,7 @@ function jobFromBody(body) {
 async function createJob(request, env, me) {
   const raw = await request.json();
   const b = autoStatus(jobFromBody(raw));
+  await feeRule(env, b);
   const id = uid();
   const now = nowLocal();
   await env.DB.prepare(`
@@ -598,6 +604,7 @@ async function updateJob(id, request, env, me) {
     }
   }
   autoStatus(b);
+  await feeRule(env, b);
   await env.DB.prepare(`
     UPDATE jobs SET
       report_date=?, job_number=?, customer=?, phone=?, details=?,
@@ -730,6 +737,33 @@ async function arriveJob(id, request, env, me) {
 // ════════════════════════════════════════════════════════════════
 const DEFAULT_INC = { tiers: [{ max: 70, amt: 1000 }, { max: 90, amt: 800 }, { max: null, amt: 500 }],
   tolerance: 6, deduct: 100, installAmt: 100, repeatDays: 7, calcDay: 8, role: 'technician', start: '2026-11' };
+// ── ประเภทงาน ── inc: repair (นับเงินเหมางานซ่อม) | install (100 บาท/งาน) | none · comm: คิดค่าคอม 3%
+const JT_INC = ['repair', 'install', 'none'];
+async function getJobTypes(env) {
+  const r = await env.DB.prepare(`SELECT value FROM settings WHERE key='job_types'`).first();
+  try { const v = JSON.parse(r?.value || 'null'); return Array.isArray(v) ? v : null; } catch { return null; }
+}
+// ประเภทงานที่ตั้งเป็น "ไม่มีค่าบริการ" → ค่าบริการ = 0 เสมอ
+async function feeRule(env, b) {
+  if (!b.jobType || !(b.serviceFee > 0)) return;
+  const t = (await getJobTypes(env) || []).find(x => x.key === b.jobType);
+  if (t && t.fee === false) b.serviceFee = 0;
+}
+async function putJobTypes(request, env, me) {
+  const b = await request.json(), seen = new Set(), out = [];
+  for (const t of (Array.isArray(b.types) ? b.types : []).slice(0, 40)) {
+    const key = String(t.key || ''), label = String(t.label || '').trim().slice(0, 40);
+    if (!/^[a-z0-9_]{1,32}$/.test(key) || !label || seen.has(key)) continue;
+    seen.add(key);
+    out.push({ key, label, inc: JT_INC.includes(t.inc) ? t.inc : 'none', comm: t.fee === false ? false : !!t.comm, fee: t.fee !== false, col: Math.max(0, Math.min(11, parseInt(t.col) || 0)), on: t.on !== false, builtin: JOB_TYPES.includes(key) });
+  }
+  for (const k of JOB_TYPES) if (!seen.has(k)) return json({ error: `ห้ามลบประเภทงานหลัก (${k})` }, 400);
+  const old = await getJobTypes(env);
+  await env.DB.prepare(`INSERT INTO settings (key,value) VALUES ('job_types',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value`).bind(JSON.stringify(out)).run();
+  await audit(env, request, me, 'update', 'settings', 'job_types', 'ประเภทงาน', { before: (old || []).map(t => t.label).join(', ') || 'ค่าเริ่มต้น', after: out.map(t => t.label + (t.on ? '' : ' (ปิด)')).join(', ') });
+  return json({ types: out });
+}
+
 async function incConfig(env) {
   const r = await env.DB.prepare(`SELECT value FROM settings WHERE key='inc_cfg'`).first();
   return { ...DEFAULT_INC, ...(safeJSON(r?.value, {}) || {}) };
