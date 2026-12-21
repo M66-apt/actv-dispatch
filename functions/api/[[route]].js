@@ -91,6 +91,7 @@ const ALL_PERMS = [
   'sales.view', 'sales.create', 'sales.edit', 'sales.delete', 'sales.upload',
   'comm.view', 'comm.all',
   'ch.view', 'ch.check', 'ch.manage', 'ch.proxy',
+  'car.view', 'car.log', 'car.manage',
 ];
 // Same as what non-admin staff could do before permissions existed
 const DEFAULT_STAFF_PERMS = ['jobs.view', 'jobs.upload', 'jobs.verify', 'sales.view', 'sales.upload', 'comm.view', 'comm.all', 'ch.view', 'ch.check'];
@@ -189,6 +190,21 @@ async function ensureCols(env) {
       }
       for (let i = 0; i < st.length; i += 50) await env.DB.batch(st.slice(i, i + 50));
       await env.DB.prepare(`INSERT OR REPLACE INTO settings (key,value) VALUES ('cust_backfill',?)`).bind(now).run();
+    }
+  }
+  await run(`CREATE TABLE IF NOT EXISTS vehicles (id TEXT PRIMARY KEY, plate TEXT NOT NULL, model TEXT, tank REAL, odo_init INTEGER, init_date TEXT, active INTEGER DEFAULT 1, sort INTEGER DEFAULT 0)`);
+  await run(`CREATE TABLE IF NOT EXISTS odo_reads (id TEXT PRIMARY KEY, vehicle_id TEXT, date TEXT, at TEXT, odo INTEGER, kind TEXT, driver TEXT, img TEXT, src TEXT, by TEXT, line_msg TEXT, created_at TEXT)`);
+  await run(`CREATE INDEX IF NOT EXISTS idx_odo_v ON odo_reads (vehicle_id, at)`);
+  await run(`CREATE TABLE IF NOT EXISTS fuel_logs (id TEXT PRIMARY KEY, vehicle_id TEXT, date TEXT, at TEXT, odo INTEGER, liters REAL, amount REAL, full INTEGER DEFAULT 0, driver TEXT, img TEXT, src TEXT, by TEXT, line_msg TEXT, created_at TEXT)`);
+  await run(`CREATE TABLE IF NOT EXISTS line_users (uid TEXT PRIMARY KEY, name TEXT, pic TEXT, staff TEXT, first_at TEXT, last_at TEXT, msgs INTEGER DEFAULT 0)`);
+  await run(`CREATE TABLE IF NOT EXISTS line_events (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT, uid TEXT, kind TEXT, text TEXT)`);
+  { // รถเริ่มต้น 3 คัน (ครั้งแรกเท่านั้น)
+    const n = await env.DB.prepare(`SELECT COUNT(*) AS n FROM vehicles`).first();
+    const seeded = await env.DB.prepare(`SELECT value FROM settings WHERE key='car_seed'`).first();
+    if (!n?.n && !seeded) {
+      await env.DB.batch([['กข 4399', 0], ['บต 1874', 1], ['ตส 4554', 2]].map(([p, i]) =>
+        env.DB.prepare(`INSERT INTO vehicles (id,plate,model,active,sort) VALUES (?,?,?,1,?)`).bind(uid(), p, 'TOYOTA', i)));
+      await env.DB.prepare(`INSERT OR REPLACE INTO settings (key,value) VALUES ('car_seed','1')`).run();
     }
   }
   colsReady = true;
@@ -315,6 +331,7 @@ export async function onRequest(context) {
     if (resource === 'staff' && id && sub === 'pin' && method === 'PUT') return await staffSetPin(id, request, env, await getMe(request, env));
     if (resource === 'auth' && id === 'admin' && method === 'POST') return await adminLogin(request, env);
     if (resource === 'roles' && !id && method === 'GET') return await getRoles(env, await getMe(request, env));
+    if (resource === 'line' && id === 'webhook' && method === 'POST') return await lineWebhook(context);
 
     // ── Everything else needs a session ─────────────────────────
     const me = await getMe(request, env);
@@ -370,6 +387,26 @@ export async function onRequest(context) {
       if (id === 'assign' && method === 'POST') return me.can('jobs.edit') ? await assignCustomerCodes(request, env, me) : deny(me);
       if (id && method === 'PUT') return await putCustomer(id, request, env, me);
       if (id && method === 'DELETE') return me.isAdmin ? await deleteCustomer(id, request, env, me) : deny(me);
+    }
+
+    if (resource === 'cars') {
+      if (!id && method === 'GET') return me.can('car.view') ? await getCars(env, me) : deny(me);
+      if (id === 'img' && sub && method === 'GET') return me.can('car.view') ? await getCarImg(sub, route[3], env) : deny(me);
+      if (id === 'vehicles' && method === 'PUT') return me.can('car.manage') ? await putVehicles(request, env, me) : deny(me);
+      if (id === 'reads' && !sub && method === 'POST') return me.can('car.log') ? await postRead(request, env, me) : deny(me);
+      if (id === 'reads' && sub && method === 'PUT') return me.can('car.manage') ? await putRead(sub, request, env, me) : deny(me);
+      if (id === 'reads' && sub && method === 'DELETE') return me.can('car.manage') ? await delRow('odo_reads', sub, request, env, me) : deny(me);
+      if (id === 'fuel' && !sub && method === 'POST') return me.can('car.log') ? await postFuel(request, env, me) : deny(me);
+      if (id === 'fuel' && sub && method === 'PUT') return me.can('car.manage') ? await putFuel(sub, request, env, me) : deny(me);
+      if (id === 'fuel' && sub && method === 'DELETE') return me.can('car.manage') ? await delRow('fuel_logs', sub, request, env, me) : deny(me);
+    }
+    if (resource === 'line') {
+      if (!me.can('car.manage')) return deny(me);
+      if (id === 'config' && method === 'GET') return await getLineConfig(env);
+      if (id === 'config' && method === 'PUT') return await putLineConfig(request, env, me);
+      if (id === 'users' && sub && method === 'PUT') return await putLineUser(sub, request, env, me);
+      if (id === 'users' && sub && method === 'DELETE') return await delLineUser(sub, request, env, me);
+      if (id === 'test-ai' && method === 'POST') return await lineTestAI(request, env);
     }
 
     if (resource === 'incentive') {
@@ -1311,4 +1348,397 @@ async function checksAllOk(date, request, env, me) {
   if (st.length) await audit(env, request, me, 'update', 'check', `${date}:all`, `เช็คช่อง ${date}`, [{ f: 'chAllOk', from: '', to: `ตั้ง ${st.length} ช่องที่เหลือเป็นปกติ` }]);
   const { results: checks } = await env.DB.prepare(`SELECT * FROM channel_checks WHERE date=?`).bind(date).all();
   return json({ ok: true, count: st.length, checks });
+}
+
+// ════════════════════════════════════════════════════════════════
+// การใช้รถ — เลขไมค์ / เติมน้ำมัน / บอท LINE
+// odo_reads.kind: start | end (กรอกผ่านเว็บ) · auto (จากรูปใน LINE: แรกของวัน = เริ่ม, ล่าสุด = จบ) · fuel (ไมค์ตอนเติมน้ำมัน)
+// ════════════════════════════════════════════════════════════════
+const DEFAULT_LINE = { mode: 'off', silent: true, ai: 'cf', cfModel: '@cf/meta/llama-3.2-11b-vision-instruct', claudeModel: 'claude-haiku-4-5',
+  pairMin: 15, maxDay: 400, maxGap: 2000, fullDefault: false };
+const READ_KINDS = ['start', 'end', 'auto', 'fuel'];
+const numOr = (v, d = null) => { const n = parseFloat(String(v ?? '').replace(/,/g, '')); return Number.isFinite(n) ? n : d; };
+const plateKey = s => String(s || '').replace(/[\s\-.]/g, '');
+const imgOk = v => typeof v === 'string' && /^data:(image\/(jpeg|png|webp)|application\/pdf);base64,/.test(v) && v.length < 1400000 ? v : null;
+async function getLineCfg(env) {
+  const r = await env.DB.prepare(`SELECT value FROM settings WHERE key='line_cfg'`).first();
+  let v = {}; try { v = JSON.parse(r?.value || '{}') || {}; } catch {}
+  return { ...DEFAULT_LINE, ...v };
+}
+const vehOut = r => ({ id: r.id, plate: r.plate, model: r.model || '', tank: r.tank || null, odoInit: r.odo_init ?? null, initDate: r.init_date || '', active: !!r.active, sort: r.sort || 0 });
+const readOut = r => ({ id: r.id, vehicleId: r.vehicle_id, date: r.date, at: r.at, odo: r.odo, kind: r.kind, driver: r.driver || '', src: r.src || 'web', by: r.by || '', hasImg: !!r.has_img });
+const fuelOut = r => ({ id: r.id, vehicleId: r.vehicle_id || '', date: r.date, at: r.at, odo: r.odo ?? null, liters: r.liters ?? null, amount: r.amount ?? null, full: !!r.full, driver: r.driver || '', src: r.src || 'web', by: r.by || '', hasImg: !!r.has_img });
+
+async function getCars(env, me) {
+  const [v, rd, fl, cfg] = await Promise.all([
+    env.DB.prepare(`SELECT * FROM vehicles ORDER BY sort, plate`).all(),
+    env.DB.prepare(`SELECT id,vehicle_id,date,at,odo,kind,driver,src,by,(img IS NOT NULL AND img<>'') AS has_img FROM odo_reads ORDER BY at`).all(),
+    env.DB.prepare(`SELECT id,vehicle_id,date,at,odo,liters,amount,full,driver,src,by,(img IS NOT NULL AND img<>'') AS has_img FROM fuel_logs ORDER BY at`).all(),
+    getLineCfg(env)]);
+  return json({ vehicles: v.results.map(vehOut), reads: rd.results.map(readOut), fuel: fl.results.map(fuelOut), line: { mode: cfg.mode, silent: cfg.silent } });
+}
+async function getCarImg(kind, id, env) {
+  const t = kind === 'fuel' ? 'fuel_logs' : 'odo_reads';
+  const r = await env.DB.prepare(`SELECT img FROM ${t} WHERE id=?`).bind(id).first();
+  return r?.img ? json({ img: r.img }) : json({ error: 'ไม่มีรูป' }, 404);
+}
+async function putVehicles(request, env, me) {
+  const b = await request.json(); const list = Array.isArray(b.vehicles) ? b.vehicles.slice(0, 30) : [];
+  const old = (await env.DB.prepare(`SELECT * FROM vehicles`).all()).results;
+  const st = [], keep = new Set();
+  list.forEach((x, i) => {
+    const plate = String(x.plate || '').trim().slice(0, 20); if (!plate) return;
+    const id = /^[a-z0-9]{4,20}$/.test(x.id || '') ? x.id : uid(); keep.add(id);
+    st.push(env.DB.prepare(`INSERT INTO vehicles (id,plate,model,tank,odo_init,init_date,active,sort) VALUES (?,?,?,?,?,?,?,?)
+      ON CONFLICT(id) DO UPDATE SET plate=excluded.plate,model=excluded.model,tank=excluded.tank,odo_init=excluded.odo_init,init_date=excluded.init_date,active=excluded.active,sort=excluded.sort`)
+      .bind(id, plate, String(x.model || '').slice(0, 40), numOr(x.tank), x.odoInit === '' || x.odoInit == null ? null : Math.round(numOr(x.odoInit, 0)), String(x.initDate || '').slice(0, 10), x.active === false ? 0 : 1, i));
+  });
+  for (const o of old) if (!keep.has(o.id)) {
+    const used = await env.DB.prepare(`SELECT (SELECT COUNT(*) FROM odo_reads WHERE vehicle_id=?)+(SELECT COUNT(*) FROM fuel_logs WHERE vehicle_id=?) AS n`).bind(o.id, o.id).first();
+    if (used?.n) return json({ error: `ลบรถ ${o.plate} ไม่ได้ เพราะมีบันทึกแล้ว ${used.n} รายการ — ปิดใช้งานแทน` }, 400);
+    st.push(env.DB.prepare(`DELETE FROM vehicles WHERE id=?`).bind(o.id));
+  }
+  if (st.length) await env.DB.batch(st);
+  await audit(env, request, me, 'update', 'car', 'vehicles', 'ตั้งค่ารถ', { vehicles: list.map(x => `${x.plate} · ไมค์เริ่มต้น ${x.odoInit ?? '-'}`).join(' | ') });
+  const v = await env.DB.prepare(`SELECT * FROM vehicles ORDER BY sort, plate`).all();
+  return json({ vehicles: v.results.map(vehOut) });
+}
+async function lastOdo(env, vid, beforeAt) {
+  const r = await env.DB.prepare(`SELECT MAX(odo) AS m FROM (SELECT odo FROM odo_reads WHERE vehicle_id=?1 ${beforeAt ? 'AND at<?2' : ''} UNION ALL SELECT odo FROM fuel_logs WHERE vehicle_id=?1 AND odo IS NOT NULL ${beforeAt ? 'AND at<?2' : ''})`).bind(...(beforeAt ? [vid, beforeAt] : [vid])).first();
+  if (r?.m != null) return r.m;
+  const v = await env.DB.prepare(`SELECT odo_init FROM vehicles WHERE id=?`).bind(vid).first();
+  return v?.odo_init ?? null;
+}
+async function postRead(request, env, me) {
+  const b = await request.json();
+  const v = await env.DB.prepare(`SELECT * FROM vehicles WHERE id=?`).bind(b.vehicleId || '').first();
+  if (!v) return json({ error: 'ไม่พบรถ' }, 400);
+  const odo = Math.round(numOr(b.odo, NaN)); if (!(odo > 0)) return json({ error: 'กรุณากรอกเลขไมค์' }, 400);
+  const kind = ['start', 'end'].includes(b.kind) ? b.kind : 'start';
+  const driver = String(b.driver || me.name).trim();
+  if (driver !== me.name && !me.can('car.manage')) return deny(me, 'บันทึกแทนคนอื่นได้เฉพาะผู้จัดการรถ');
+  let at = nowLocal(), date = at.slice(0, 10);
+  // ปิดงานย้อนหลัง (ลืมกดจบ): บันทึกเป็นวันที่ของงานนั้น ย้อนได้ไม่เกิน 7 วัน
+  if (kind === 'end' && /^\d{4}-\d\d-\d\d$/.test(b.date || '') && b.date < date && (new Date(date) - new Date(b.date)) <= 7 * 864e5) { date = b.date; at = `${date}T23:59:00`; }
+  const last = await lastOdo(env, v.id);
+  if (last != null && odo < last && !b.force) return json({ error: `เลขไมค์ ${odo.toLocaleString()} ต่ำกว่าไมค์ล่าสุดของ ${v.plate} (${last.toLocaleString()})`, code: 'low', last }, 400);
+  const id = uid();
+  await env.DB.prepare(`INSERT INTO odo_reads (id,vehicle_id,date,at,odo,kind,driver,img,src,by,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)`)
+    .bind(id, v.id, date, at, odo, kind, driver, imgOk(b.img), 'web', me.name, at).run();
+  await audit(env, request, me, 'create', 'car', id, `${v.plate} · ${kind === 'start' ? 'เริ่มใช้รถ' : 'จบการใช้รถ'}`, { odo, driver });
+  return json({ read: readOut({ ...(await env.DB.prepare(`SELECT id,vehicle_id,date,at,odo,kind,driver,src,by,(img IS NOT NULL AND img<>'') AS has_img FROM odo_reads WHERE id=?`).bind(id).first()) }) });
+}
+async function putRead(id, request, env, me) {
+  const b = await request.json(); const o = await env.DB.prepare(`SELECT * FROM odo_reads WHERE id=?`).bind(id).first();
+  if (!o) return json({ error: 'ไม่พบรายการ' }, 404);
+  const n = { odo: Math.round(numOr(b.odo, o.odo)), kind: READ_KINDS.includes(b.kind) ? b.kind : o.kind, driver: String(b.driver ?? o.driver).trim(),
+    vehicle_id: b.vehicleId || o.vehicle_id, at: /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(b.at || '') ? String(b.at).slice(0, 19) : o.at };
+  await env.DB.prepare(`UPDATE odo_reads SET odo=?,kind=?,driver=?,vehicle_id=?,at=?,date=? WHERE id=?`).bind(n.odo, n.kind, n.driver, n.vehicle_id, n.at, n.at.slice(0, 10), id).run();
+  await audit(env, request, me, 'update', 'car', id, `แก้เลขไมค์ ${o.odo} → ${n.odo}`, diff(o, n, ['odo', 'kind', 'driver', 'vehicle_id', 'at']));
+  return json({ ok: true });
+}
+async function delRow(table, id, request, env, me) {
+  const o = await env.DB.prepare(`SELECT * FROM ${table} WHERE id=?`).bind(id).first(); if (!o) return json({ error: 'ไม่พบรายการ' }, 404);
+  await env.DB.prepare(`DELETE FROM ${table} WHERE id=?`).bind(id).run();
+  const { img, ...rest } = o;
+  await audit(env, request, me, 'delete', 'car', id, table === 'fuel_logs' ? 'ลบรายการเติมน้ำมัน' : 'ลบเลขไมค์', rest);
+  return json({ ok: true });
+}
+async function postFuel(request, env, me) {
+  const b = await request.json();
+  const v = await env.DB.prepare(`SELECT * FROM vehicles WHERE id=?`).bind(b.vehicleId || '').first();
+  if (!v) return json({ error: 'ไม่พบรถ' }, 400);
+  const liters = numOr(b.liters), amount = numOr(b.amount), odo = b.odo === '' || b.odo == null ? null : Math.round(numOr(b.odo, NaN));
+  if (!(liters > 0) || !(amount > 0)) return json({ error: 'กรุณากรอกจำนวนลิตรและจำนวนเงิน' }, 400);
+  const driver = String(b.driver || me.name).trim();
+  if (driver !== me.name && !me.can('car.manage')) return deny(me, 'บันทึกแทนคนอื่นได้เฉพาะผู้จัดการรถ');
+  const now = nowLocal(), date = /^\d{4}-\d\d-\d\d$/.test(b.date || '') ? b.date : now.slice(0, 10);
+  const at = date === now.slice(0, 10) ? now : `${date}T12:00:00`;
+  const id = uid();
+  await env.DB.prepare(`INSERT INTO fuel_logs (id,vehicle_id,date,at,odo,liters,amount,full,driver,img,src,by,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+    .bind(id, v.id, date, at, Number.isFinite(odo) ? odo : null, liters, amount, b.full ? 1 : 0, driver, imgOk(b.img), 'web', me.name, now).run();
+  await audit(env, request, me, 'create', 'car', id, `${v.plate} · เติมน้ำมัน ${liters} ลิตร ${amount} บาท`, { odo, liters, amount, full: !!b.full });
+  return json({ ok: true, id });
+}
+async function putFuel(id, request, env, me) {
+  const b = await request.json(); const o = await env.DB.prepare(`SELECT * FROM fuel_logs WHERE id=?`).bind(id).first();
+  if (!o) return json({ error: 'ไม่พบรายการ' }, 404);
+  const n = { vehicle_id: b.vehicleId ?? o.vehicle_id, date: /^\d{4}-\d\d-\d\d$/.test(b.date || '') ? b.date : o.date,
+    odo: b.odo === '' ? null : (b.odo == null ? o.odo : Math.round(numOr(b.odo, o.odo))), liters: numOr(b.liters, o.liters), amount: numOr(b.amount, o.amount),
+    full: b.full == null ? o.full : (b.full ? 1 : 0), driver: String(b.driver ?? o.driver ?? '').trim() };
+  const at = n.date === o.date ? o.at : `${n.date}T12:00:00`;
+  await env.DB.prepare(`UPDATE fuel_logs SET vehicle_id=?,date=?,at=?,odo=?,liters=?,amount=?,full=?,driver=? WHERE id=?`).bind(n.vehicle_id, n.date, at, n.odo, n.liters, n.amount, n.full, n.driver, id).run();
+  await audit(env, request, me, 'update', 'car', id, 'แก้รายการเติมน้ำมัน', diff(o, n, ['vehicle_id', 'date', 'odo', 'liters', 'amount', 'full', 'driver']));
+  return json({ ok: true });
+}
+
+// ── LINE: ตั้งค่า / ผูกผู้ใช้ ──
+async function getLineConfig(env) {
+  const cfg = await getLineCfg(env);
+  const [u, e] = await Promise.all([env.DB.prepare(`SELECT * FROM line_users ORDER BY last_at DESC`).all(),
+    env.DB.prepare(`SELECT * FROM line_events ORDER BY id DESC LIMIT 60`).all()]);
+  return json({ config: cfg, ready: { secret: !!env.LINE_CHANNEL_SECRET, token: !!env.LINE_CHANNEL_ACCESS_TOKEN, cfAI: !!env.AI, claude: !!env.ANTHROPIC_API_KEY },
+    users: u.results.map(r => ({ uid: r.uid, name: r.name || '', pic: r.pic || '', staff: r.staff || '', firstAt: r.first_at, lastAt: r.last_at, msgs: r.msgs || 0 })),
+    events: e.results });
+}
+async function putLineConfig(request, env, me) {
+  const b = await request.json(), old = await getLineCfg(env);
+  const c = { mode: ['off', 'register', 'on'].includes(b.mode) ? b.mode : old.mode, silent: b.silent == null ? old.silent : !!b.silent,
+    ai: ['cf', 'claude'].includes(b.ai) ? b.ai : old.ai, cfModel: String(b.cfModel || old.cfModel).slice(0, 120), claudeModel: String(b.claudeModel || old.claudeModel).slice(0, 80),
+    pairMin: Math.max(1, Math.min(120, parseInt(b.pairMin ?? old.pairMin) || 15)), maxDay: Math.max(50, Math.min(3000, parseInt(b.maxDay ?? old.maxDay) || 400)),
+    maxGap: Math.max(200, Math.min(20000, parseInt(b.maxGap ?? old.maxGap) || 2000)), fullDefault: b.fullDefault == null ? old.fullDefault : !!b.fullDefault };
+  await env.DB.prepare(`INSERT OR REPLACE INTO settings (key,value) VALUES ('line_cfg',?)`).bind(JSON.stringify(c)).run();
+  await audit(env, request, me, 'update', 'car', 'line', 'ตั้งค่าบอท LINE', diff(old, c, Object.keys(c)));
+  return json({ config: c });
+}
+async function putLineUser(uidv, request, env, me) {
+  const b = await request.json(); const o = await env.DB.prepare(`SELECT * FROM line_users WHERE uid=?`).bind(uidv).first();
+  if (!o) return json({ error: 'ไม่พบผู้ใช้ LINE' }, 404);
+  const staff = String(b.staff || '').trim();
+  await env.DB.prepare(`UPDATE line_users SET staff=? WHERE uid=?`).bind(staff, uidv).run();
+  await audit(env, request, me, 'update', 'car', uidv, `จับคู่ LINE "${o.name}"`, { staff: `${o.staff || '-'} → ${staff || '-'}` });
+  return json({ ok: true });
+}
+async function delLineUser(uidv, request, env, me) {
+  await env.DB.prepare(`DELETE FROM line_users WHERE uid=?`).bind(uidv).run();
+  return json({ ok: true });
+}
+// ทดสอบให้ AI อ่านรูปจากหน้าเว็บ (ไม่ผ่าน LINE)
+async function lineTestAI(request, env) {
+  const b = await request.json(); const m = /^data:([^;]+);base64,(.*)$/.exec(b.img || '');
+  if (!m) return json({ error: 'ไม่มีรูป' }, 400);
+  const bytes = Uint8Array.from(atob(m[2]), c => c.charCodeAt(0));
+  const cfg = await getLineCfg(env); if (b.ai) cfg.ai = b.ai;
+  const t0 = Date.now();
+  try { const r = await aiRead(env, cfg, bytes, m[1]); return json({ result: r, ms: Date.now() - t0 }); }
+  catch (e) { return json({ error: String(e.message || e) }, 500); }
+}
+
+// ── AI อ่านรูป ──
+const AI_PROMPT = `You read photos sent by Thai technicians. Classify the image and extract numbers. Reply with ONE JSON object only, no other text.
+{"type":"odometer"|"receipt"|"other","odometer":integer|null,"liters":number|null,"amount":number|null,"date":"YYYY-MM-DD"|null,"confidence":number}
+- "odometer": a car dashboard / instrument cluster showing the total odometer (ODO). Give the ODO total in km as an integer. Ignore TRIP A/B, speed, fuel range, clock and temperature.
+- "receipt": a fuel / gas station receipt or slip (e.g. PTT, Bangchak, Shell, Caltex, PT). liters = litres of fuel, amount = total baht paid. Thai receipts may use Buddhist Era years (e.g. 2569 = 2026): convert date to Gregorian. If the receipt shows an odometer / mileage (เลขไมล์) put it in "odometer".
+- "other": anything else. Use null for values you cannot read clearly. confidence 0..1.`;
+function b64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
+function parseAI(text) {
+  const m = String(text || '').match(/\{[\s\S]*\}/); if (!m) throw new Error('AI ตอบไม่เป็น JSON: ' + String(text).slice(0, 120));
+  const j = JSON.parse(m[0]);
+  const type = ['odometer', 'receipt', 'other'].includes(j.type) ? j.type : 'other';
+  const odo = numOr(j.odometer); const date = /^\d{4}-\d\d-\d\d$/.test(j.date || '') ? j.date : null;
+  return { type, odometer: odo != null ? Math.round(odo) : null, liters: numOr(j.liters), amount: numOr(j.amount), date, confidence: numOr(j.confidence, 0.5) };
+}
+async function aiRead(env, cfg, bytes, mime) {
+  if (cfg.ai === 'claude') {
+    if (!env.ANTHROPIC_API_KEY) throw new Error('ยังไม่ได้ตั้งค่า ANTHROPIC_API_KEY');
+    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
+      headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+      body: JSON.stringify({ model: cfg.claudeModel, max_tokens: 200, messages: [{ role: 'user', content: [
+        { type: 'image', source: { type: 'base64', media_type: /png|webp|gif/.test(mime) ? mime : 'image/jpeg', data: b64(bytes) } }, { type: 'text', text: AI_PROMPT }] }] }) });
+    const j = await r.json(); if (!r.ok) throw new Error('Claude API: ' + (j.error?.message || r.status));
+    return { ...parseAI(j.content?.map(c => c.text || '').join('')), engine: cfg.claudeModel };
+  }
+  if (!env.AI) throw new Error('ยังไม่ได้เพิ่ม Workers AI binding ชื่อ AI');
+  const run = () => env.AI.run(cfg.cfModel, { messages: [{ role: 'user', content: AI_PROMPT }], image: [...bytes], max_tokens: 200 });
+  let out;
+  try { out = await run(); }
+  catch (e) { // Llama 3.2 Vision ต้องยอมรับเงื่อนไขของ Meta ครั้งแรก
+    if (/agree/i.test(String(e.message || e))) { await env.AI.run(cfg.cfModel, { prompt: 'agree' }); out = await run(); } else throw e;
+  }
+  return { ...parseAI(out?.response ?? out?.result?.response ?? JSON.stringify(out)), engine: cfg.cfModel };
+}
+
+// ── LINE webhook ──
+async function lineVerify(env, body, sig) {
+  if (!env.LINE_CHANNEL_SECRET || !sig) return false;
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.LINE_CHANNEL_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(body)));
+  return b64(mac) === sig;
+}
+async function lineWebhook(context) {
+  const { request, env } = context;
+  const body = await request.text();
+  if (!(await lineVerify(env, body, request.headers.get('x-line-signature')))) return json({ error: 'bad signature' }, 401);
+  let data; try { data = JSON.parse(body); } catch { return json({ ok: true }); }
+  const work = (async () => { for (const ev of data.events || []) { try { await lineEvent(env, ev); } catch (e) { await lineLog(env, ev?.source?.userId, 'error', String(e.message || e)); } } })();
+  if (context.waitUntil) context.waitUntil(work); else await work;
+  return json({ ok: true });
+}
+async function lineLog(env, uidv, kind, text) {
+  try {
+    await env.DB.prepare(`INSERT INTO line_events (at,uid,kind,text) VALUES (?,?,?,?)`).bind(nowLocal(), uidv || '', kind, String(text).slice(0, 500)).run();
+    if (Math.random() < 0.1) await env.DB.prepare(`DELETE FROM line_events WHERE id < (SELECT MAX(id)-300 FROM line_events)`).run();
+  } catch {}
+}
+async function lineApi(env, path, opt = {}) {
+  return fetch((opt.data ? 'https://api-data.line.me' : 'https://api.line.me') + path, { method: opt.method || 'GET',
+    headers: { Authorization: `Bearer ${env.LINE_CHANNEL_ACCESS_TOKEN}`, ...(opt.body ? { 'Content-Type': 'application/json' } : {}) }, body: opt.body ? JSON.stringify(opt.body) : undefined });
+}
+async function lineEvent(env, ev) {
+  const cfg = await getLineCfg(env);
+  if (cfg.mode === 'off') return;
+  const src = ev.source || {}, uidv = src.userId;
+  if (ev.type === 'join') return lineLog(env, '', 'join', `บอทเข้ากลุ่ม ${src.groupId || ''}`);
+  if (ev.type !== 'message' || !uidv) return;
+  // จดผู้ใช้ LINE (ชื่อ + รูปโปรไฟล์ ดึงครั้งแรก)
+  const now = nowLocal();
+  let u = await env.DB.prepare(`SELECT * FROM line_users WHERE uid=?`).bind(uidv).first();
+  if (!u) {
+    let name = '', pic = '';
+    try {
+      const p = await lineApi(env, src.groupId ? `/v2/bot/group/${src.groupId}/member/${uidv}` : `/v2/bot/profile/${uidv}`);
+      if (p.ok) { const j = await p.json(); name = j.displayName || ''; pic = j.pictureUrl || ''; }
+    } catch {}
+    await env.DB.prepare(`INSERT OR IGNORE INTO line_users (uid,name,pic,staff,first_at,last_at,msgs) VALUES (?,?,?,?,?,?,1)`).bind(uidv, name, pic, '', now, now).run();
+    await lineLog(env, uidv, 'register', `พบผู้ใช้ LINE ใหม่: ${name || uidv}`);
+    u = { uid: uidv, name, staff: '' };
+  } else await env.DB.prepare(`UPDATE line_users SET last_at=?, msgs=COALESCE(msgs,0)+1 WHERE uid=?`).bind(now, uidv).run();
+  if (cfg.mode !== 'on' || !u.staff) return;
+  const msg = ev.message || {};
+  if (msg.id && (await env.DB.prepare(`SELECT 1 AS x FROM odo_reads WHERE line_msg=? UNION SELECT 1 FROM fuel_logs WHERE line_msg=?`).bind(msg.id, msg.id).first())) return; // LINE ส่งซ้ำ
+  const reply = async text => {
+    await lineLog(env, uidv, 'reply', `${u.staff}: ${text}`);
+    if (cfg.silent || !ev.replyToken || !env.LINE_CHANNEL_ACCESS_TOKEN) return;
+    try {
+      const r = await lineApi(env, '/v2/bot/message/reply', { method: 'POST', body: { replyToken: ev.replyToken, messages: [{ type: 'text', text }] } });
+      if (!r.ok) await lineLog(env, uidv, 'error', `ตอบกลับไม่สำเร็จ (${r.status}) ${(await r.text()).slice(0, 150)}`);
+    } catch (e) { await lineLog(env, uidv, 'error', 'ตอบกลับไม่สำเร็จ: ' + (e.message || e)); }
+  };
+  const ctx = { env, cfg, staff: u.staff, uid: uidv, now, date: now.slice(0, 10), reply, msgId: msg.id };
+  if (msg.type === 'text') return lineText(ctx, String(msg.text || '').trim());
+  if (msg.type !== 'image') return;
+  if (env.LINE_MOCK === '1' && msg.mock) { // ทดสอบในเครื่องเท่านั้น (ไม่ได้ตั้งค่าบนเว็บจริง)
+    await lineLog(env, uidv, 'ai', `${u.staff}: ${JSON.stringify(msg.mock)}`);
+    if (msg.mock.type === 'odometer') return lineOdo(ctx, msg.mock.odometer, null);
+    if (msg.mock.type === 'receipt') return lineReceipt(ctx, msg.mock, null);
+    return;
+  }
+  const r = await lineApi(env, `/v2/bot/message/${msg.id}/content`, { data: true });
+  if (!r.ok) return lineLog(env, uidv, 'error', `ดึงรูปไม่สำเร็จ (${r.status})`);
+  const mime = (r.headers.get('content-type') || 'image/jpeg').split(';')[0];
+  const bytes = new Uint8Array(await r.arrayBuffer());
+  let ai; try { ai = await aiRead(env, cfg, bytes, mime); } catch (e) { return lineLog(env, uidv, 'error', 'AI: ' + (e.message || e)); }
+  await lineLog(env, uidv, 'ai', `${u.staff}: ${JSON.stringify(ai)}`);
+  if (ai.type === 'other') return;
+  const img = bytes.length < 900000 ? `data:${mime};base64,${b64(bytes)}` : null;
+  if (ai.type === 'odometer') return lineOdo(ctx, ai.odometer, img);
+  return lineReceipt(ctx, ai, img);
+}
+const fmtN = n => Number(n).toLocaleString('en-US');
+async function vehiclesWithBase(env) {
+  const vs = (await env.DB.prepare(`SELECT * FROM vehicles WHERE active=1 ORDER BY sort`).all()).results;
+  for (const v of vs) v.base = await lastOdo(env, v.id);
+  return vs;
+}
+async function lineOdo(ctx, odo, img, forceVid) {
+  const { env, cfg, staff, now, date, reply } = ctx;
+  if (!(odo > 0)) return reply('อ่านเลขไมค์จากรูปไม่ได้ ช่วยถ่ายใหม่ให้เห็นตัวเลข ODO ชัด ๆ หรือพิมพ์ เช่น "กข 121060"');
+  const vs = await vehiclesWithBase(env);
+  let v;
+  if (forceVid) v = vs.find(x => x.id === forceVid);
+  else {
+    const c = vs.filter(x => x.base != null && odo >= x.base && odo - x.base <= cfg.maxGap).sort((a, b) => (odo - a.base) - (odo - b.base));
+    v = c[0];
+    if (!v) {
+      const list = vs.map(x => `${x.plate} ${x.base != null ? fmtN(x.base) : '(ยังไม่ตั้งไมค์)'}`).join(' / ');
+      await lineLog(env, ctx.uid, 'nomatch', `${staff}: ${odo}`);
+      return reply(`อ่านไมค์ได้ ${fmtN(odo)} แต่ไม่ตรงกับรถคันไหน\nไมค์ล่าสุด: ${list}\nถ้าเลขถูก พิมพ์ทะเบียนตามด้วยเลข เช่น "${vs[0]?.plate || 'กข'} ${fmtN(odo)}"`);
+    }
+  }
+  if (!v) return reply('ไม่พบรถคันนี้ในระบบ หรือรถยังไม่ได้ตั้งค่า แจ้งแอดมิน');
+  if (v.base != null && odo < v.base) return reply(`ไมค์ ${fmtN(odo)} ต่ำกว่าไมค์ล่าสุดของ ${v.plate} (${fmtN(v.base)}) ไม่ได้บันทึก`);
+  const id = uid();
+  // ไมค์ตอนเติมน้ำมัน: มีใบเสร็จของคนเดียวกันภายใน pairMin นาที ที่ยังไม่มีไมค์
+  const since = new Date(new Date(now + '+07:00').getTime() - cfg.pairMin * 60000).toLocaleString('sv-SE', { timeZone: 'Asia/Bangkok' }).replace(' ', 'T');
+  const f = await env.DB.prepare(`SELECT * FROM fuel_logs WHERE driver=? AND odo IS NULL AND at>=? ORDER BY at DESC LIMIT 1`).bind(staff, since).first();
+  const first = await env.DB.prepare(`SELECT * FROM odo_reads WHERE vehicle_id=? AND date=? AND kind IN ('start','auto') ORDER BY at LIMIT 1`).bind(v.id, date).first();
+  if (f && (!f.vehicle_id || f.vehicle_id === v.id)) {
+    await env.DB.batch([
+      env.DB.prepare(`INSERT INTO odo_reads (id,vehicle_id,date,at,odo,kind,driver,img,src,by,line_msg,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`).bind(id, v.id, date, now, odo, first ? 'fuel' : 'auto', staff, img, 'line', staff, ctx.msgId || null, now),
+      env.DB.prepare(`UPDATE fuel_logs SET odo=?, vehicle_id=? WHERE id=?`).bind(odo, v.id, f.id)]);
+    return reply(`⛽ บันทึกไมค์ตอนเติมน้ำมัน · ${v.plate} · ${fmtN(odo)}${first ? '' : '\n(ใช้เป็นไมค์เริ่มใช้รถวันนี้ด้วย)'}`);
+  }
+  await env.DB.prepare(`INSERT INTO odo_reads (id,vehicle_id,date,at,odo,kind,driver,img,src,by,line_msg,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`)
+    .bind(id, v.id, date, now, odo, 'auto', staff, img, 'line', staff, ctx.msgId || null, now).run();
+  const jump = v.base != null ? odo - v.base : 0;
+  const warn = jump > cfg.maxDay ? `\n⚠ ห่างจากไมค์ล่าสุด ${fmtN(jump)} กม. ถ้าเลขผิด พิมพ์ "แก้ เลขที่ถูก"` : '';
+  const t = now.slice(11, 16);
+  if (!first) return reply(`✅ ${v.plate} เริ่มใช้รถ · ไมค์ ${fmtN(odo)} · ${staff} ${t}${warn}\nถ้าเลขผิด พิมพ์ "แก้ เลขที่ถูก"`);
+  return reply(`✅ ${v.plate} จบการใช้รถ · ไมค์ ${fmtN(odo)} · ${t}\nวันนี้วิ่ง ${fmtN(odo - first.odo)} กม.${warn}\n(ส่งรูปไมค์อีกครั้ง ระบบจะใช้รูปล่าสุดเป็นไมค์จบ)`);
+}
+async function lineReceipt(ctx, ai, img) {
+  const { env, cfg, staff, now, date, reply } = ctx;
+  const since = new Date(new Date(now + '+07:00').getTime() - cfg.pairMin * 60000).toLocaleString('sv-SE', { timeZone: 'Asia/Bangkok' }).replace(' ', 'T');
+  // รูปไมค์ที่ส่งก่อนใบเสร็จไม่เกิน pairMin นาที → เป็นไมค์ตอนเติม
+  const pr = await env.DB.prepare(`SELECT * FROM odo_reads WHERE driver=? AND src='line' AND kind='auto' AND at>=? ORDER BY at DESC LIMIT 1`).bind(staff, since).first();
+  const today = await env.DB.prepare(`SELECT vehicle_id FROM odo_reads WHERE driver=? AND date=? ORDER BY at DESC LIMIT 1`).bind(staff, date).first();
+  let vid = pr?.vehicle_id || today?.vehicle_id || null, odo = pr?.odo ?? null;
+  if (!odo && ai.odometer) {
+    const vs = await vehiclesWithBase(env);
+    const c = vs.filter(x => x.base != null && ai.odometer >= x.base && ai.odometer - x.base <= cfg.maxGap).sort((a, b) => (ai.odometer - a.base) - (ai.odometer - b.base))[0];
+    if (c) { odo = ai.odometer; vid = vid || c.id; }
+  }
+  const id = uid(), fdate = ai.date && Math.abs(new Date(ai.date) - new Date(date)) < 3 * 864e5 ? ai.date : date;
+  const st = [env.DB.prepare(`INSERT INTO fuel_logs (id,vehicle_id,date,at,odo,liters,amount,full,driver,img,src,by,line_msg,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+    .bind(id, vid, fdate, now, odo, ai.liters, ai.amount, cfg.fullDefault ? 1 : 0, staff, img, 'line', staff, ctx.msgId || null, now)];
+  if (pr) { // ถ้าเป็นรูปไมค์แรกของวัน ให้คงเป็น "เริ่มใช้รถ" (ใช้เลขเดียวกันเป็นไมค์ตอนเติมด้วย)
+    const earlier = await env.DB.prepare(`SELECT 1 AS x FROM odo_reads WHERE vehicle_id=? AND date=? AND kind IN ('start','auto') AND at<? LIMIT 1`).bind(pr.vehicle_id, pr.date, pr.at).first();
+    if (earlier) st.push(env.DB.prepare(`UPDATE odo_reads SET kind='fuel' WHERE id=?`).bind(pr.id));
+  }
+  await env.DB.batch(st);
+  const v = vid ? await env.DB.prepare(`SELECT plate FROM vehicles WHERE id=?`).bind(vid).first() : null;
+  const ppl = ai.liters > 0 && ai.amount > 0 ? ` (${(ai.amount / ai.liters).toFixed(2)} บ./ลิตร)` : '';
+  const lines = [`⛽ บันทึกเติมน้ำมัน${v ? ` · ${v.plate}` : ''} · ${ai.liters ?? '?'} ลิตร · ${ai.amount != null ? fmtN(ai.amount) : '?'} บาท${ppl}`];
+  if (ai.liters == null || ai.amount == null) lines.push('อ่านลิตร/ยอดเงินไม่ครบ พิมพ์ เช่น "น้ำมัน 38.5 1240"');
+  if (!v) lines.push('เติมให้รถคันไหน? พิมพ์ทะเบียน เช่น "กข"');
+  if (pr) lines.push(`ใช้ไมค์ ${fmtN(pr.odo)} ที่ส่งก่อนหน้าเป็นไมค์ตอนเติม`);
+  else if (!odo) lines.push('ส่งรูปหน้าปัดไมค์ตอนเติมภายใน ' + cfg.pairMin + ' นาที เพื่อคำนวณอัตราสิ้นเปลือง');
+  lines.push(cfg.fullDefault ? 'ถ้าไม่ได้เติมเต็มถัง พิมพ์ "ไม่เต็ม"' : 'ถ้าเติมเต็มถัง พิมพ์ "เต็ม"');
+  return reply(lines.join('\n'));
+}
+async function lineText(ctx, text) {
+  const { env, staff, date, reply } = ctx;
+  const t = text.replace(/\s+/g, ' ').trim(); if (!t || t.length > 40) return;
+  const lastRead = () => env.DB.prepare(`SELECT r.*, v.plate FROM odo_reads r JOIN vehicles v ON v.id=r.vehicle_id WHERE r.driver=? AND r.date=? ORDER BY r.at DESC LIMIT 1`).bind(staff, date).first();
+  const lastFuel = () => env.DB.prepare(`SELECT * FROM fuel_logs WHERE driver=? AND date>=? ORDER BY at DESC LIMIT 1`).bind(staff, date).first();
+  let m;
+  if ((m = /^แก้(?:ไข)?\s*([\d,]{3,9})$/.exec(t))) {
+    const r = await lastRead(); if (!r) return reply('วันนี้ยังไม่มีเลขไมค์ของคุณให้แก้');
+    const n = Math.round(numOr(m[1]));
+    await env.DB.prepare(`UPDATE odo_reads SET odo=? WHERE id=?`).bind(n, r.id).run();
+    if (r.kind === 'fuel') await env.DB.prepare(`UPDATE fuel_logs SET odo=? WHERE driver=? AND odo=? AND date=?`).bind(n, staff, r.odo, date).run();
+    return reply(`✏️ แก้ไมค์ ${r.plate}: ${fmtN(r.odo)} → ${fmtN(n)}`);
+  }
+  if (/^ยกเลิก$/.test(t)) {
+    const r = await lastRead(), f = await lastFuel();
+    const pick = [r && { t: 'odo_reads', at: r.at, id: r.id, s: `ไมค์ ${fmtN(r.odo)} (${r.plate})` }, f && { t: 'fuel_logs', at: f.at, id: f.id, s: `เติมน้ำมัน ${f.liters ?? '?'} ลิตร` }]
+      .filter(Boolean).sort((a, b) => b.at.localeCompare(a.at) || (a.t === 'fuel_logs' ? -1 : 1))[0];
+    if (!pick) return reply('ไม่มีรายการของคุณวันนี้ให้ยกเลิก');
+    await env.DB.prepare(`DELETE FROM ${pick.t} WHERE id=?`).bind(pick.id).run();
+    return reply(`🗑 ยกเลิกรายการล่าสุดแล้ว: ${pick.s}`);
+  }
+  if (/^(เต็ม|เต็มถัง|ไม่เต็ม)$/.test(t)) {
+    const f = await lastFuel(); if (!f) return reply('ยังไม่มีรายการเติมน้ำมันของคุณวันนี้');
+    const full = t !== 'ไม่เต็ม' ? 1 : 0;
+    await env.DB.prepare(`UPDATE fuel_logs SET full=? WHERE id=?`).bind(full, f.id).run();
+    return reply(full ? '✅ บันทึกว่าเติมเต็มถัง' : '✅ บันทึกว่าไม่ได้เติมเต็มถัง');
+  }
+  if ((m = /^น้ำมัน\s*([\d.,]+)\s+([\d.,]+)$/.exec(t))) {
+    const f = await lastFuel(); if (!f) return reply('ยังไม่มีรายการเติมน้ำมันของคุณวันนี้');
+    const liters = numOr(m[1]), amount = numOr(m[2]);
+    await env.DB.prepare(`UPDATE fuel_logs SET liters=?, amount=? WHERE id=?`).bind(liters, amount, f.id).run();
+    return reply(`✅ แก้รายการเติมน้ำมัน: ${liters} ลิตร · ${fmtN(amount)} บาท`);
+  }
+  // ทะเบียน (+ เลขไมค์)
+  const vs = (await env.DB.prepare(`SELECT * FROM vehicles WHERE active=1`).all()).results;
+  // "กข" · "กข 4399" · "กข 121060" · "กข 4399 121060"
+  const pm = /^([ก-ฮ]{1,3})\s*-?\s*(\d{1,4})?(?:\s+([\d,]{4,9}))?$/.exec(t);
+  if (!pm) return;
+  const v = vs.find(x => { const p = plateKey(x.plate), L = p.replace(/\d+$/, ''), D = (p.match(/\d+$/) || [''])[0]; return L === pm[1] && (!pm[2] || D === pm[2]); });
+  if (!v) return;
+  if (pm[3]) return lineOdo(ctx, Math.round(numOr(pm[3])), null, v.id);
+  const f = await env.DB.prepare(`SELECT * FROM fuel_logs WHERE driver=? AND vehicle_id IS NULL AND date>=? ORDER BY at DESC LIMIT 1`).bind(staff, date).first();
+  if (!f) return;
+  await env.DB.prepare(`UPDATE fuel_logs SET vehicle_id=? WHERE id=?`).bind(v.id, f.id).run();
+  return reply(`✅ ผูกรายการเติมน้ำมันกับ ${v.plate} แล้ว`);
 }
