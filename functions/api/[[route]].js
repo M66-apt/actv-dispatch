@@ -107,8 +107,15 @@ const DEFAULT_PIN = '1234';
 
 // ── Schema upgrades (run once per worker, safe to repeat) ─────────────────────
 let colsReady = false;
+// เวอร์ชันโครงสร้างฐานข้อมูล: เพิ่มคอลัมน์/ตารางใหม่เมื่อไร ให้เปลี่ยนเลขนี้ → ระบบตรวจทุกตารางอีกครั้งเดียว
+// (ครั้งต่อ ๆ ไปเช็กแค่ 1 query ทำให้ระบบตื่นเร็ว ไม่ทำให้ LINE webhook timeout)
+const SCHEMA_V = '2026-12-21';
 async function ensureCols(env) {
   if (colsReady) return;
+  try {
+    const v = await env.DB.prepare(`SELECT value FROM settings WHERE key='schema_v'`).first();
+    if (v?.value === SCHEMA_V) { colsReady = true; return; }
+  } catch (e) { /* ยังไม่มีตาราง settings */ }
   const run = async (sql) => { try { await env.DB.prepare(sql).run(); } catch (e) { /* exists */ } };
   await run(`ALTER TABLE staff ADD COLUMN pin_hash TEXT`);
   await run(`ALTER TABLE jobs  ADD COLUMN receipt_at TEXT`);
@@ -207,6 +214,7 @@ async function ensureCols(env) {
       await env.DB.prepare(`INSERT OR REPLACE INTO settings (key,value) VALUES ('car_seed','1')`).run();
     }
   }
+  try { await env.DB.prepare(`INSERT OR REPLACE INTO settings (key,value) VALUES ('schema_v',?)`).bind(SCHEMA_V).run(); } catch (e) {}
   colsReady = true;
 }
 
@@ -322,6 +330,11 @@ export async function onRequest(context) {
   const sub = route[2];
   const method = request.method;
 
+  // LINE webhook: ตอบ LINE ทันที (ตรวจลายเซ็นไม่ต้องใช้ฐานข้อมูล) แล้วค่อยทำงานต่อเบื้องหลัง
+  if (resource === 'line' && id === 'webhook' && method === 'POST') {
+    try { return await lineWebhook(context); } catch (e) { return json({ ok: true }); }
+  }
+
   try {
     await ensureCols(env);
 
@@ -331,7 +344,6 @@ export async function onRequest(context) {
     if (resource === 'staff' && id && sub === 'pin' && method === 'PUT') return await staffSetPin(id, request, env, await getMe(request, env));
     if (resource === 'auth' && id === 'admin' && method === 'POST') return await adminLogin(request, env);
     if (resource === 'roles' && !id && method === 'GET') return await getRoles(env, await getMe(request, env));
-    if (resource === 'line' && id === 'webhook' && method === 'POST') return await lineWebhook(context);
 
     // ── Everything else needs a session ─────────────────────────
     const me = await getMe(request, env);
@@ -1560,7 +1572,7 @@ async function lineWebhook(context) {
   const body = await request.text();
   if (!(await lineVerify(env, body, request.headers.get('x-line-signature')))) return json({ error: 'bad signature' }, 401);
   let data; try { data = JSON.parse(body); } catch { return json({ ok: true }); }
-  const work = (async () => { for (const ev of data.events || []) { try { await lineEvent(env, ev); } catch (e) { await lineLog(env, ev?.source?.userId, 'error', String(e.message || e)); } } })();
+  const work = (async () => { if ((data.events || []).length) await ensureCols(env); for (const ev of data.events || []) { try { await lineEvent(env, ev); } catch (e) { await lineLog(env, ev?.source?.userId, 'error', String(e.message || e)); } } })();
   if (context.waitUntil) context.waitUntil(work); else await work;
   return json({ ok: true });
 }
