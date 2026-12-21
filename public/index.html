@@ -464,6 +464,82 @@ tr.lg-del td{background:#FFF7F7}tr.lg-warn td{background:#FFFBEB}
 .jtm-c{width:20px;height:20px;border-radius:6px;border:2px solid;cursor:pointer;box-sizing:border-box}
 .jtm-c.on{outline:2px solid var(--ink);outline-offset:1px}
 @media(max-width:700px){.jtm-grid{grid-template-columns:1fr 1fr}}
+/* ══ CARS ══ */
+.car-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.car-top-l,.car-top-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.car-mnav{display:flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:3px}
+.car-mnav span{font-weight:800;font-size:14px;padding:0 10px;min-width:118px;text-align:center}
+.cm-b{border:0;background:none;width:30px;height:30px;border-radius:8px;font-size:18px;color:var(--ink-3);cursor:pointer}.cm-b:hover{background:var(--card-2)}
+.car-seg{display:flex;gap:3px;background:var(--rule);border-radius:10px;padding:3px}
+.car-seg button{border:0;background:none;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;font-size:13px;color:var(--ink-3);cursor:pointer;white-space:nowrap}
+.car-seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh-xs)}
+.car-seg.full{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.car-seg.full button{padding:9px 8px;font-size:14px}
+.car-fbtn{background:var(--amber-bg);border:1px solid var(--amber-bd);color:var(--brand-dk)}
+.lb-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#B8C9D6;margin-left:4px;vertical-align:middle}.lb-dot.on{background:#059669}.lb-dot.register{background:#2563EB}
+.car-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.car-kpis.sm{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:0}
+.ck{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:13px 16px;display:flex;flex-direction:column;gap:2px}
+.ck span{font-size:12px;color:var(--muted);font-weight:700}.ck b{font-size:24px;font-weight:800;line-height:1.25}.ck b i{font-style:normal;font-size:13px;color:var(--muted);font-weight:700}.ck em{font-style:normal;font-size:12px;color:var(--muted);font-weight:600}
+.ck.warn{background:var(--amber-bg);border-color:var(--amber-bd)}.ck.warn span,.ck.warn b,.ck.warn em,.ck.warn b i{color:var(--brand-dk)}
+.car-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:14px}
+.car-card{padding:16px;display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:box-shadow var(--fast)}.car-card:hover{box-shadow:var(--sh-md)}
+.car-card.warn{border:2px solid var(--brand);padding:15px}
+.cc-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.plate{display:inline-block;border:2px solid var(--ink);border-radius:6px;padding:0 10px;font-weight:800;font-size:17px;background:var(--card);line-height:1.5}.plate.sm{font-size:15px;padding:0 8px;margin-right:4px}
+.cc-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.cpill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:800;white-space:nowrap;border:1px solid transparent}
+.cpill.blue{background:var(--blue-bg);color:var(--blue-dk);border-color:var(--blue-bd)}.cpill.green{background:var(--green-bg);color:#047857;border-color:var(--green-bd)}
+.cpill.amb{background:var(--amber-bg);color:var(--brand-dk);border-color:var(--amber-bd)}.cpill.red{background:var(--red-bg);color:#B91C1C;border-color:var(--red-bd)}.cpill.gray{background:#EEF1F5;color:var(--ink-3)}
+.cc-info{background:var(--card-2);border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3);flex-wrap:wrap}
+.cc-info.warn{background:var(--amber-bg);color:#92400E}
+.cbtn{border:0;background:var(--brand-dk);color:#fff;border-radius:8px;padding:4px 10px;font:inherit;font-weight:800;font-size:12px;cursor:pointer}
+.cc-st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cc-st span{display:block;font-size:11px;color:var(--muted);font-weight:700}.cc-st b{font-size:18px;font-weight:800}
+.cc-st .bad span,.cc-st .bad b{color:var(--brand-dk)}
+.cc-bars{display:flex;align-items:flex-end;gap:4px;height:44px}.cbar{flex:1;background:var(--blue-bd);border-radius:3px;min-height:3px}
+.cbar.now{background:var(--blue)}.cbar.over{background:var(--brand)}.cbar.open{background:var(--amber-bd);outline:1px dashed var(--brand)}
+.cc-cap{font-size:11px;color:var(--muted);margin-top:-6px}
+.car-2col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.car-pan{overflow:hidden;padding:0}
+.car-ph{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--rule);gap:8px}.car-ph h3{margin:0;font-size:14.5px;font-weight:800}.car-ph>span{font-size:12px;color:var(--muted)}
+.car-al{display:flex;gap:12px;padding:11px 16px;border-bottom:1px solid var(--rule);align-items:flex-start;font-size:13px;line-height:1.5}.car-al:last-child{border:0}
+.car-more,.car-empty{padding:16px;text-align:center;color:var(--muted);font-size:13px}
+.car-tb{width:100%;border-collapse:collapse}.car-tb th{font-size:11px;font-weight:800;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);white-space:nowrap;background:var(--card-2)}
+.car-tb td{font-size:13px;padding:10px 12px;border-bottom:1px solid var(--rule);white-space:nowrap;vertical-align:middle}.car-tb .r{text-align:right}.car-tb td.note{white-space:normal;font-size:12px;min-width:160px}
+.car-tb tr.row-red td{background:#FEF2F2}.car-tb tr.row-amb td{background:#FFFBEB}.car-tb tr.cclk{cursor:pointer}.car-tb tr.cclk:hover td{background:#F5F8FF}
+.car-tb tr.tot td{font-weight:800;background:var(--card-2)}.car-tb small{color:var(--muted)}
+.car-tb .ed{cursor:pointer;border-bottom:1px dashed var(--rule-2)}.car-tb .ed:hover{color:var(--blue)}
+.src-line{display:inline-block;margin-left:6px;font-size:10px;font-weight:800;color:#fff;background:#06C755;border-radius:4px;padding:0 5px;vertical-align:middle}
+.lnk{border:0;background:none;color:var(--blue);font:inherit;font-weight:700;font-size:12.5px;cursor:pointer;padding:0 2px}
+.c-red{color:#B91C1C}.c-amb{color:var(--brand-dk)}.c-blue{color:var(--blue-dk)}.c-green{color:#047857}.muted{color:var(--muted)}
+.cd-chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;height:170px;align-items:end}
+.cd-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
+.cd-bar{width:56%;background:var(--blue-bd);border-radius:5px 5px 0 0}.cd-bar.now{background:var(--blue)}
+.cd-k{font-size:11.5px;font-weight:800;color:var(--brand-dk)}.cd-v{font-size:11px;font-weight:700}.cd-m{font-size:11px;color:var(--muted)}
+.lg{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}.lg.b{background:var(--blue)}.lg.o{background:var(--brand)}
+.car-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.cchip{border:1px solid var(--rule);background:var(--card);border-radius:12px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;cursor:pointer;padding:6px}
+.cchip b{font-size:15px;font-weight:800}.cchip span{font-size:11px;font-weight:700}
+.cchip.on{border:2px solid var(--blue);background:var(--blue-bg)}.cchip.f.on{border-color:var(--brand);background:var(--amber-bg)}
+.cr-info{display:flex;justify-content:space-between;gap:8px;background:var(--card-2);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:13px;color:var(--ink-3);flex-wrap:wrap}
+.odo-in{display:flex;align-items:center;gap:8px;border:2px solid var(--blue);border-radius:12px;padding:0 14px;height:62px;background:var(--card)}
+.odo-in input{border:0;outline:0;flex:1;min-width:0;font-family:'IBM Plex Mono',monospace;font-size:28px;font-weight:600;background:none;color:var(--ink)}.odo-in span{font-weight:800;color:var(--muted)}
+.cr-calc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12.5px;align-items:center}
+.cr-kv{background:var(--card-2);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;min-width:120px;flex:1}.cr-kv span{font-size:11px;font-weight:700;color:var(--muted)}.cr-kv b{font-size:19px;font-weight:800}
+.cr-kv.ok{background:var(--green-bg)}.cr-kv.ok b,.cr-kv.ok span{color:#047857}.cr-kv.amb{background:var(--amber-bg)}.cr-kv.amb b,.cr-kv.amb span{color:var(--brand-dk)}
+.car-photo{display:flex;align-items:center;justify-content:center;margin-top:12px;height:50px;border:1.5px dashed var(--rule-2);border-radius:12px;font-weight:700;font-size:13.5px;color:var(--ink-3);cursor:pointer}.car-photo input{display:none}.car-photo:hover{background:var(--card-2)}
+.cf-big{font-size:20px!important;font-weight:700;height:48px}
+#cf-ov .fg,#re-ov .fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#cf-ov .f,#re-ov .f{min-width:0}#cf-ov .fi,#cf-ov .fsel,#re-ov .fi,#re-ov .fsel{width:100%;min-width:0;box-sizing:border-box}
+.car-fsave{background:var(--brand-dk)!important;border-color:var(--brand-dk)!important}
+.cv-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1fr) auto;gap:8px;align-items:end;padding:10px;border:1px solid var(--rule);border-radius:12px}
+.cv-act{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding-bottom:4px}
+.lb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}.lb-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:12px}
+.lb-box{border:1px solid var(--rule);border-radius:14px;padding:14px}.lb-box .fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lb-box .f{min-width:0}.lb-box .fsel,.lb-box .fi{width:100%;min-width:0;box-sizing:border-box}.lb-box h4{margin:0 0 10px;font-size:14px;font-weight:800}
+.lb-kv{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--rule)}
+.lb-hook{display:flex;gap:6px;align-items:center;background:var(--card-2);border-radius:8px;padding:6px 8px}.lb-hook code{flex:1;font-size:11.5px;word-break:break-all}
+.lb-cmd{display:flex;flex-direction:column;gap:5px;font-size:12.5px}.lb-cmd code{background:var(--card-2);border:1px solid var(--rule);border-radius:5px;padding:0 5px;font-size:12px}
+.lb-log{max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:4px;font-size:12px}.lb-log>div{display:flex;gap:6px;align-items:flex-start}.lb-log .ts{white-space:nowrap}
+@media(max-width:760px){.cv-row{grid-template-columns:repeat(2,minmax(0,1fr))}.car-top-l,.car-top-r{width:100%}.car-top-r{display:grid;grid-template-columns:1fr 1fr;gap:8px}.car-top-r .btn{justify-content:center;white-space:nowrap;font-size:13px}.car-top-r .btn-primary{grid-column:1/-1;order:-2}.car-top-r .car-fbtn{grid-column:1/-1;order:-1}.car-seg{overflow-x:auto;max-width:100%}.car-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.car-cards{grid-template-columns:minmax(0,1fr)}}
+
 /* customer box in job form */
 .cust-box{position:relative;background:#F6F8FC;border:1px solid var(--rule);border-radius:14px;padding:12px 14px}
 .cust-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
@@ -1143,6 +1219,10 @@ tr:hover td{background:var(--card-2)}
         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
         จ่ายงานช่าง <span class="tab-ct" id="tc-jobs">0</span>
       </div>
+      <div class="tab" data-perm="car.view" id="tab-cars" onclick="showSec('cars')">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 17h-2v-5l2-5h11l3 5h2v5h-2"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/></svg>
+        การใช้รถ <span class="tab-ct" id="tc-car" style="display:none">0</span>
+      </div>
       <div class="tab" data-perm="jobs.view" id="tab-customers" onclick="showSec('customers')">
         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
         ลูกค้า <span class="tab-ct" id="tc-cust">0</span>
@@ -1259,6 +1339,29 @@ tr:hover td{background:var(--card-2)}
       </div>
 
       <!-- LOGS -->
+      <!-- CARS -->
+      <div class="section" id="section-cars">
+        <div class="car-top">
+          <div class="car-top-l">
+            <div class="car-mnav"><button class="cm-b" aria-label="เดือนก่อน" onclick="carMonth(-1)">‹</button><span id="car-mlbl">—</span><button class="cm-b" aria-label="เดือนถัดไป" onclick="carMonth(1)">›</button></div>
+            <div class="car-seg" id="car-seg">
+              <button data-v="ov" class="on" onclick="carView('ov')">ภาพรวม</button>
+              <button data-v="daily" onclick="carView('daily')">บันทึกรายวัน</button>
+              <button data-v="fuel" onclick="carView('fuel')">เติมน้ำมัน</button>
+              <button data-v="drivers" onclick="carView('drivers')">รายคนขับ</button>
+            </div>
+          </div>
+          <div class="car-top-r">
+            <button class="btn btn-out" data-perm="car.manage" style="display:none" onclick="lbOpen()">🤖 บอท LINE <span id="car-lbst" class="lb-dot"></span></button>
+            <button class="btn btn-out" data-perm="car.manage" style="display:none" onclick="cvOpen()">⚙ ตั้งค่ารถ</button>
+            <button class="btn btn-out" onclick="carShot()">บันทึกภาพรายงาน</button>
+            <button class="btn car-fbtn" data-perm="car.log" style="display:none" onclick="cfOpen()">+ เติมน้ำมัน</button>
+            <button class="btn btn-primary" data-perm="car.log" style="display:none" onclick="crOpen()">▶ เริ่ม / จบการใช้รถ</button>
+          </div>
+        </div>
+        <div id="car-body"></div>
+      </div>
+
       <!-- CUSTOMERS -->
       <div class="section" id="section-customers">
         <div class="card">
@@ -1291,7 +1394,7 @@ tr:hover td{background:var(--card-2)}
               </div>
               <input type="hidden" id="logs-mf" value=""><button type="button" class="mp-btn" id="logs-mf-btn" onclick="mpOpen('logs-mf',this)"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="mp-lbl">ทุกเดือน</span><svg class="mp-car" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
               <select class="fs" id="logs-actor" onchange="loadLogs(true)"><option value="">ทุกคน</option></select>
-              <select class="fs" id="logs-entity" onchange="loadLogs(true)"><option value="">ทุกประเภท</option><option value="job">งานช่าง</option><option value="customer">ลูกค้า</option><option value="sale">งานขาย</option><option value="staff">พนักงาน</option><option value="role">บทบาท/สิทธิ์</option><option value="check">เช็คช่องสัญญาณ</option><option value="channel">รายชื่อช่อง</option><option value="auth">การเข้าระบบ</option></select>
+              <select class="fs" id="logs-entity" onchange="loadLogs(true)"><option value="">ทุกประเภท</option><option value="job">งานช่าง</option><option value="customer">ลูกค้า</option><option value="car">การใช้รถ</option><option value="sale">งานขาย</option><option value="staff">พนักงาน</option><option value="role">บทบาท/สิทธิ์</option><option value="check">เช็คช่องสัญญาณ</option><option value="channel">รายชื่อช่อง</option><option value="auth">การเข้าระบบ</option></select>
             </div>
           </div>
           <div class="tw"><table><thead><tr><th style="width:120px">เวลา</th><th>ผู้ใช้</th><th>การกระทำ</th><th>รายการ</th><th>รายละเอียด</th></tr></thead><tbody id="logs-tbody"></tbody></table></div>
@@ -1709,6 +1812,80 @@ tr:hover td{background:var(--card-2)}
     <div class="mf"><button class="btn btn-out" onclick="cm('jtm-ov')">ยกเลิก</button><button class="btn btn-primary" id="jtm-save" onclick="jtmSave()">บันทึก</button></div>
   </div>
 </div>
+<div class="ov" id="cr-ov" onclick="coo(event,'cr-ov')">
+  <div class="modal" style="max-width:460px">
+    <div class="mh"><div class="mt">บันทึกการใช้รถ</div><button class="cx" onclick="cm('cr-ov')">✕</button></div>
+    <div class="mb">
+      <div class="car-seg full" id="cr-kind"><button data-k="start" onclick="crKind('start')">▶ เริ่มใช้รถ</button><button data-k="end" onclick="crKind('end')">■ จบการใช้รถ</button></div>
+      <div class="fl" style="margin-top:14px">เลือกรถ</div>
+      <div class="car-chips" id="cr-cars"></div>
+      <div id="cr-info" class="cr-info"></div>
+      <div class="f" style="margin-top:12px"><label class="fl" for="cr-odo" id="cr-odo-l">เลขไมค์</label>
+        <div class="odo-in"><input id="cr-odo" inputmode="numeric" autocomplete="off" oninput="crCalc()" placeholder="0"><span>กม.</span></div></div>
+      <div id="cr-calc" class="cr-calc"></div>
+      <div class="f" id="cr-drv-f" style="margin-top:10px;display:none"><label class="fl">คนขับ (บันทึกแทน)</label><select class="fsel" id="cr-drv"></select></div>
+      <label class="car-photo"><input type="file" accept="image/*" capture="environment" onchange="carPhoto(this,'cr')"><span id="cr-ph">📷 ถ่ายรูปหน้าปัดไมค์ (ไม่บังคับ)</span></label>
+    </div>
+    <div class="mf"><button class="btn btn-out" onclick="cm('cr-ov')">ยกเลิก</button><button class="btn btn-primary" id="cr-save" onclick="crSave()">บันทึก</button></div>
+  </div>
+</div>
+<div class="ov" id="cf-ov" onclick="coo(event,'cf-ov')">
+  <div class="modal" style="max-width:480px">
+    <div class="mh"><div class="mt" id="cf-mt">บันทึกเติมน้ำมัน</div><button class="cx" onclick="cm('cf-ov')">✕</button></div>
+    <div class="mb">
+      <div class="car-chips" id="cf-cars"></div>
+      <div class="fg" style="margin-top:12px">
+        <div class="f"><label class="fl" for="cf-date">วันที่เติม</label><input type="date" class="fi" id="cf-date" oninput="cfCalc()"></div>
+        <div class="f"><label class="fl" for="cf-odo">เลขไมค์ตอนเติม</label><input class="fi tmono" id="cf-odo" inputmode="numeric" placeholder="ถ้ามี" oninput="cfCalc()"></div>
+        <div class="f"><label class="fl" for="cf-lit">จำนวนลิตร *</label><input class="fi tmono cf-big" id="cf-lit" inputmode="decimal" oninput="cfCalc()"></div>
+        <div class="f"><label class="fl" for="cf-amt">จำนวนเงิน (บาท) *</label><input class="fi tmono cf-big" id="cf-amt" inputmode="decimal" oninput="cfCalc()"></div>
+        <div class="f s2" id="cf-drv-f" style="display:none"><label class="fl">คนเติม</label><select class="fsel" id="cf-drv"></select></div>
+      </div>
+      <label class="cust-upd" style="display:flex;background:#F7F9FB;color:var(--ink);margin-top:10px"><input type="checkbox" id="cf-full" onchange="cfCalc()"> <b>เติมเต็มถัง</b>&nbsp;<span style="color:var(--muted)">(ใช้คำนวณ กม./ลิตร)</span></label>
+      <div id="cf-calc" class="cr-calc"></div>
+      <label class="car-photo"><input type="file" accept="image/*" capture="environment" onchange="carPhoto(this,'cf')"><span id="cf-ph">🧾 แนบรูปใบเสร็จน้ำมัน (ไม่บังคับ)</span></label>
+    </div>
+    <div class="mf" id="cf-mf"></div>
+  </div>
+</div>
+<div class="ov" id="re-ov" onclick="coo(event,'re-ov')">
+  <div class="modal" style="max-width:440px">
+    <div class="mh"><div class="mt" id="re-mt">แก้ไขเลขไมค์</div><button class="cx" onclick="cm('re-ov')">✕</button></div>
+    <div class="mb"><div class="fg">
+      <div class="f"><label class="fl">รถ</label><select class="fsel" id="re-v"></select></div>
+      <div class="f"><label class="fl">ประเภท</label><select class="fsel" id="re-k"><option value="start">เริ่มใช้รถ</option><option value="end">จบการใช้รถ</option><option value="auto">จาก LINE (อัตโนมัติ)</option><option value="fuel">ไมค์ตอนเติมน้ำมัน</option></select></div>
+      <div class="f"><label class="fl">เลขไมค์</label><input class="fi tmono" id="re-odo" inputmode="numeric"></div>
+      <div class="f"><label class="fl">วันเวลา</label><input type="datetime-local" class="fi" id="re-at"></div>
+      <div class="f s2"><label class="fl">คนขับ</label><select class="fsel" id="re-drv"></select></div>
+    </div><div class="fhint" id="re-meta" style="margin-top:8px"></div></div>
+    <div class="mf"><button class="btn btn-red-ghost" style="margin-right:auto" onclick="reDel()">ลบ</button><button class="btn btn-out" onclick="cm('re-ov')">ยกเลิก</button><button class="btn btn-primary" onclick="reSave()">บันทึก</button></div>
+  </div>
+</div>
+<div class="ov" id="cv-ov" onclick="coo(event,'cv-ov')">
+  <div class="modal" style="max-width:760px">
+    <div class="mh"><div class="mt">ตั้งค่ารถ</div><button class="cx" onclick="cm('cv-ov')">✕</button></div>
+    <div class="mb">
+      <div class="cu-hint">ใส่ <b>ไมค์ปัจจุบัน</b> ของรถแต่ละคันก่อนเริ่มใช้งาน ระบบใช้เลขนี้เป็นจุดเริ่มต้น และใช้แยกว่ารูปไมค์จาก LINE เป็นของรถคันไหน · ขนาดถังใช้ตรวจการเติมเกินถัง</div>
+      <div id="cv-list" style="margin-top:12px;display:flex;flex-direction:column;gap:10px"></div>
+      <button class="btn btn-out" style="margin-top:10px" onclick="cvAdd()">＋ เพิ่มรถ</button>
+    </div>
+    <div class="mf"><button class="btn btn-out" onclick="cm('cv-ov')">ยกเลิก</button><button class="btn btn-primary" id="cv-save" onclick="cvSave()">บันทึก</button></div>
+  </div>
+</div>
+<div class="ov" id="cd-ov" onclick="coo(event,'cd-ov')">
+  <div class="modal" style="max-width:900px">
+    <div class="mh"><div class="mt" id="cd-mt">รถ</div><button class="cx" onclick="cm('cd-ov')">✕</button></div>
+    <div class="mb" id="cd-body"></div>
+  </div>
+</div>
+<div class="ov" id="lb-ov" onclick="coo(event,'lb-ov')">
+  <div class="modal" style="max-width:860px">
+    <div class="mh"><div class="mt">🤖 บอท LINE · อ่านรูปไมค์และใบเสร็จอัตโนมัติ</div><button class="cx" onclick="cm('lb-ov')">✕</button></div>
+    <div class="mb" id="lb-body"><div class="fhint">กำลังโหลด...</div></div>
+    <div class="mf"><button class="btn btn-out" onclick="lbLoad()">รีเฟรช</button><button class="btn btn-out" onclick="cm('lb-ov')">ปิด</button><button class="btn btn-primary" id="lb-save" onclick="lbSave()">บันทึกการตั้งค่า</button></div>
+  </div>
+</div>
+
 <div class="ov" id="cu-ov" onclick="coo(event,'cu-ov')">
   <div class="modal" style="max-width:620px">
     <div class="mh"><div class="mt" id="cu-mt">ลูกค้า</div><button class="cx" onclick="cm('cu-ov')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -1775,7 +1952,7 @@ async function api(m,p,b){
     let d={};try{d=await r.json();}catch(e){}
     if(r.status===401&&currentUser){toast('หมดเวลาการใช้งาน กรุณาเข้าสู่ระบบใหม่','w');logout(true);}
     else if(r.status===403)toast(d.error||'ไม่มีสิทธิ์ทำรายการนี้','e');
-    const e=new Error(d.error||`${m} ${p} → ${r.status}`);e.status=r.status;throw e;
+    const e=new Error(d.error||`${m} ${p} → ${r.status}`);e.status=r.status;e.code=d.code;throw e;
   }
   return r.json();
 }
@@ -2540,6 +2717,7 @@ async function enterApp(){
     if(inr&&inr.config){INC.cfg=inr.config;INC.locks=inr.locks||[];}
     DB.channels=chr.channels||[];
     DB.jobs=jr.jobs||[];DB.sales=sr.sales||[];DB.staff=str.staff||[];if(rr.roles)DB.roles=rr.roles;normAll();
+    if(can('car.view'))carLoad();
     populateSels();renderJobs();renderSales();updBadges();['jobs-mf','sales-mf','comm-mf','logs-mf'].forEach(mpSync);updAdminUI();showFirstSec();
   }catch(e){if(e.status!==401)toast('ไม่สามารถเชื่อมต่อ API — '+e.message,'e');}
 }
@@ -2559,11 +2737,11 @@ function updAdminUI(){
   document.querySelectorAll('.admin-only').forEach(el=>el.style.display=on?'':'none');
   document.querySelectorAll('[data-perm]').forEach(el=>el.style.display=el.dataset.perm.split('|').some(can)?'':'none');
 }
-const SEC_PERM={channels:'ch.view',jobs:'jobs.view',customers:'jobs.view',sales:'sales.view',commission:'comm.view|comm.all',logs:'@admin'};
+const SEC_PERM={channels:'ch.view',jobs:'jobs.view',customers:'jobs.view',cars:'car.view',sales:'sales.view',commission:'comm.view|comm.all',logs:'@admin'};
 function secAllowed(n){const p=SEC_PERM[n];if(p==='@admin')return currentUser?.role==='admin';return p.split('|').some(can);}
 function showFirstSec(){const cur=document.querySelector('.section.on')?.id.replace('section-','');
   if(cur&&secAllowed(cur)){showSec(cur);return;}
-  const f=['channels','jobs','customers','sales','commission','logs'].find(secAllowed);
+  const f=['channels','jobs','customers','cars','sales','commission','logs'].find(secAllowed);
   if(f)showSec(f);else{document.querySelectorAll('.section').forEach(x=>x.classList.remove('on'));document.getElementById('topbar-title').textContent='ไม่มีสิทธิ์เข้าถึงข้อมูล';}}
 function onUserClick(){
   if(!currentUser)return;
@@ -2729,6 +2907,7 @@ const PERM_GROUPS=[
   {g:'sales',t:'งานขาย',items:[['sales.view','ดูรายการขาย'],['sales.create','เพิ่ม / นำเข้ารายการ'],['sales.edit','แก้ไขรายการ'],['sales.delete','ลบรายการ'],['sales.upload','แนบใบเสร็จ']]},
   {g:'comm',t:'ค่าคอมมิชชั่น',items:[['comm.view','ดูค่าคอมของตัวเอง'],['comm.all','ดูค่าคอมของทุกคน']]},
   {g:'ch',t:'เช็คช่องสัญญาณ',items:[['ch.view','ดูผลเช็คช่อง'],['ch.check','บันทึกผลเช็คช่อง'],['ch.proxy','บันทึกการเช็คแทนผู้อื่น'],['ch.manage','จัดการรายชื่อช่อง / เวร']]},
+  {g:'car',t:'การใช้รถ',items:[['car.view','ดูข้อมูลการใช้รถ'],['car.log','บันทึกไมค์ / เติมน้ำมัน'],['car.manage','จัดการรถ แก้/ลบรายการ ตั้งค่าบอท LINE']]},
 ];
 const PERM_LABEL=Object.fromEntries(PERM_GROUPS.flatMap(g=>g.items.map(([k,l])=>[k,g.t+': '+l])));
 let RE=[];
@@ -2773,7 +2952,7 @@ async function delRole(id){
 // ━━━━ AUDIT LOG ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 let LG={rows:[],total:0,eid:null,elabel:''};
 const LOG_ACT={create:['เพิ่ม','#059669','#D1FAE5'],update:['แก้ไข','#1D4ED8','#DBEAFE'],delete:['ลบ','#DC2626','#FEE2E2'],login:['เข้าระบบ','#475569','#F1F5F9'],login_fail:['เข้าระบบไม่สำเร็จ','#B45309','#FEF3C7'],pin_change:['เปลี่ยนรหัส','#7C3AED','#EDE9FE'],pin_reset:['ตั้งรหัสให้','#7C3AED','#EDE9FE']};
-const LOG_ENT={customer:'ลูกค้า',incentive:'อินเซนทีฟ',check:'เช็คช่อง',channel:'รายชื่อช่อง',job:'งานช่าง',sale:'งานขาย',staff:'พนักงาน',role:'บทบาท',auth:'ระบบ'};
+const LOG_ENT={car:'การใช้รถ',customer:'ลูกค้า',incentive:'อินเซนทีฟ',check:'เช็คช่อง',channel:'รายชื่อช่อง',job:'งานช่าง',sale:'งานขาย',staff:'พนักงาน',role:'บทบาท',auth:'ระบบ'};
 const F_LABEL={jobNumber:'เลขงาน',reportDate:'วันที่แจ้ง',customer:'ลูกค้า',phone:'เบอร์',details:'รายละเอียด',dueDate:'กำหนดส่ง',techReport:'รายงานช่าง',status:'สถานะ',assignees:'ผู้รับงาน',completionDate:'วันที่เสร็จ',serviceFee:'ค่าบริการ',verify:'ตรวจสอบ',receiptData:'ใบเสร็จ',jobFormData:'ใบงาน',saleDate:'วันที่ขาย',amount:'มูลค่า',commType:'ประเภท',staff:'พนักงาน',name:'ชื่อ',role:'บทบาท',label:'ชื่อบทบาท','perms+':'เพิ่มสิทธิ์','perms-':'ลบสิทธิ์',perms:'สิทธิ์',pin:'รหัสผ่าน',payCycle:'รอบชำระ',jobType:'ประเภทงาน',customerCode:'รหัสลูกค้า',appointAt:'นัดหมาย',arriveAt:'ถึงหน้างาน',total:'ยอดรวม',people:'จำนวนคน',month:'เดือน',locked_at:'ปิดรอบเมื่อ',locked_by:'ปิดรอบโดย',chStatus:'สถานะช่อง',note:'หมายเหตุ',chAllOk:'เช็คทั้งหมด',import:'นำเข้า',num:'เลขช่อง',grp:'กลุ่ม',active:'ใช้งาน',slots:'ช่วงเวลา',roster:'เวร',result:'ผลการเช็ค',slot:'รอบ',checker:'ชื่อผู้เช็ค',entered:'เช็คเมื่อ'};
 const ST_L={pending:'รอดำเนินการ',active:'กำลังดำเนินการ',done:'สำเร็จ'};
 function fmtV(f,v){
@@ -2838,7 +3017,7 @@ function changePin(){closeDrawer();showPin('change-old');}
 function logout(silent){if(currentUser?.token)fetch('/api/auth/logout',{method:'POST',headers:authH()}).catch(()=>{});closeDrawer();currentUser=null;DB.jobs=[];DB.sales=[];document.getElementById('app').classList.remove('on');document.getElementById('login-screen').style.display='';renderLoginStaff();playWelcome();if(silent!==true)toast('ออกจากระบบแล้ว','i');}
 
 // ━━━━ NAV ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-const TITLES={channels:'เช็คช่องสัญญาณ ห้องส่ง',jobs:'จ่ายงานช่าง',customers:'ทะเบียนลูกค้า',sales:'รายงานงานขาย',commission:'ค่าคอมมิชชั่น',logs:'บันทึกการใช้งาน'};
+const TITLES={channels:'เช็คช่องสัญญาณ ห้องส่ง',jobs:'จ่ายงานช่าง',customers:'ทะเบียนลูกค้า',cars:'การใช้รถ',sales:'รายงานงานขาย',commission:'ค่าคอมมิชชั่น',logs:'บันทึกการใช้งาน'};
 function showSec(name){
   if(currentUser&&!secAllowed(name)){toast('ไม่มีสิทธิ์เข้าดูหน้านี้','w');return;}
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('on'));
@@ -2851,6 +3030,7 @@ function showSec(name){
   if(name==='commission')renderCommission();
   if(name==='logs')loadLogs(true);
   if(name==='customers')renderCustomers();
+  if(name==='cars')renderCars();
   if(name==='channels')ckLoad(CK.date||today());
 }
 function updBadges(){
@@ -3121,6 +3301,399 @@ async function saveJob(){
   }catch(e){toast('ผิดพลาด: '+e.message,'e');}
   finally{setLd('job-sbtn',false);}
 }
+// ━━━━ CARS (การใช้รถ) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// kind: start/end = กรอกผ่านเว็บ · auto = จากรูป LINE (แรกของวัน = เริ่ม, ล่าสุด = จบ) · fuel = ไมค์ตอนเติมน้ำมัน
+const CAR={vehicles:[],reads:[],fuel:[],line:null,month:'',view:'ov',loaded:false,ver:0};
+const CAR_MAXDAY=300,CAR_GAP=3,CAR_PPL=[25,50];
+const nf=n=>n==null||!isFinite(n)?'—':Math.round(n).toLocaleString('en-US');
+const nf1=(n,d=1)=>n==null||!isFinite(n)?'—':Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const carVeh=id=>CAR.vehicles.find(v=>v.id===id);
+const carPlate=id=>carVeh(id)?.plate||'— ยังไม่ระบุรถ —';
+const carHM=at=>(at||'').slice(11,16);
+const carDM=d=>{const p=(d||'').split('-');return p.length===3?`${+p[2]} ${TH_MS[+p[1]-1]}`:'—';};
+async function carLoad(){try{const r=await GET('/api/cars');CAR.vehicles=r.vehicles||[];CAR.reads=r.reads||[];CAR.fuel=r.fuel||[];CAR.line=r.line||null;CAR.loaded=true;CAR.ver=(CAR.ver||0)+1;carBadge();}
+  catch(e){if(e.status!==403)toast('โหลดข้อมูลรถไม่สำเร็จ: '+e.message,'e');}}
+function carBadge(){const n=carAlerts(today().slice(0,7)).length,t=document.getElementById('tc-car');if(t){t.textContent=n;t.style.display=n?'':'none';}
+  const d=document.getElementById('car-lbst');if(d&&CAR.line){d.className='lb-dot '+CAR.line.mode;d.title={off:'ปิด',register:'ลงทะเบียน',on:'ทำงาน'}[CAR.line.mode]||'';}}
+// ── คำนวณ ──
+function carMaxBefore(vid,at){let m=carVeh(vid)?.odoInit??null;
+  for(const r of CAR.reads)if(r.vehicleId===vid&&r.at<at&&(m==null||r.odo>m))m=r.odo;
+  for(const f of CAR.fuel)if(f.vehicleId===vid&&f.odo!=null&&f.at<at&&(m==null||f.odo>m))m=f.odo;return m;}
+function carLastOdo(vid){return carMaxBefore(vid,'9999');}
+function carDays(vid){
+  const by=new Map();CAR.reads.filter(r=>r.vehicleId===vid).sort((a,b)=>a.at.localeCompare(b.at)).forEach(r=>{if(!by.has(r.date))by.set(r.date,[]);by.get(r.date).push(r);});
+  const out=[];
+  for(const[date,list]of[...by.entries()].sort((a,b)=>a[0].localeCompare(b[0]))){
+    const main=list.filter(r=>r.kind!=='fuel');if(!main.length)continue;
+    const st=main.find(r=>r.kind==='start'||r.kind==='auto')||main[0];
+    const after=main.filter(r=>r!==st&&r.at>=st.at&&(r.kind==='end'||r.kind==='auto'));const en=after.length?after[after.length-1]:null;
+    const prev=carMaxBefore(vid,st.at);
+    out.push({date,vid,start:st,end:en,reads:list,driver:st.driver,drivers:[...new Set(main.map(r=>r.driver).filter(Boolean))],
+      km:en?Math.max(0,en.odo-st.odo):null,gap:prev!=null&&st.odo-prev>CAR_GAP?st.odo-prev:0,prev,low:prev!=null&&st.odo<prev});
+  }
+  return out;
+}
+const _cdAll=new Map();
+function carDaysV(vid){const k=vid+':'+CAR.ver;if(!_cdAll.has(k)){[..._cdAll.keys()].filter(x=>x.startsWith(vid+':')).forEach(x=>_cdAll.delete(x));_cdAll.set(k,carDays(vid));}return _cdAll.get(k);}
+function carJobsOn(date,driver){if(!driver)return 0;return DB.jobs.filter(j=>(j.assignees||[]).includes(driver)&&[normDate(j.completionDate||''),(j.arriveAt||'').slice(0,10),(j.appointAt||'').slice(0,10),normDate(j.reportDate||'')].includes(date)).length;}
+function carDayJobs(d){return d.drivers.reduce((a,n)=>a+carJobsOn(d.date,n),0);}
+function carSegs(vid){
+  const fs=CAR.fuel.filter(f=>f.vehicleId===vid).sort((a,b)=>a.at.localeCompare(b.at));const seg=new Map();let last=null,acc=0,cost=0;
+  for(const f of fs){
+    if(last){acc+=f.liters||0;cost+=f.amount||0;}
+    if(f.full){if(f.odo==null){last=null;acc=0;cost=0;continue;}
+      if(last&&f.odo>last.odo&&acc>0)seg.set(f.id,{km:f.odo-last.odo,liters:acc,cost,kmpl:(f.odo-last.odo)/acc,from:last,to:f});
+      last=f;acc=0;cost=0;}
+  }
+  return seg;
+}
+function carStats(vid,m){
+  const days=carDaysV(vid).filter(d=>d.date.startsWith(m));
+  const km=days.reduce((a,d)=>a+(d.km||0),0),gap=days.reduce((a,d)=>a+d.gap,0);
+  const fs=CAR.fuel.filter(f=>f.vehicleId===vid&&f.date.startsWith(m));
+  const liters=fs.reduce((a,f)=>a+(f.liters||0),0),amount=fs.reduce((a,f)=>a+(f.amount||0),0);
+  const seg=carSegs(vid),segIn=mm=>[...seg.values()].filter(s=>s.to.date.startsWith(mm));
+  const sm=segIn(m);let kmpl=null,est=false,sk=0,sl=0;
+  if(sm.length){sk=sm.reduce((a,s)=>a+s.km,0);sl=sm.reduce((a,s)=>a+s.liters,0);kmpl=sk/sl;}else if(liters>0&&km>0){kmpl=km/liters;est=true;}
+  const p3=[1,2,3].map(i=>mAdd(m,-i)).flatMap(segIn);const avg3=p3.length?p3.reduce((a,s)=>a+s.km,0)/p3.reduce((a,s)=>a+s.liters,0):null;
+  const drop=kmpl&&avg3&&!est?(avg3-kmpl)/avg3:null;
+  const jobs=days.reduce((a,d)=>a+carDayJobs(d),0);
+  return{days,km,gap,liters,amount,fills:fs.length,kmpl,est,avg3,drop,cpk:km>0&&amount>0?amount/km:null,jobs,kpj:jobs?km/jobs:null,sk,sl,used:days.length};
+}
+function carAlerts(m){
+  const out=[],td=today();
+  for(const v of CAR.vehicles){
+    for(const d of carDaysV(v.id).filter(d=>d.date.startsWith(m))){
+      if(d.gap)out.push({lv:'red',t:'ไมค์ไม่ต่อเนื่อง',v,date:d.date,s:`ไมค์ล่าสุดก่อนหน้า ${nf(d.prev)} แต่เริ่ม ${carDM(d.date)} ที่ ${nf(d.start.odo)}`,b:`วิ่งโดยไม่มีบันทึก ${nf(d.gap)} กม.`});
+      if(d.low)out.push({lv:'red',t:'ไมค์ถอยหลัง',v,date:d.date,s:`เริ่ม ${carDM(d.date)} ที่ ${nf(d.start.odo)} ต่ำกว่าไมค์ก่อนหน้า ${nf(d.prev)}`,b:'ตรวจเลขไมค์ที่กรอก'});
+      if(!d.end&&d.date<td)out.push({lv:'amb',t:'ยังไม่จบงาน',v,date:d.date,s:`${d.driver||'—'} เริ่ม ${carDM(d.date)} ${carHM(d.start.at)} ไมค์ ${nf(d.start.odo)} แต่ไม่มีไมค์จบ`});
+      if(d.km>CAR_MAXDAY)out.push({lv:'blue',t:'วิ่งเกินปกติ',v,date:d.date,s:`${carDM(d.date)} วิ่ง ${nf(d.km)} กม. · ${d.driver||'—'} มีงาน ${carDayJobs(d)} งาน`});
+    }
+    const st=carStats(v.id,m);
+    if(st.drop>0.2)out.push({lv:'amb',t:'กินน้ำมันขึ้น',v,date:m,s:`${nf1(st.kmpl)} กม./ลิตร ต่ำกว่าค่าเฉลี่ย 3 เดือน (${nf1(st.avg3)}) อยู่ ${Math.round(st.drop*100)}%`});
+    const fs=CAR.fuel.filter(f=>f.vehicleId===v.id).sort((a,b)=>a.at.localeCompare(b.at));
+    fs.forEach((f,i)=>{if(!f.date.startsWith(m))return;
+      if(v.tank&&f.liters>v.tank*1.05)out.push({lv:'amb',t:'เติมเกินถัง',v,date:f.date,s:`${carDM(f.date)} เติม ${nf1(f.liters)} ลิตร แต่ถังจุ ${nf(v.tank)} ลิตร`});
+      const p=f.liters>0?f.amount/f.liters:null;if(p&&(p<CAR_PPL[0]||p>CAR_PPL[1]))out.push({lv:'amb',t:'ราคาต่อลิตรผิดปกติ',v,date:f.date,s:`${carDM(f.date)} ${nf1(f.liters)} ลิตร · ${nf(f.amount)} บาท = ${nf1(p,2)} บ./ลิตร (อาจกรอกสลับช่อง)`});
+      const pv=fs.slice(0,i).reverse().find(x=>x.odo!=null);if(pv&&f.odo!=null&&f.odo-pv.odo<100&&f.odo>=pv.odo)out.push({lv:'blue',t:'เติมถี่',v,date:f.date,s:`${carDM(f.date)} เติมห่างจากครั้งก่อนแค่ ${nf(f.odo-pv.odo)} กม.`});
+      if(!carDaysV(v.id).some(d=>d.date===f.date))out.push({lv:'blue',t:'เติมในวันที่ไม่มีบันทึกใช้รถ',v,date:f.date,s:`${carDM(f.date)} · ${f.driver||'—'} เติม ${nf1(f.liters)} ลิตร`});
+    });
+  }
+  CAR.fuel.filter(f=>!f.vehicleId&&f.date.startsWith(m)).forEach(f=>out.push({lv:'amb',t:'ใบเสร็จยังไม่ระบุรถ',v:null,date:f.date,s:`${carDM(f.date)} · ${f.driver} · ${nf1(f.liters)} ลิตร ${nf(f.amount)} บาท`,fid:f.id}));
+  const o={red:0,amb:1,blue:2};return out.sort((a,b)=>o[a.lv]-o[b.lv]||b.date.localeCompare(a.date));
+}
+// ── หน้าจอ ──
+function carMonth(d){CAR.month=mAdd(CAR.month||today().slice(0,7),d);renderCars();}
+function carView(v){CAR.view=v;document.querySelectorAll('#car-seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));renderCars();}
+async function renderCars(){
+  if(!CAR.month)CAR.month=today().slice(0,7);
+  const [y,mo]=CAR.month.split('-');document.getElementById('car-mlbl').textContent=`${TH_M[+mo-1]} ${+y+543}`;
+  const body=document.getElementById('car-body');
+  if(!CAR.loaded){body.innerHTML='<div class="card" style="padding:40px;text-align:center;color:var(--muted)">กำลังโหลด...</div>';await carLoad();}
+  if(!CAR.vehicles.length){body.innerHTML=`<div class="card" style="padding:40px;text-align:center;color:var(--muted)">ยังไม่มีรถในระบบ${can('car.manage')?' — กด "⚙ ตั้งค่ารถ" เพื่อเพิ่มรถ':''}</div>`;return;}
+  body.innerHTML={ov:carOV,daily:carDaily,fuel:carFuelV,drivers:carDrivers}[CAR.view]();carBadge();
+}
+function carOV(){
+  const m=CAR.month,td=today(),vs=CAR.vehicles.filter(v=>v.active||CAR.reads.some(r=>r.vehicleId===v.id&&r.date.startsWith(m)));
+  const S=vs.map(v=>({v,s:carStats(v.id,m)}));
+  const km=S.reduce((a,x)=>a+x.s.km,0),amt=S.reduce((a,x)=>a+x.s.amount,0),lit=S.reduce((a,x)=>a+x.s.liters,0),fills=S.reduce((a,x)=>a+x.s.fills,0),jobs=S.reduce((a,x)=>a+x.s.jobs,0);
+  const sk=S.reduce((a,x)=>a+x.s.sk,0),sl=S.reduce((a,x)=>a+x.s.sl,0);const kmpl=sl?sk/sl:(lit&&km?km/lit:null),est=!sl&&!!kmpl;
+  const pm=mAdd(m,-1),pkm=vs.reduce((a,v)=>a+carStats(v.id,pm).km,0);
+  const al=carAlerts(m);
+  const cards=S.map(({v,s})=>carCard(v,s,m)).join('');
+  const recent=vs.flatMap(v=>carDaysV(v.id).filter(d=>d.date.startsWith(m))).sort((a,b)=>b.date.localeCompare(a.date)||b.start.at.localeCompare(a.start.at)).slice(0,8);
+  return`<div class="car-kpis">
+    <div class="ck"><span>ระยะทางรวม ${vs.length} คัน</span><b>${nf(km)} <i>กม.</i></b><em>เดือนก่อน ${nf(pkm)} กม.</em></div>
+    <div class="ck"><span>ค่าน้ำมันรวม</span><b>${nf(amt)} <i>บาท</i></b><em>เติม ${fills} ครั้ง · ${nf1(lit)} ลิตร</em></div>
+    <div class="ck"><span>อัตราสิ้นเปลืองเฉลี่ย${est?' (ประมาณ)':''}</span><b>${nf1(kmpl)} <i>กม./ลิตร</i></b><em>ต้นทุน ${km&&amt?nf1(amt/km,2):'—'} บาท/กม.</em></div>
+    <div class="ck"><span>กม. ต่องาน</span><b>${jobs?nf1(km/jobs):'—'} <i>กม.</i></b><em>${jobs} งานในวันที่ใช้รถ</em></div>
+    <div class="ck ${al.length?'warn':''}"><span>ต้องตรวจสอบ</span><b>${al.length} <i>รายการ</i></b><em>${al.length?'ดูด้านล่าง':'ไม่มีรายการผิดปกติ'}</em></div>
+  </div>
+  <div class="car-cards">${cards}</div>
+  <div class="car-2col">
+    <div class="card car-pan"><div class="car-ph"><h3>⚠ รายการที่ต้องตรวจสอบ</h3><span>${al.length} รายการ</span></div>${al.length?al.slice(0,12).map(carAlRow).join('')+(al.length>12?`<div class="car-more">และอีก ${al.length-12} รายการ</div>`:''):'<div class="car-empty">✓ ไม่พบรายการผิดปกติในเดือนนี้</div>'}</div>
+    <div class="card car-pan"><div class="car-ph"><h3>บันทึกล่าสุด</h3><button class="lnk" onclick="carView('daily')">ดูทั้งหมด</button></div>
+      <div class="tw"><table class="car-tb"><thead><tr><th>วันที่</th><th>รถ</th><th>คนขับ</th><th>ไมค์เริ่ม → จบ</th><th class="r">กม.</th><th class="r">งาน</th></tr></thead><tbody>
+      ${recent.length?recent.map(d=>`<tr><td>${carDM(d.date)}</td><td><b>${esc(carPlate(d.vid))}</b></td><td>${esc(d.drivers.join(', ')||'—')}</td><td class="tmono">${nf(d.start.odo)} → ${d.end?nf(d.end.odo):`<span class="${d.date<td?'c-amb':'c-blue'}">${d.date<td?'ยังไม่ปิด':'กำลังใช้'}</span>`}</td><td class="r"><b>${d.km!=null?nf(d.km):'—'}</b></td><td class="r">${carDayJobs(d)}</td></tr>`).join(''):'<tr><td colspan="6" class="car-empty">ยังไม่มีบันทึกในเดือนนี้</td></tr>'}
+      </tbody></table></div></div>
+  </div>`;
+}
+function carCard(v,s,m){
+  const td=today(),days=carDaysV(v.id),tdy=days.find(d=>d.date===td),open=days.filter(d=>!d.end&&d.date<td).pop(),last=carLastOdo(v.id);
+  let st,info,cls='';
+  if(v.odoInit==null&&!CAR.reads.some(r=>r.vehicleId===v.id)){st='<span class="cpill gray">ยังไม่ตั้งไมค์เริ่มต้น</span>';info=`<span>ตั้งไมค์ปัจจุบันใน "ตั้งค่ารถ" ก่อนใช้งาน</span>`;}
+  else if(open){cls='warn';st='<span class="cpill amb">⚠ ยังไม่จบงาน</span>';info=`<span>${esc(open.driver||'—')} · เริ่ม ${carDM(open.date)} ไมค์ <b class="tmono">${nf(open.start.odo)}</b></span>${can('car.log')?`<button class="cbtn" onclick="event.stopPropagation();crOpen('${v.id}','end','${open.date}')">ปิดงาน</button>`:''}`;}
+  else if(tdy&&!tdy.end){st=`<span class="cpill blue">● กำลังใช้ · ${esc(tdy.driver||'')}</span>`;info=`<span>เริ่ม ${carHM(tdy.start.at)} · ไมค์ <b class="tmono">${nf(tdy.start.odo)}</b></span><span>งานวันนี้ ${carDayJobs(tdy)}</span>`;}
+  else if(tdy){st='<span class="cpill green">● จบงานวันนี้แล้ว</span>';info=`<span>วันนี้วิ่ง <b>${nf(tdy.km)} กม.</b></span><span>ไมค์ <b class="tmono">${nf(tdy.end.odo)}</b></span>`;}
+  else{const ld=days[days.length-1];st='<span class="cpill green">● จอดอยู่</span>';info=`<span>ไมค์ล่าสุด <b class="tmono">${nf(last)}</b></span><span>${ld?'ใช้ล่าสุด '+carDM(ld.date):'ยังไม่มีบันทึก'}</span>`;}
+  // แท่ง กม. 7 วันล่าสุดของเดือน
+  const end=m===td.slice(0,7)?td:`${m}-${String(new Date(+m.slice(0,4),+m.slice(5),0).getDate()).padStart(2,'0')}`;
+  const ds=[...Array(7)].map((_,i)=>addDays(end,i-6));const mx=Math.max(CAR_MAXDAY*.6,...ds.map(d=>days.find(x=>x.date===d)?.km||0));
+  const bars=ds.map(d=>{const x=days.find(y=>y.date===d),k=x?.km||0;const c=x&&!x.end?'open':k>CAR_MAXDAY?'over':d===td?'now':'';return`<div class="cbar ${c}" style="height:${x?Math.max(8,k/mx*100):4}%" title="${carDM(d)}: ${x?(x.end?nf(k)+' กม.':'ยังไม่จบ'):'ไม่ได้ใช้'}"></div>`;}).join('');
+  const drop=s.drop>0.2;
+  return`<div class="card car-card ${cls}" onclick="cdOpen('${v.id}')" title="ดูรายละเอียด">
+    <div class="cc-hd"><div><div class="plate">${esc(v.plate)}</div><div class="cc-sub">${esc(v.model||'')}${v.tank?` · ถัง ${nf(v.tank)} ลิตร`:''}${!v.active?' · ปิดใช้งาน':''}</div></div>${st}</div>
+    <div class="cc-info ${cls}">${info}</div>
+    <div class="cc-st">
+      <div><span>ระยะทาง</span><b>${nf(s.km)} กม.</b></div>
+      <div class="${drop?'bad':''}"><span>กม./ลิตร${s.est?' ~':''}${drop?` ↓${Math.round(s.drop*100)}%`:''}</span><b>${nf1(s.kmpl)}</b></div>
+      <div><span>ค่าน้ำมัน</span><b>${nf(s.amount)} ฿</b></div>
+      <div><span>บาท/กม.</span><b>${nf1(s.cpk,2)}</b></div>
+    </div>
+    <div class="cc-bars" aria-hidden="true">${bars}</div><div class="cc-cap">กม. ต่อวัน · 7 วันล่าสุด${s.gap?` · <b class="c-red">ไมค์ไม่ต่อเนื่อง ${nf(s.gap)} กม.</b>`:''}</div>
+  </div>`;
+}
+function carAlRow(a){const c={red:'red',amb:'amb',blue:'blue'}[a.lv];
+  return`<div class="car-al"><span class="cpill ${c}">${a.t}</span><div><b>${a.v?esc(a.v.plate):''}</b>${a.v?' · ':''}${esc(a.s)}${a.b?`<div class="c-red" style="font-weight:800;font-size:12px">${esc(a.b)}</div>`:''}${a.fid&&can('car.manage')?` <button class="lnk" onclick="cfOpen(null,'${a.fid}')">ระบุรถ</button>`:''}</div></div>`;}
+function carSrc(r){return r.src==='line'?'<span class="src-line" title="จากรูปใน LINE">LINE</span>':'';}
+function carImgBtn(kind,r){return r.hasImg?`<button class="lnk" onclick="event.stopPropagation();carImg('${kind}','${r.id}')">${kind==='fuel'?'🧾':'📷'}</button>`:'';}
+async function carImg(kind,id){try{const r=await GET(`/api/cars/img/${kind}/${id}`);openFV(kind==='fuel'?'ใบเสร็จน้ำมัน':'รูปหน้าปัดไมค์',r.img,'');}catch(e){toast('เปิดรูปไม่ได้: '+e.message,'e');}}
+function carDaily(){
+  const m=CAR.month,td=today(),mg=can('car.manage');
+  const days=CAR.vehicles.flatMap(v=>carDaysV(v.id).filter(d=>d.date.startsWith(m))).sort((a,b)=>b.date.localeCompare(a.date)||carPlate(a.vid).localeCompare(carPlate(b.vid)));
+  const rv=r=>`<span class="${mg?'ed':''}" ${mg?`onclick="reOpen('${r.id}')" title="แก้ไข"`:''}><span class="tmono">${nf(r.odo)}</span> <small>${carHM(r.at)}</small></span>${carSrc(r)}${carImgBtn('odo',r)}`;
+  return`<div class="card"><div class="tw"><table class="car-tb"><thead><tr><th>วันที่</th><th>รถ</th><th>คนขับ</th><th>เริ่ม (ไมค์ · เวลา)</th><th>จบ (ไมค์ · เวลา)</th><th class="r">กม.</th><th class="r">งาน</th><th class="r">กม./งาน</th><th>หมายเหตุ</th></tr></thead><tbody>
+  ${days.length?days.map(d=>{const j=carDayJobs(d),extra=d.reads.filter(r=>r!==d.start&&r!==d.end);
+    return`<tr class="${d.gap||d.low?'row-red':!d.end&&d.date<td?'row-amb':''}"><td>${carDM(d.date)}</td><td><b>${esc(carPlate(d.vid))}</b></td><td>${esc(d.drivers.join(', ')||'—')}</td><td>${rv(d.start)}</td>
+    <td>${d.end?rv(d.end):`<span class="${d.date<td?'c-amb':'c-blue'}">${d.date<td?'ยังไม่ปิด':'กำลังใช้'}</span>${can('car.log')?` <button class="lnk" onclick="crOpen('${d.vid}','end','${d.date}')">ปิดงาน</button>`:''}`}</td>
+    <td class="r"><b>${d.km!=null?nf(d.km):'—'}</b></td><td class="r">${j}</td><td class="r">${j&&d.km?nf1(d.km/j):'—'}</td>
+    <td class="note">${d.gap?`<span class="c-red">ไมค์ไม่ต่อเนื่อง +${nf(d.gap)} กม.</span> `:''}${d.low?'<span class="c-red">ไมค์ถอยหลัง</span> ':''}${d.km>CAR_MAXDAY?'<span class="c-blue">วิ่งเกินปกติ</span> ':''}${extra.length?`<span class="muted">${extra.map(r=>(r.kind==='fuel'?'⛽ ':'')+nf(r.odo)).join(', ')}</span>`:''}</td></tr>`;}).join('')
+  :'<tr><td colspan="9" class="car-empty">ยังไม่มีบันทึกในเดือนนี้</td></tr>'}</tbody></table></div></div>`;
+}
+function carFuelV(){
+  const m=CAR.month,mg=can('car.manage'),segs=new Map();CAR.vehicles.forEach(v=>carSegs(v.id).forEach((s,k)=>segs.set(k,s)));
+  const fs=CAR.fuel.filter(f=>f.date.startsWith(m)).sort((a,b)=>b.at.localeCompare(a.at));
+  const tl=fs.reduce((a,f)=>a+(f.liters||0),0),ta=fs.reduce((a,f)=>a+(f.amount||0),0);
+  return`<div class="card"><div class="tw"><table class="car-tb"><thead><tr><th>วันที่</th><th>รถ</th><th>คนเติม</th><th>ไมค์</th><th class="r">ลิตร</th><th class="r">บาท</th><th class="r">บ./ลิตร</th><th>เต็มถัง</th><th>กม./ลิตร</th><th></th></tr></thead><tbody>
+  ${fs.length?fs.map(f=>{const p=f.liters>0?f.amount/f.liters:null,s=segs.get(f.id),bad=p&&(p<CAR_PPL[0]||p>CAR_PPL[1]);
+    return`<tr class="${mg?'cclk':''} ${!f.vehicleId?'row-amb':''}" ${mg?`onclick="cfOpen(null,'${f.id}')"`:''}><td>${carDM(f.date)}</td><td><b>${esc(carPlate(f.vehicleId))}</b></td><td>${esc(f.driver||'—')}</td><td class="tmono">${f.odo!=null?nf(f.odo):'<span class="muted">—</span>'}</td>
+    <td class="r">${nf1(f.liters,2)}</td><td class="r"><b>${nf(f.amount)}</b></td><td class="r ${bad?'c-red':''}">${nf1(p,2)}</td><td>${f.full?'✓ เต็ม':'<span class="muted">ไม่เต็ม</span>'}</td>
+    <td>${s?`<b>${nf1(s.kmpl)}</b> <small class="muted">(${nf(s.km)} กม. / ${nf1(s.liters)} ล.)</small>`:f.full?'<span class="muted">จุดเริ่ม</span>':''}</td><td>${carSrc(f)}${carImgBtn('fuel',f)}</td></tr>`;}).join('')
+  +`<tr class="tot"><td colspan="4">รวม ${fs.length} ครั้ง</td><td class="r">${nf1(tl,2)}</td><td class="r">${nf(ta)}</td><td class="r">${tl?nf1(ta/tl,2):'—'}</td><td colspan="3"></td></tr>`
+  :'<tr><td colspan="10" class="car-empty">ยังไม่มีการเติมน้ำมันในเดือนนี้</td></tr>'}</tbody></table></div>
+  <div class="fhint" style="padding:10px 16px">กม./ลิตร คิดแบบเติมเต็มถังถึงเติมเต็มถัง: ระยะทางระหว่างสองครั้งที่เติมเต็มถัง ÷ น้ำมันที่เติมหลังครั้งแรกจนถึงครั้งหลัง (ต้องมีเลขไมค์ทั้งสองครั้ง)</div></div>`;
+}
+function carDrivers(){
+  const m=CAR.month,map=new Map();const g=n=>{if(!map.has(n))map.set(n,{n,days:0,km:0,jobs:0,cars:new Set(),fills:0,amount:0});return map.get(n);};
+  CAR.vehicles.forEach(v=>carDaysV(v.id).filter(d=>d.date.startsWith(m)).forEach(d=>{const x=g(d.driver||'—');x.days++;x.km+=d.km||0;x.jobs+=carJobsOn(d.date,d.driver);x.cars.add(v.plate);}));
+  CAR.fuel.filter(f=>f.date.startsWith(m)).forEach(f=>{const x=g(f.driver||'—');x.fills++;x.amount+=f.amount||0;});
+  const rows=[...map.values()].sort((a,b)=>b.km-a.km);
+  return`<div class="card"><div class="tw"><table class="car-tb"><thead><tr><th>คนขับ</th><th>รถที่ใช้</th><th class="r">วันใช้รถ</th><th class="r">ระยะทาง</th><th class="r">งาน</th><th class="r">กม./งาน</th><th class="r">กม./วัน</th><th class="r">เติมน้ำมัน</th></tr></thead><tbody>
+  ${rows.length?rows.map(x=>`<tr><td><b>${esc(x.n)}</b></td><td>${[...x.cars].map(esc).join(', ')||'—'}</td><td class="r">${x.days}</td><td class="r"><b>${nf(x.km)}</b> กม.</td><td class="r">${x.jobs}</td><td class="r">${x.jobs?nf1(x.km/x.jobs):'—'}</td><td class="r">${x.days?nf(x.km/x.days):'—'}</td><td class="r">${x.fills?`${x.fills} ครั้ง · ${nf(x.amount)} ฿`:'—'}</td></tr>`).join('')
+  :'<tr><td colspan="8" class="car-empty">ยังไม่มีบันทึกในเดือนนี้</td></tr>'}</tbody></table></div>
+  <div class="fhint" style="padding:10px 16px">งาน = ใบงานที่คนขับเป็นผู้รับงาน และวันที่ปิดงาน / นัดหมาย / ถึงหน้างาน / วันที่แจ้ง ตรงกับวันที่ใช้รถ</div></div>`;
+}
+// ── รายละเอียดรถรายคัน ──
+function cdOpen(vid){
+  const v=carVeh(vid),m=CAR.month,s=carStats(vid,m);
+  const ms=[...Array(6)].map((_,i)=>mAdd(m,i-5)),st=ms.map(x=>carStats(vid,x)),mx=Math.max(1,...st.map(x=>x.km));
+  const segs=carSegs(vid),fs=CAR.fuel.filter(f=>f.vehicleId===vid).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,10);
+  const dr=new Map();s.days.forEach(d=>{const n=d.driver||'—';const x=dr.get(n)||{km:0,jobs:0};x.km+=d.km||0;x.jobs+=carJobsOn(d.date,d.driver);dr.set(n,x);});
+  document.getElementById('cd-mt').innerHTML=`<span class="plate sm">${esc(v.plate)}</span> ${esc(v.model||'')} · ${TH_M[+m.slice(5)-1]} ${+m.slice(0,4)+543}`;
+  document.getElementById('cd-body').innerHTML=`
+  <div class="fhint" style="margin-bottom:10px">ไมค์ปัจจุบัน <b class="tmono">${nf(carLastOdo(vid))}</b>${v.tank?` · ถัง ${nf(v.tank)} ลิตร`:''}</div>
+  <div class="car-kpis sm">
+    <div class="ck"><span>ระยะทาง</span><b>${nf(s.km)} <i>กม.</i></b></div><div class="ck"><span>วันที่ใช้รถ</span><b>${s.used} <i>วัน</i></b></div>
+    <div class="ck"><span>ค่าน้ำมัน</span><b>${nf(s.amount)} <i>฿</i></b></div>
+    <div class="ck ${s.drop>0.2?'warn':''}"><span>กม./ลิตร${s.avg3?` · เฉลี่ย 3 เดือน ${nf1(s.avg3)}`:''}</span><b>${nf1(s.kmpl)}${s.drop>0.2?` <i>↓${Math.round(s.drop*100)}%</i>`:''}</b></div>
+    <div class="ck"><span>บาท/กม.</span><b>${nf1(s.cpk,2)}</b></div></div>
+  <div class="card car-pan" style="margin-top:12px;padding:14px 16px"><div class="car-ph" style="padding:0 0 10px;border:0"><h3>6 เดือนย้อนหลัง</h3><span><i class="lg b"></i>ระยะทาง (กม.) <i class="lg o"></i>กม./ลิตร</span></div>
+    <div class="cd-chart">${st.map((x,i)=>`<div class="cd-col"><span class="cd-k ${x.drop>0.2?'c-red':''}">${nf1(x.kmpl)}</span><div class="cd-bar ${i===5?'now':''}" style="height:${Math.max(2,x.km/mx*100)}%" title="${nf(x.km)} กม."></div><span class="cd-v">${nf(x.km)}</span><span class="cd-m">${TH_MS[+ms[i].slice(5)-1]}</span></div>`).join('')}</div></div>
+  <div class="car-2col" style="margin-top:12px">
+    <div class="card car-pan"><div class="car-ph"><h3>ประวัติเติมน้ำมัน</h3></div><div class="tw"><table class="car-tb"><thead><tr><th>วันที่</th><th>ไมค์</th><th class="r">ลิตร</th><th class="r">บาท</th><th>รอบเต็มถัง</th></tr></thead><tbody>
+      ${fs.length?fs.map(f=>{const sg=segs.get(f.id);return`<tr><td>${carDM(f.date)}</td><td class="tmono">${f.odo!=null?nf(f.odo):'—'}</td><td class="r">${nf1(f.liters)}</td><td class="r">${nf(f.amount)}</td><td>${f.full?(sg?`<span class="cpill ${s.avg3&&sg.kmpl<s.avg3*0.8?'amb':'green'}">เต็ม · ${nf1(sg.kmpl)} กม./ล.</span>`:'<span class="cpill gray">เต็ม · จุดเริ่ม</span>'):'<span class="muted">ไม่เต็ม</span>'}</td></tr>`;}).join(''):'<tr><td colspan="5" class="car-empty">ยังไม่มีข้อมูล</td></tr>'}
+    </tbody></table></div></div>
+    <div class="card car-pan"><div class="car-ph"><h3>แยกตามคนขับ (เดือนนี้)</h3></div><div class="tw"><table class="car-tb"><thead><tr><th>คนขับ</th><th class="r">กม.</th><th class="r">งาน</th><th class="r">กม./งาน</th></tr></thead><tbody>
+      ${dr.size?[...dr.entries()].sort((a,b)=>b[1].km-a[1].km).map(([n,x])=>`<tr><td>${esc(n)}</td><td class="r">${nf(x.km)}</td><td class="r">${x.jobs}</td><td class="r"><b>${x.jobs?nf1(x.km/x.jobs):'—'}</b></td></tr>`).join(''):'<tr><td colspan="4" class="car-empty">ยังไม่มีข้อมูล</td></tr>'}
+    </tbody></table></div></div></div>`;
+  document.getElementById('cd-ov').classList.add('open');
+}
+// ── บันทึกเริ่ม / จบ ──
+let CR={vid:null,kind:'start',img:null,date:null};
+function carStaffSel(id,cur){const el=document.getElementById(id);el.innerHTML=[...DB.staff].sort((a,b)=>a.name.localeCompare(b.name,'th')).map(s=>`<option ${s.name===cur?'selected':''}>${esc(s.name)}</option>`).join('');if(cur&&![...el.options].some(o=>o.value===cur))el.insertAdjacentHTML('afterbegin',`<option selected>${esc(cur)}</option>`);}
+function carOpenDay(vid,date){return carDaysV(vid).find(d=>d.date===(date||today())&&!d.end);}
+function crOpen(vid,kind,date){
+  if(!CAR.loaded)return carLoad().then(()=>crOpen(vid,kind,date));
+  const me=currentUser?.name,act=CAR.vehicles.filter(v=>v.active);
+  if(!vid){const mine=act.find(v=>carDaysV(v.id).some(d=>d.date===today()&&!d.end&&d.drivers.includes(me)));vid=mine?.id||act.find(v=>!carOpenDay(v.id))?.id||act[0]?.id;kind=kind||(mine?'end':'start');}
+  CR={vid,kind:kind||(carOpenDay(vid,date)?'end':'start'),img:null,date:date||null};
+  document.getElementById('cr-odo').value='';document.getElementById('cr-ph').textContent='📷 ถ่ายรูปหน้าปัดไมค์ (ไม่บังคับ)';
+  const mg=can('car.manage');document.getElementById('cr-drv-f').style.display=mg?'':'none';if(mg)carStaffSel('cr-drv',me);
+  crRender();document.getElementById('cr-ov').classList.add('open');setTimeout(()=>document.getElementById('cr-odo').focus(),80);
+}
+function crKind(k){CR.kind=k;crRender();}
+function crCar(id){CR.vid=id;CR.date=null;if(carOpenDay(id))CR.kind='end';crRender();}
+function crRender(){
+  document.querySelectorAll('#cr-kind button').forEach(b=>b.classList.toggle('on',b.dataset.k===CR.kind));
+  document.getElementById('cr-cars').innerHTML=CAR.vehicles.filter(v=>v.active).map(v=>{const od=carOpenDay(v.id),pv=carDaysV(v.id).filter(d=>!d.end&&d.date<today()).pop();
+    const s=od?`<span class="c-blue">${esc(od.driver===currentUser?.name?'คุณกำลังใช้':(od.driver||'')+' ใช้อยู่')}</span>`:pv?'<span class="c-amb">ยังไม่จบงาน</span>':'<span class="c-green">ว่าง</span>';
+    return`<button class="cchip ${v.id===CR.vid?'on':''}" onclick="crCar('${v.id}')"><b>${esc(v.plate)}</b>${s}</button>`;}).join('');
+  const v=carVeh(CR.vid),od=carOpenDay(CR.vid,CR.date)||(CR.kind==='end'?carDaysV(CR.vid).filter(d=>!d.end).pop():null),last=carLastOdo(CR.vid);
+  document.getElementById('cr-odo-l').textContent=CR.kind==='start'?'เลขไมค์ก่อนออกงานแรก':'เลขไมค์หลังจบงานสุดท้าย';
+  document.getElementById('cr-info').innerHTML=CR.kind==='end'&&od?`<span>เริ่มใช้ ${od.date!==today()?carDM(od.date)+' ':''}${carHM(od.start.at)} · ${esc(od.driver||'')}</span><span>ไมค์เริ่ม <b class="tmono">${nf(od.start.odo)}</b></span>`
+    :`<span>${esc(v?.plate||'')}</span><span>ไมค์ล่าสุด <b class="tmono">${nf(last)}</b></span>`;
+  document.getElementById('cr-save').textContent=CR.kind==='start'?'บันทึกเริ่มใช้รถ':'บันทึกจบการใช้รถ';
+  crCalc();
+}
+function crCalc(){
+  const el=document.getElementById('cr-odo'),raw=el.value.replace(/[^\d]/g,'');if(raw&&el.value!==Number(raw).toLocaleString('en-US'))el.value=Number(raw).toLocaleString('en-US');
+  const n=+raw,box=document.getElementById('cr-calc'),last=carLastOdo(CR.vid),od=carDaysV(CR.vid).filter(d=>!d.end).pop();
+  if(!n){box.innerHTML='<span class="muted">ต้องไม่ต่ำกว่าไมค์ล่าสุด · วิ่งเกินวันละ '+CAR_MAXDAY+' กม. ระบบจะถามยืนยัน</span>';return;}
+  if(last!=null&&n<last){box.innerHTML=`<span class="c-red">⚠ ต่ำกว่าไมค์ล่าสุด (${nf(last)})</span>`;return;}
+  if(CR.kind==='end'&&od){const km=n-od.start.odo,j=carDayJobs({...od,drivers:od.drivers});box.innerHTML=`<div class="cr-kv ${km>CAR_MAXDAY?'amb':'ok'}"><span>วันนี้วิ่ง</span><b>${nf(km)} กม.</b></div><div class="cr-kv"><span>งานวันนี้</span><b>${j} งาน</b></div>`;return;}
+  const gap=last!=null?n-last:0;box.innerHTML=gap>CAR_GAP?`<span class="c-amb">ห่างจากไมค์ล่าสุด ${nf(gap)} กม. — ระบบจะบันทึกเป็น "ไมค์ไม่ต่อเนื่อง"</span>`:'<span class="c-green">✓ ต่อเนื่องจากไมค์ล่าสุด</span>';
+}
+function carPhoto(inp,p){const f=inp.files[0];if(!f)return;upLoad(f,e=>{(p==='cr'?CR:CF).img=e.target.result;document.getElementById(p+'-ph').textContent='✓ แนบรูปแล้ว · '+f.name;});inp.value='';}
+async function crSave(){
+  const n=+document.getElementById('cr-odo').value.replace(/[^\d]/g,'');if(!n){toast('กรอกเลขไมค์','e');return;}
+  const od=carDaysV(CR.vid).filter(d=>!d.end).pop();
+  if(CR.kind==='end'&&od&&n-od.start.odo>CAR_MAXDAY&&!confirm(`วิ่ง ${nf(n-od.start.odo)} กม. ซึ่งเกิน ${CAR_MAXDAY} กม. ต่อวัน\nเลขไมค์ถูกต้องใช่ไหม?`))return;
+  const body={vehicleId:CR.vid,odo:n,kind:CR.kind,img:CR.img,date:CR.kind==='end'&&od&&od.date<today()?od.date:undefined,driver:can('car.manage')?document.getElementById('cr-drv').value:currentUser?.name};
+  const b=document.getElementById('cr-save');b.disabled=true;
+  try{await POST('/api/cars/reads',body);}
+  catch(e){if(e.code==='low'&&can('car.manage')&&confirm(e.message+'\nยืนยันบันทึก?')){try{await POST('/api/cars/reads',{...body,force:true});}catch(x){toast(x.message,'e');b.disabled=false;return;}}else{toast(e.message,'e');b.disabled=false;return;}}
+  b.disabled=false;cm('cr-ov');await carLoad();renderCars();toast(CR.kind==='start'?'บันทึกเริ่มใช้รถแล้ว':'บันทึกจบการใช้รถแล้ว');
+}
+// ── เติมน้ำมัน ──
+let CF={id:null,vid:null,img:null};
+function cfOpen(vid,id){
+  if(!CAR.loaded)return carLoad().then(()=>cfOpen(vid,id));
+  const f=id?CAR.fuel.find(x=>x.id===id):null,me=currentUser?.name;
+  if(!vid&&!f){const act=CAR.vehicles.filter(v=>v.active);vid=(act.find(v=>carDaysV(v.id).some(d=>d.date===today()&&d.drivers.includes(me)))||act[0])?.id;}
+  CF={id:f?.id||null,vid:f?f.vehicleId:vid,img:null};
+  document.getElementById('cf-mt').textContent=f?'แก้ไขรายการเติมน้ำมัน':'บันทึกเติมน้ำมัน';
+  document.getElementById('cf-date').value=f?.date||today();document.getElementById('cf-odo').value=f?.odo!=null?f.odo:'';
+  document.getElementById('cf-lit').value=f?.liters??'';document.getElementById('cf-amt').value=f?.amount??'';document.getElementById('cf-full').checked=f?f.full:true;
+  document.getElementById('cf-ph').textContent=f?.hasImg?'มีรูปใบเสร็จแล้ว (แนบใหม่ได้)':'🧾 แนบรูปใบเสร็จน้ำมัน (ไม่บังคับ)';
+  const mg=can('car.manage');document.getElementById('cf-drv-f').style.display=mg?'':'none';if(mg)carStaffSel('cf-drv',f?.driver||me);
+  document.getElementById('cf-mf').innerHTML=`${f&&mg?`<button class="btn btn-red-ghost" style="margin-right:auto" onclick="cfDel()">ลบ</button>`:''}${f?.hasImg?`<button class="btn btn-out" onclick="carImg('fuel','${f.id}')">ดูใบเสร็จ</button>`:''}<button class="btn btn-out" onclick="cm('cf-ov')">ยกเลิก</button><button class="btn btn-primary car-fsave" id="cf-save" onclick="cfSave()">${f?'บันทึกการแก้ไข':'บันทึกการเติมน้ำมัน'}</button>`;
+  cfRender();document.getElementById('cf-ov').classList.add('open');
+}
+function cfCar(id){CF.vid=id;cfRender();}
+function cfRender(){document.getElementById('cf-cars').innerHTML=CAR.vehicles.filter(v=>v.active||v.id===CF.vid).map(v=>`<button class="cchip f ${v.id===CF.vid?'on':''}" onclick="cfCar('${v.id}')"><b>${esc(v.plate)}</b></button>`).join('');cfCalc();}
+function cfCalc(){
+  const lit=parseFloat(document.getElementById('cf-lit').value.replace(/,/g,'')),amt=parseFloat(document.getElementById('cf-amt').value.replace(/,/g,'')),odo=parseInt(document.getElementById('cf-odo').value.replace(/,/g,'')),full=document.getElementById('cf-full').checked;
+  const v=carVeh(CF.vid),out=[];
+  if(lit>0&&amt>0){const p=amt/lit,bad=p<CAR_PPL[0]||p>CAR_PPL[1];out.push(`<div class="cr-kv ${bad?'amb':''}"><span>ราคา/ลิตร</span><b>${nf1(p,2)}</b></div>`);if(bad)out.push(`<span class="c-amb">ราคาต่อลิตรผิดปกติ อาจกรอกลิตรกับเงินสลับช่อง</span>`);}
+  if(v?.tank&&lit>v.tank*1.05)out.push(`<span class="c-amb">เติม ${nf1(lit)} ลิตร เกินขนาดถัง (${nf(v.tank)} ลิตร)</span>`);
+  if(full&&odo>0&&lit>0&&v){const date=document.getElementById('cf-date').value,fs=CAR.fuel.filter(f=>f.vehicleId===v.id&&f.id!==CF.id&&f.date<=date).sort((a,b)=>a.at.localeCompare(b.at));
+    const hi=fs.filter(f=>f.odo!=null&&f.odo>=odo).pop();if(hi){out.push(`<span class="c-amb">ไมค์ ${nf(odo)} ไม่มากกว่าการเติมครั้งก่อน (${carDM(hi.date)} ไมค์ ${nf(hi.odo)})</span>`);document.getElementById('cf-calc').innerHTML=out.join('');return;}
+    const pi=[...fs].reverse().findIndex(f=>f.full&&f.odo!=null&&f.odo<odo);
+    if(pi>=0){const pf=fs[fs.length-1-pi],between=fs.slice(fs.length-pi),L=between.reduce((a,f)=>a+(f.liters||0),0)+lit,km=odo-pf.odo;out.push(`<div class="cr-kv ok"><span>วิ่งจากเต็มถังครั้งก่อน</span><b>${nf(km)} กม.</b></div><div class="cr-kv ok"><span>อัตราสิ้นเปลือง</span><b>${nf1(km/L)} กม./ล.</b></div>`);}
+    else out.push('<span class="muted">ครั้งนี้เป็นจุดเริ่มคำนวณ กม./ลิตร (ครั้งถัดไปที่เติมเต็มถังจะคำนวณได้)</span>');}
+  else if(!odo)out.push('<span class="muted">ใส่เลขไมค์ตอนเติม เพื่อคำนวณอัตราสิ้นเปลือง</span>');
+  document.getElementById('cf-calc').innerHTML=out.join('');
+}
+async function cfSave(){
+  const g=id=>document.getElementById(id).value.replace(/,/g,'').trim();
+  const body={vehicleId:CF.vid,date:g('cf-date'),odo:g('cf-odo'),liters:g('cf-lit'),amount:g('cf-amt'),full:document.getElementById('cf-full').checked,img:CF.img||undefined,driver:can('car.manage')?document.getElementById('cf-drv').value:currentUser?.name};
+  if(!body.vehicleId){toast('เลือกรถ','e');return;}if(!(+body.liters>0)||!(+body.amount>0)){toast('กรอกจำนวนลิตรและจำนวนเงิน','e');return;}
+  const v=carVeh(CF.vid),p=body.amount/body.liters;
+  if((p<CAR_PPL[0]||p>CAR_PPL[1])&&!confirm(`ราคา ${nf1(p,2)} บาท/ลิตร ดูผิดปกติ ยืนยันบันทึก?`))return;
+  if(v?.tank&&+body.liters>v.tank*1.05&&!confirm(`เติม ${body.liters} ลิตร เกินขนาดถัง ${v.tank} ลิตร ยืนยันบันทึก?`))return;
+  const b=document.getElementById('cf-save');b.disabled=true;
+  try{CF.id?await PUT('/api/cars/fuel/'+CF.id,body):await POST('/api/cars/fuel',body);cm('cf-ov');await carLoad();renderCars();toast(CF.id?'บันทึกการแก้ไขแล้ว':'บันทึกเติมน้ำมันแล้ว');}
+  catch(e){toast(e.message,'e');}finally{b.disabled=false;}
+}
+async function cfDel(){if(!confirm('ลบรายการเติมน้ำมันนี้?'))return;try{await DEL('/api/cars/fuel/'+CF.id);cm('cf-ov');await carLoad();renderCars();toast('ลบแล้ว','e');}catch(e){toast(e.message,'e');}}
+// ── แก้เลขไมค์ (ผู้จัดการรถ) ──
+let reId=null;
+function reOpen(id){const r=CAR.reads.find(x=>x.id===id);if(!r)return;reId=id;
+  document.getElementById('re-v').innerHTML=CAR.vehicles.map(v=>`<option value="${v.id}" ${v.id===r.vehicleId?'selected':''}>${esc(v.plate)}</option>`).join('');
+  document.getElementById('re-k').value=r.kind;document.getElementById('re-odo').value=r.odo;document.getElementById('re-at').value=r.at.slice(0,16);carStaffSel('re-drv',r.driver);
+  document.getElementById('re-meta').innerHTML=`บันทึกโดย ${esc(r.by||'—')} ${r.src==='line'?'· จากรูปใน LINE':''} ${r.hasImg?`· <button class="lnk" onclick="carImg('odo','${r.id}')">ดูรูป</button>`:''}`;
+  document.getElementById('re-ov').classList.add('open');}
+async function reSave(){try{await PUT('/api/cars/reads/'+reId,{vehicleId:document.getElementById('re-v').value,kind:document.getElementById('re-k').value,odo:document.getElementById('re-odo').value,at:document.getElementById('re-at').value,driver:document.getElementById('re-drv').value});cm('re-ov');await carLoad();renderCars();toast('บันทึกแล้ว');}catch(e){toast(e.message,'e');}}
+async function reDel(){if(!confirm('ลบเลขไมค์รายการนี้?'))return;try{await DEL('/api/cars/reads/'+reId);cm('re-ov');await carLoad();renderCars();toast('ลบแล้ว','e');}catch(e){toast(e.message,'e');}}
+// ── ตั้งค่ารถ ──
+let CV=[];
+function cvOpen(){CV=CAR.vehicles.map(v=>({...v}));cvRender();document.getElementById('cv-ov').classList.add('open');}
+function cvAdd(){CV.push({id:'',plate:'',model:'TOYOTA',tank:'',odoInit:'',initDate:today(),active:true});cvRender();}
+function cvRender(){document.getElementById('cv-list').innerHTML=CV.map((v,i)=>{const used=CAR.reads.some(r=>r.vehicleId===v.id)||CAR.fuel.some(f=>f.vehicleId===v.id);
+  return`<div class="cv-row"><div class="f"><label class="fl">ทะเบียน *</label><input class="fi" value="${esc(v.plate)}" oninput="CV[${i}].plate=this.value" placeholder="กข 4399"></div>
+  <div class="f"><label class="fl">ยี่ห้อ / รุ่น</label><input class="fi" value="${esc(v.model||'')}" oninput="CV[${i}].model=this.value"></div>
+  <div class="f"><label class="fl">ขนาดถัง (ลิตร)</label><input class="fi tmono" inputmode="decimal" value="${v.tank??''}" oninput="CV[${i}].tank=this.value"></div>
+  <div class="f"><label class="fl">ไมค์เริ่มต้น *</label><input class="fi tmono" inputmode="numeric" value="${v.odoInit??''}" oninput="CV[${i}].odoInit=this.value.replace(/[^\\d]/g,'')" placeholder="เลขไมค์ปัจจุบัน"></div>
+  <div class="f"><label class="fl">ณ วันที่</label><input type="date" class="fi" value="${v.initDate||''}" oninput="CV[${i}].initDate=this.value"></div>
+  <div class="cv-act"><label class="jtm-on"><input type="checkbox" ${v.active?'checked':''} onchange="CV[${i}].active=this.checked"> ใช้งาน</label>${used?'':`<button class="btn btn-red-ghost btn-sm" onclick="CV.splice(${i},1);cvRender()">ลบ</button>`}</div></div>`;}).join('');}
+async function cvSave(){if(CV.some(v=>!v.plate.trim())){toast('กรอกทะเบียนให้ครบ','e');return;}
+  const b=document.getElementById('cv-save');b.disabled=true;
+  try{const r=await PUT('/api/cars/vehicles',{vehicles:CV});CAR.vehicles=r.vehicles;CAR.ver++;cm('cv-ov');renderCars();toast('บันทึกตั้งค่ารถแล้ว');}catch(e){toast(e.message,'e');}finally{b.disabled=false;}}
+// ── บอท LINE ──
+let LB=null;
+async function lbOpen(){document.getElementById('lb-ov').classList.add('open');await lbLoad();}
+async function lbLoad(){try{LB=await GET('/api/line/config');lbRender();}catch(e){document.getElementById('lb-body').innerHTML=`<div class="c-red">${esc(e.message)}</div>`;}}
+function lbRender(){
+  const c=LB.config,r=LB.ready,ok=b=>b?'<span class="c-green">✓ พร้อม</span>':'<span class="c-red">✗ ยังไม่ได้ตั้งค่า</span>',hook=location.origin+'/api/line/webhook';
+  const staff=[...DB.staff].sort((a,b)=>a.name.localeCompare(b.name,'th'));
+  const kc={register:'blue',reply:'green',ai:'gray',error:'red',nomatch:'amb',join:'blue'};
+  document.getElementById('lb-body').innerHTML=`
+  <div class="lb-grid">
+    <div class="lb-box"><h4>1. การเชื่อมต่อ</h4>
+      <div class="lb-kv"><span>Channel secret</span>${ok(r.secret)}</div><div class="lb-kv"><span>Channel access token</span>${ok(r.token)}</div>
+      <div class="lb-kv"><span>AI ของ Cloudflare (binding AI)</span>${ok(r.cfAI)}</div><div class="lb-kv"><span>Claude API key</span>${r.claude?ok(true):'<span class="muted">ไม่ใช้ก็ได้</span>'}</div>
+      <div class="fl" style="margin-top:10px">Webhook URL (ใส่ใน LINE Developers)</div><div class="lb-hook"><code>${esc(hook)}</code><button class="btn btn-out btn-sm" onclick="navigator.clipboard.writeText('${esc(hook)}');toast('คัดลอกแล้ว')">คัดลอก</button></div></div>
+    <div class="lb-box"><h4>2. โหมดการทำงาน</h4>
+      <div class="car-seg full" id="lb-mode">${[['off','ปิด'],['register','ลงทะเบียน'],['on','ทำงาน']].map(([k,t])=>`<button class="${c.mode===k?'on':''}" onclick="LB.config.mode='${k}';lbRender()">${t}</button>`).join('')}</div>
+      <div class="fhint" style="margin-top:6px">${{off:'บอทไม่อ่าน ไม่บันทึก ไม่ตอบ',register:'เก็บรายชื่อ LINE ของคนที่พิมพ์ในกลุ่ม · บอทเงียบ · ยังไม่บันทึกข้อมูลรถ',on:'อ่านรูปไมค์ / ใบเสร็จของพนักงานที่จับคู่แล้ว และบันทึกเข้าระบบ'}[c.mode]}</div>
+      <label class="cust-upd" style="display:flex;background:#F7F9FB;color:var(--ink);margin-top:10px"><input type="checkbox" ${c.silent?'checked':''} onchange="LB.config.silent=this.checked"> <span><b>โหมดเงียบ</b> — บันทึกตามปกติ แต่บอทไม่ตอบในกลุ่ม (ช่วงทดลอง)</span></label>
+      <div class="fg" style="margin-top:10px">
+        <div class="f"><label class="fl">AI อ่านรูป</label><select class="fsel" onchange="LB.config.ai=this.value"><option value="cf" ${c.ai==='cf'?'selected':''}>Cloudflare Workers AI (ฟรี)</option><option value="claude" ${c.ai==='claude'?'selected':''}>Claude API (เสียตามจริง)</option></select></div>
+        <div class="f"><label class="fl">จับคู่ใบเสร็จกับรูปไมค์ภายใน (นาที)</label><input class="fi" type="number" value="${c.pairMin}" oninput="LB.config.pairMin=+this.value"></div>
+        <div class="f"><label class="fl">เตือนเมื่อไมค์ห่างจากครั้งก่อนเกิน (กม.)</label><input class="fi" type="number" value="${c.maxDay}" oninput="LB.config.maxDay=+this.value"></div>
+        <div class="f"><label class="fl">ใบเสร็จจาก LINE ถือว่าเติมเต็มถัง</label><select class="fsel" onchange="LB.config.fullDefault=this.value==='1'"><option value="0" ${!c.fullDefault?'selected':''}>ไม่ (ช่างพิมพ์ "เต็ม")</option><option value="1" ${c.fullDefault?'selected':''}>ใช่ (ช่างพิมพ์ "ไม่เต็ม")</option></select></div>
+      </div>
+      <details style="margin-top:8px"><summary class="fhint" style="cursor:pointer">ตั้งค่าโมเดล AI (ขั้นสูง)</summary><div class="fg" style="margin-top:8px">
+        <div class="f"><label class="fl">Cloudflare model</label><input class="fi tmono" style="font-size:11px" value="${esc(c.cfModel)}" oninput="LB.config.cfModel=this.value"></div>
+        <div class="f"><label class="fl">Claude model</label><input class="fi tmono" style="font-size:11px" value="${esc(c.claudeModel)}" oninput="LB.config.claudeModel=this.value"></div></div></details>
+    </div>
+  </div>
+  <div class="lb-box" style="margin-top:12px"><h4>3. ทดสอบ AI อ่านรูป <span class="muted" style="font-weight:600">(ไม่ผ่าน LINE · ไม่บันทึกข้อมูล)</span></h4>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="btn btn-out btn-sm" style="cursor:pointer"><input type="file" accept="image/*" style="display:none" onchange="lbTest(this)">เลือกรูปหน้าปัด / ใบเสร็จ</label>
+    <select class="fsel" id="lb-tai" style="width:auto"><option value="">ใช้ AI ตามที่ตั้งค่า</option><option value="cf">Cloudflare</option><option value="claude">Claude</option></select><span id="lb-tres" class="fhint"></span></div></div>
+  <div class="lb-box" style="margin-top:12px"><h4>4. จับคู่ผู้ใช้ LINE กับพนักงาน (${LB.users.length})</h4>
+    ${LB.users.length?`<div class="tw"><table class="car-tb"><thead><tr><th>ชื่อใน LINE</th><th>พบครั้งแรก / ล่าสุด</th><th class="r">ข้อความ</th><th>พนักงาน</th><th></th></tr></thead><tbody>${LB.users.map(u=>`<tr>
+      <td><div style="display:flex;align-items:center;gap:8px">${u.pic?`<img src="${esc(u.pic)}" alt="" style="width:28px;height:28px;border-radius:50%">`:''}<b>${esc(u.name||'(ไม่ทราบชื่อ)')}</b></div></td>
+      <td class="ts">${esc(u.firstAt.replace('T',' ').slice(0,16))}<br>${esc(u.lastAt.replace('T',' ').slice(0,16))}</td><td class="r">${u.msgs}</td>
+      <td><select class="fsel" style="min-width:150px" onchange="lbMap('${u.uid}',this.value)"><option value="">— ไม่ใช่พนักงาน / ไม่สนใจ —</option>${staff.map(s=>`<option ${s.name===u.staff?'selected':''}>${esc(s.name)}</option>`).join('')}</select></td>
+      <td><button class="lnk c-red" onclick="lbUDel('${u.uid}')">ลบ</button></td></tr>`).join('')}</tbody></table></div>`
+    :'<div class="fhint">ยังไม่มีรายชื่อ — ตั้งโหมด "ลงทะเบียน" แล้วให้ทุกคนพิมพ์ข้อความในกลุ่ม 1 ครั้ง (เช่น สวัสดี)</div>'}</div>
+  <div class="lb-2">
+    <div class="lb-box"><h4>คำสั่งที่ช่างพิมพ์ในกลุ่มได้</h4><div class="lb-cmd">
+      <div><code>แก้ 121060</code> แก้เลขไมค์ล่าสุดของตัวเอง</div><div><code>ยกเลิก</code> ลบรายการล่าสุดของตัวเองวันนี้</div>
+      <div><code>เต็ม</code> / <code>ไม่เต็ม</code> ระบุว่าเติมน้ำมันเต็มถังหรือไม่</div><div><code>น้ำมัน 38.5 1240</code> แก้ลิตร / ยอดเงินของใบเสร็จล่าสุด</div>
+      <div><code>กข 121060</code> บันทึกไมค์ด้วยการพิมพ์ (เมื่ออ่านรูปไม่ได้)</div><div><code>กข</code> ระบุรถให้ใบเสร็จล่าสุดที่ยังไม่ระบุรถ</div></div>
+      <div class="fhint" style="margin-top:8px">รูปไมค์รูปแรกของวัน = เริ่มใช้รถ · รูปล่าสุด = จบการใช้รถ · รูปไมค์ที่ส่งคู่กับใบเสร็จภายใน ${c.pairMin} นาที = ไมค์ตอนเติมน้ำมัน · ระบบรู้ว่าเป็นรถคันไหนจากเลขไมค์ที่ใกล้กับไมค์ล่าสุดของแต่ละคัน</div></div>
+    <div class="lb-box"><h4>บันทึกการทำงานของบอท (ล่าสุด)</h4><div class="lb-log">${LB.events.length?LB.events.map(e=>`<div><span class="ts">${esc((e.at||'').slice(5,16).replace('T',' '))}</span><span class="cpill ${kc[e.kind]||'gray'}">${esc(e.kind)}</span><span>${esc(e.text)}</span></div>`).join(''):'<div class="fhint">ยังไม่มีเหตุการณ์</div>'}</div></div>
+  </div>`;
+}
+async function lbSave(){const b=document.getElementById('lb-save');b.disabled=true;try{const r=await PUT('/api/line/config',LB.config);LB.config=r.config;if(CAR.line){CAR.line.mode=r.config.mode;CAR.line.silent=r.config.silent;}carBadge();lbRender();toast('บันทึกการตั้งค่าบอทแล้ว');}catch(e){toast(e.message,'e');}finally{b.disabled=false;}}
+async function lbMap(u,staff){try{await PUT('/api/line/users/'+u,{staff});const x=LB.users.find(y=>y.uid===u);if(x)x.staff=staff;toast(staff?`จับคู่กับ ${staff} แล้ว`:'ยกเลิกการจับคู่แล้ว');}catch(e){toast(e.message,'e');}}
+async function lbUDel(u){if(!confirm('ลบผู้ใช้ LINE นี้ออกจากรายการ? (ถ้าเขาพิมพ์ในกลุ่มอีก จะกลับมาในรายการ)'))return;try{await DEL('/api/line/users/'+u);LB.users=LB.users.filter(x=>x.uid!==u);lbRender();}catch(e){toast(e.message,'e');}}
+function lbTest(inp){const f=inp.files[0];if(!f)return;inp.value='';const out=document.getElementById('lb-tres');out.textContent='กำลังให้ AI อ่านรูป...';
+  upLoad(f,async e=>{try{const r=await POST('/api/line/test-ai',{img:e.target.result,ai:document.getElementById('lb-tai').value||undefined});const x=r.result;
+    out.innerHTML=`<b>${{odometer:'หน้าปัดไมค์',receipt:'ใบเสร็จน้ำมัน',other:'รูปอื่น (ไม่เกี่ยว)'}[x.type]}</b>${x.odometer!=null?` · ไมค์ <b class="tmono">${nf(x.odometer)}</b>`:''}${x.liters!=null?` · ${x.liters} ลิตร`:''}${x.amount!=null?` · ${nf(x.amount)} บาท`:''}${x.date?` · ${x.date}`:''} · มั่นใจ ${Math.round((x.confidence||0)*100)}% · ${(r.ms/1000).toFixed(1)} วินาที · ${esc(x.engine||'')}`;}
+  catch(err){out.innerHTML=`<span class="c-red">${esc(err.message)}</span>`;}});}
+// ── ภาพรายงาน ──
+async function carShot(){
+  try{if(!window.html2canvas)await loadScript(['https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js','https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js']);}catch(e){toast(e.message,'e');return;}
+  const m=CAR.month,S=CAR.vehicles.map(v=>({v,s:carStats(v.id,m)})).filter(x=>x.v.active||x.s.used),al=carAlerts(m);
+  const box=document.createElement('div');box.className='cap-rpt';
+  box.innerHTML=`<div class="cap-hd"><div style="flex:1"><div class="cap-t">รายงานการใช้รถ</div><div class="cap-s">${TH_M[+m.slice(5)-1]} ${+m.slice(0,4)+543} · ข้อมูล ณ ${fDate(today())}</div></div></div>
+  <table><thead><tr><th>รถ</th><th>วันใช้</th><th>ระยะทาง</th><th>เติม</th><th>ลิตร</th><th>ค่าน้ำมัน</th><th>กม./ลิตร</th><th>บาท/กม.</th><th>กม./งาน</th></tr></thead><tbody>
+  ${S.map(({v,s})=>`<tr><td><b>${esc(v.plate)}</b></td><td>${s.used}</td><td><b>${nf(s.km)}</b> กม.</td><td>${s.fills}</td><td>${nf1(s.liters)}</td><td>${nf(s.amount)} ฿</td><td style="${s.drop>0.2?'color:#B45309;font-weight:800':''}">${nf1(s.kmpl)}${s.est?' ~':''}${s.drop>0.2?` ↓${Math.round(s.drop*100)}%`:''}</td><td>${nf1(s.cpk,2)}</td><td>${s.kpj?nf1(s.kpj):'—'}</td></tr>`).join('')}
+  </tbody></table>
+  ${al.length?`<div style="font-size:17px;font-weight:900;margin:22px 0 8px">รายการที่ต้องตรวจสอบ (${al.length})</div><table><tbody>${al.slice(0,15).map(a=>`<tr class="${a.lv==='red'?'od':''}"><td style="white-space:nowrap"><b>${a.t}</b></td><td>${a.v?esc(a.v.plate)+' · ':''}${esc(a.s)}${a.b?' · '+esc(a.b):''}</td></tr>`).join('')}</tbody></table>`:'<div style="margin-top:18px;padding:14px;border-radius:12px;background:#ECFDF5;color:#047857;font-weight:800;text-align:center">✓ ไม่พบรายการผิดปกติ</div>'}
+  <div class="cap-ft">Angthong Cable TV · ACTV Dispatch</div>`;
+  document.body.appendChild(box);
+  try{await document.fonts?.ready;const cv=await html2canvas(box,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+    const fn=`การใช้รถ_${m}.png`,blob=await new Promise(r=>cv.toBlob(r,'image/png')),file=new File([blob],fn,{type:'image/png'});
+    if(navigator.canShare?.({files:[file]})&&/Mobi|Android|iPhone/i.test(navigator.userAgent)){try{await navigator.share({files:[file],title:'รายงานการใช้รถ'});}catch(e){}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+    toast('บันทึกภาพรายงานแล้ว');}
+  catch(e){toast('สร้างภาพไม่สำเร็จ: '+e.message,'e');}finally{box.remove();}
+}
+
 // ━━━━ CUSTOMERS (ทะเบียนลูกค้า) ━━━━━━━━━━━━━━━━━━━━━━━━━━
 const cleanCode=v=>String(v??'').trim().replace(/\s+/g,'').toUpperCase().slice(0,40);
 const cDigits=v=>String(v??'').replace(/\D/g,'');
